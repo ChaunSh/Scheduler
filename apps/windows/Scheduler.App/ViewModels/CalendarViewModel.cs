@@ -9,16 +9,16 @@ public sealed partial class CalendarViewModel : ObservableObject
     private (CalendarViewMode Mode, DateOnly Start, DateOnly End)? _shownPeriod;
     [ObservableProperty, NotifyPropertyChangedFor(nameof(ShowLoadingMessage))]
     public partial bool IsLoading { get; set; }
-    [ObservableProperty, NotifyPropertyChangedFor(nameof(ShowLoadingMessage), nameof(IsZoomVisible))]
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(ShowLoadingMessage), nameof(CanZoom))]
     public partial bool HasContent { get; set; }
-    [ObservableProperty, NotifyPropertyChangedFor(nameof(IsZoomVisible))]
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(CanZoom))]
     public partial bool IsTimeline { get; set; } = true;
     [ObservableProperty] public partial bool HasError { get; set; }
     [ObservableProperty] public partial string LoadingLabel { get; set; } = string.Empty;
     [ObservableProperty] public partial string RetryLabel { get; set; } = string.Empty;
     [ObservableProperty] public partial string ErrorLabel { get; set; } = string.Empty;
     public bool ShowLoadingMessage => IsLoading && !HasContent;
-    public bool IsZoomVisible => IsTimeline && HasContent;
+    public bool CanZoom => IsTimeline && HasContent;
     [ObservableProperty] public partial string RangeTitle { get; set; } = string.Empty;
     [ObservableProperty] public partial string Subtitle { get; set; } = string.Empty;
     [ObservableProperty] public partial string TodayLabel { get; set; } = string.Empty;

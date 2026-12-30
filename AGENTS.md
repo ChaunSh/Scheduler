@@ -1,6 +1,6 @@
 # Scheduler · Agent 接手指南
 
-当前交付为 Windows Review v22 和 Android 0.4.2。模块、插件、导入保护、图标和验证快照见文末，较早版本仅为历史记录。Windows 必须使用配套新版守护进程。
+当前交付为 Windows Review v23 和 Android 0.4.2。全天事件配色、日期工具栏、模块、插件和验证快照见文末，较早版本的测试数字仅供参考。Windows 使用随包交付的守护进程。
 
 ## 后续修改约定
 
@@ -298,3 +298,10 @@ dotnet apps/windows/Scheduler.Tests/bin/x64/Debug/net10.0/Scheduler.Tests.dll
 - 在 Windows x64 上验证了原位安装。先在应用完全退出时复制整个本地数据目录，使用 Inno Setup 的当前用户静默模式，禁止自动重启应用。安装器返回 0。安装目录 539 份发布文件均与校验清单一致，原 28 份数据和设置与备份的 SHA-256 一致，未启动主程序。
 - `scripts/package-all.ps1 -AndroidNativeOnly` 仅生成 UniFFI 绑定和两种架构的原生库，Android SDK 可由 `ANDROID_HOME` 指定。Gradle 的发布签名优先读取环境变量。使用默认密钥库时，还支持本机 `apps/android/keystore/release.password`。生成新密钥时从环境读取口令，避免在脚本与命令参数中写入口令内容。修改打包配置后，原 APK 的签名证书和文件哈希不变。Android 运行时代码和 Tablink 数据逻辑未调整。
 - 仅复制 Git 待提交的项目文件后，Windows Release 还原与编译零警告、零错误，配套后台集成测试再次通过 55/55。Android 从源码生成的 Kotlin 绑定及两种架构的原生库均与原文件逐字节相同。未提供发布密钥或本机配置的副本生成调试 APK，启用 FFI 和 Compose 的仓库内测试 42/42 通过，无跳过项。
+
+## Windows Review v23 · 全天事件颜色和日期翻页
+
+- 全天活动和个人事件沿用 `EvaluatedAllDayItemDto.ColorHex`。`UiHelpers.CalendarMarker` 为全天项提供所选颜色，未设置时使用默认标记，高对比度下使用系统主题。`CalendarDetails.AllDayChip`、`AllDayButton` 在日、周、月和单日清单中显示同色边条与浅底，议程使用同一标记。保留详情、右键菜单和读屏名称。节假日、调休和 Canvas 待办仍使用各自的样式。
+- `CalendarPage.xaml` 由星号列容纳日期和学期文字，右端依次为上一时段、今天、下一时段。缩放按钮在这组操作左侧。`CalendarPage.OnCalendarSizeChanged` 负责窄窗换行和对齐。加载期间用 `CalendarViewModel.IsTimeline` 保留缩放按钮位置，用 `CanZoom` 控制可用性。翻页时不重新测算固定标题宽度。
+- `Scheduler.Tests/Program.cs` 覆盖跨年换日时的缩放状态、全天活动与个人事件的颜色及单项改色。Windows x64 Debug、Release 均零警告和零错误，分别通过 55/55，配套发布后台复测 55/55。隔离 WinUI 测试使用临时库，验证四种视图在改色前后的控件颜色、明暗主题、中文与英文，11 种宽度共 28 组布局和 112 次前后翻页均通过。测试包已注销，未切换系统高对比度。
+- 交付路径为 `dist/windows/Review-v23-x64/`、同目录的 v23 安装包、便携 ZIP 和 SHA256SUMS。安装器未签名，内部版本仍为 0.1.0。已备份后原位覆盖 v22，539 个程序文件与发布目录、ZIP 逐项一致，36 个数据及偏好文件安装前后哈希一致，未启动安装版。GitHub 标签为 `review-v23`，附件校验清单在 `dist/github/review-v23/SHA256SUMS.txt`。守护进程、Android 0.4.2、插件开发包与示例沿用 v22 原文件。共享引擎、Tablink 取数与传输逻辑均未改变。

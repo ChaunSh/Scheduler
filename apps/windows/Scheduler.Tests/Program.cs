@@ -288,13 +288,14 @@ static Task TestCalendarLoading()
     var day = (CalendarViewMode.Day, today, today);
     var next = (CalendarViewMode.Day, today.AddDays(1), today.AddDays(1));
     vm.BeginLoad(day);
-    Assert(vm.ShowLoadingMessage && !vm.HasContent && !vm.IsZoomVisible, "No stale controls before the initial result");
+    Assert(vm.ShowLoadingMessage && !vm.HasContent && vm.IsTimeline && !vm.CanZoom,
+        "Reserve zoom space on the timeline, but keep it disabled until the initial result");
     vm.ShowPeriod(day);
     vm.BeginLoad(day);
-    Assert(vm.IsLoading && vm.HasContent && vm.IsZoomVisible && !vm.ShowLoadingMessage,
+    Assert(vm.IsLoading && vm.HasContent && vm.CanZoom && !vm.ShowLoadingMessage,
         "Background refresh should not collapse the loaded view");
     vm.BeginLoad(next);
-    Assert(!vm.HasContent && !vm.IsZoomVisible, "A new day must hide the previous day's interactive cards");
+    Assert(!vm.HasContent && vm.IsTimeline && !vm.CanZoom, "Changing days hides old cards without collapsing zoom");
     vm.FailLoad();
     Assert(vm.HasError && !vm.IsLoading && !vm.HasContent, "A failed load should leave retry available");
     vm.BeginLoad(next);
@@ -303,7 +304,7 @@ static Task TestCalendarLoading()
     var month = (CalendarViewMode.Month, today, today.AddDays(41));
     vm.BeginLoad(month);
     vm.ShowPeriod(month);
-    Assert(vm.HasContent && !vm.IsZoomVisible && !vm.IsLoading, "Zoom is only available on a loaded timeline");
+    Assert(vm.HasContent && !vm.IsTimeline && !vm.CanZoom && !vm.IsLoading, "Zoom is only available on a loaded timeline");
     return Task.CompletedTask;
 }
 
@@ -1559,11 +1560,23 @@ static async Task TestLiveDaemonIntegration()
 
     var fullDay = await api.CreateActivityAsync(new ActivityDto
     {
-        Title = "Full day", IsAllDay = true, StartDate = date, StartTime = null, EndTime = null
+        Title = "Full day", IsAllDay = true, StartDate = date, StartTime = null, EndTime = null, ColorHex = "#059669"
+    });
+    var personalDay = await api.CreatePersonalEventAsync(new PersonalEventDto
+    {
+        Title = "Travel", IsAllDay = true, StartDate = date, StartTime = null, EndTime = null, ColorHex = "#7C3AED"
     });
     var fullDayResult = (await api.EvaluateRangeAsync(date, date))[0];
-    Assert(fullDayResult.AllDayItems.Single(a => a.EntityId == fullDay.Id).OriginalDate == date,
-        "Missing all-day item or original occurrence date");
+    var activity = fullDayResult.AllDayItems.Single(a => a.EntityId == fullDay.Id);
+    Assert(activity.OriginalDate == date && activity.ColorHex == "#059669" &&
+        fullDayResult.AllDayItems.Single(a => a.EntityId == personalDay.Id).ColorHex == "#7C3AED",
+        "All-day activities and personal events must retain distinct colours and original dates");
+    fullDay.ColorHex = "#DC2626";
+    await api.UpdateActivityAsync(fullDay);
+    var updatedDay = (await api.EvaluateRangeAsync(date, date))[0];
+    Assert(updatedDay.AllDayItems.Single(a => a.EntityId == fullDay.Id).ColorHex == "#DC2626" &&
+        updatedDay.AllDayItems.Single(a => a.EntityId == personalDay.Id).ColorHex == "#7C3AED",
+        "Recolouring an all-day activity must only affect that activity");
 
     // 6. Canvas .ics completion protection
     const string ics = """

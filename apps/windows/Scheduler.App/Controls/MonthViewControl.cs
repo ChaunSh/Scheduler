@@ -228,12 +228,10 @@ public sealed class MonthViewControl : UserControl
                     stack.Children.Add(chip);
                 }
 
-                var neutral = UiHelpers.Theme("ScheduleMarkerBrush", this);
                 var due = UiHelpers.Theme("DeadlineBadgeBrush", this);
                 var visible = MonthLayout.VisibleItems(dayDto, _capacity);
                 foreach (var ad in visible.AllDayItems)
-                    AddChip(null, ad.Title, neutral, ad, () => AllDayEditRequested?.Invoke(ad),
-                        () => AllDayDeleteRequested?.Invoke(ad) ?? Task.CompletedTask);
+                    stack.Children.Add(CalendarDetails.AllDayChip(this, _ctx, ad, AllDayEditRequested, AllDayDeleteRequested));
 
                 var zone = UiHelpers.GetCanvasTimeZone(_ctx);
                 foreach (var (item, task) in AgendaFilter.InTimeOrder(visible, zone))

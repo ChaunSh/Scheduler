@@ -243,6 +243,11 @@ public static class UiHelpers
         return Color.FromArgb(alpha, c.R, c.G, c.B);
     }
 
+    public static Brush CalendarMarker(EvaluatedAllDayItemDto item, FrameworkElement scope)
+        => IsHighContrast || string.IsNullOrWhiteSpace(item.ColorHex)
+            ? Theme("ScheduleMarkerBrush", scope)
+            : AccentBrush(item.ColorHex);
+
     public static Brush CalendarMarker(EvaluatedTimelineItemDto item, FrameworkElement scope)
     {
         if (item.IsGhost) return Theme("ScheduleMarkerBrush", scope);

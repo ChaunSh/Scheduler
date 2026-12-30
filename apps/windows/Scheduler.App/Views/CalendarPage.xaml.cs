@@ -141,28 +141,30 @@ public sealed partial class CalendarPage : UserControl
         RootGrid.Padding = narrow ? new Thickness(12, 10, 12, 12) : new Thickness(20, 16, 20, 16);
         RootGrid.RowSpacing = narrow ? 8 : 12;
         ToolbarGrid.ColumnSpacing = narrow ? 4 : 8;
-        ToolbarGrid.ColumnDefinitions[0].Width = compact ? new GridLength(1, GridUnitType.Star) : GridLength.Auto;
-        ToolbarGrid.ColumnDefinitions[1].Width = compact ? GridLength.Auto : new GridLength(1, GridUnitType.Star);
-        TitleStack.MaxWidth = compact ? double.PositiveInfinity : Math.Clamp(width - 740, 160, 360);
+        // The title absorbs changes in date, term and item count. Navigation stays at the right edge.
         DateTitle.FontSize = narrow ? 19 : 24;
         Grid.SetColumnSpan(TitleStack, stacked ? 4 : compact ? 2 : 1);
 
         Grid.SetRow(ActionsHost, stacked ? 1 : 0);
-        Grid.SetColumn(ActionsHost, stacked ? 0 : compact ? 2 : 3);
+        Grid.SetColumn(ActionsHost, stacked ? 0 : compact ? 2 : 1);
         Grid.SetColumnSpan(ActionsHost, stacked ? 4 : compact ? 2 : 1);
         ActionsHost.Margin = new Thickness(0, stacked ? 4 : 0, 0, 0);
         ActionsHost.HorizontalAlignment = stacked ? HorizontalAlignment.Left : HorizontalAlignment.Right;
 
         Grid.SetRow(NavRow, stacked ? 2 : compact ? 1 : 0);
-        Grid.SetColumn(NavRow, compact ? 0 : 1);
+        Grid.SetColumn(NavRow, tiny ? 0 : compact ? 2 : 3);
         Grid.SetColumnSpan(NavRow, tiny ? 4 : compact ? 2 : 1);
-        NavRow.Margin = new Thickness(compact ? 0 : 12, compact ? 6 : 0, 0, 0);
+        NavRow.Margin = new Thickness(0, compact ? 6 : 0, 0, 0);
 
         ModeSegmented.Visibility = narrow ? Visibility.Collapsed : Visibility.Visible;
+        ModeSegmented.HorizontalAlignment = compact ? HorizontalAlignment.Left : HorizontalAlignment.Right;
+        Grid.SetColumn(ModeSegmented, compact ? 0 : 2);
         Grid.SetRow(ModeSegmented, compact ? 1 : 0);
         Grid.SetColumnSpan(ModeSegmented, compact ? 2 : 1);
         ModeSegmented.Margin = new Thickness(0, compact ? 6 : 0, 0, 0);
         CompactMode.Visibility = narrow ? Visibility.Visible : Visibility.Collapsed;
+        CompactMode.HorizontalAlignment = tiny ? HorizontalAlignment.Right : HorizontalAlignment.Left;
+        Grid.SetColumn(CompactMode, tiny ? 2 : 0);
         Grid.SetRow(CompactMode, tiny ? 1 : stacked ? 2 : 1);
         CompactMode.Margin = new Thickness(0, tiny ? 4 : 6, 0, 0);
     }

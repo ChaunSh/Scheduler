@@ -14,6 +14,56 @@ namespace Scheduler.App.Helpers;
 
 internal static class CalendarDetails
 {
+    public static Button AllDayChip(FrameworkElement scope, AppWindowContext ctx, EvaluatedAllDayItemDto item,
+        Action<EvaluatedAllDayItemDto>? edit, Func<EvaluatedAllDayItemDto, Task>? delete)
+    {
+        var chip = AllDayButton(scope, ctx, item);
+        chip.Click += (_, _) => ShowFlyout(chip, ctx, item);
+        AttachContextMenu(chip, ctx, () => edit?.Invoke(item), () => delete?.Invoke(item) ?? Task.CompletedTask);
+        return chip;
+    }
+
+    public static Button AllDayButton(FrameworkElement scope, AppWindowContext ctx, EvaluatedAllDayItemDto item,
+        bool summary = false)
+    {
+        var marker = UiHelpers.CalendarMarker(item, scope);
+        var fill = !UiHelpers.IsHighContrast && !string.IsNullOrWhiteSpace(item.ColorHex) && marker is SolidColorBrush accent
+            ? new SolidColorBrush(Color.FromArgb(scope.ActualTheme == ElementTheme.Dark ? (byte)54 : (byte)34,
+                accent.Color.R, accent.Color.G, accent.Color.B))
+            : UiHelpers.Theme("ScheduleEventBrush", scope);
+        // Keep the colour on the content so button hover/pressed states don't replace the marker.
+        var button = new Button
+        {
+            Style = UiHelpers.AppStyle("SubtleButtonStyle"),
+            MinWidth = 0, MinHeight = summary ? 36 : 22,
+            Padding = new Thickness(0), BorderThickness = new Thickness(0),
+            HorizontalAlignment = HorizontalAlignment.Stretch,
+            HorizontalContentAlignment = HorizontalAlignment.Stretch,
+            VerticalContentAlignment = VerticalAlignment.Stretch,
+            Content = new Border
+            {
+                Background = fill,
+                BorderBrush = marker,
+                BorderThickness = UiHelpers.IsHighContrast ? new Thickness(3, 1, 1, 1) : new Thickness(3, 0, 0, 0),
+                CornerRadius = new CornerRadius(4),
+                Padding = summary ? new Thickness(10, 6, 10, 6) : new Thickness(5, 2, 4, 2),
+                Child = new TextBlock
+                {
+                    Text = summary ? $"{ctx.I18n.Get("Common.AllDay")}   {item.Title}" : item.Title,
+                    Style = UiHelpers.AppStyle(summary ? "BodyTextBlockStyle" : "CaptionTextBlockStyle"),
+                    Foreground = UiHelpers.Theme("ScheduleInkBrush", scope),
+                    FontWeight = FontWeights.SemiBold,
+                    VerticalAlignment = VerticalAlignment.Center,
+                    TextWrapping = summary ? TextWrapping.Wrap : TextWrapping.NoWrap,
+                    TextTrimming = TextTrimming.CharacterEllipsis
+                }
+            }
+        };
+        SetAccessibilityLabel(button, ctx, item);
+        ToolTipService.SetToolTip(button, Microsoft.UI.Xaml.Automation.AutomationProperties.GetName(button));
+        return button;
+    }
+
     public static Button BannerButton(FrameworkElement scope, AppWindowContext ctx, DayBannerDto banner,
         Action<EntityKind, Guid>? edit, bool compact = false, Action? openDay = null)
     {

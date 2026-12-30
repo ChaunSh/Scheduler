@@ -482,7 +482,6 @@ public sealed class TimelineViewControl : UserControl
             Spacing = 4,
             HorizontalAlignment = HorizontalAlignment.Stretch
         };
-        var subtleStyle = UiHelpers.AppStyle("SubtleButtonStyle");
         var allDayDeadlines = day.Deadlines.Where(d => d.IsAllDay).OrderBy(d => d.IsCompleted).ToList();
 
         const int limit = 3;
@@ -490,25 +489,7 @@ public sealed class TimelineViewControl : UserControl
             stack.Children.Add(CalendarDetails.BannerButton(this, _ctx, banner, BannerEditRequested));
 
         foreach (var ad in day.AllDayItems.Take(Math.Max(0, limit - day.Banners.Count)))
-        {
-            var chip = new Button
-            {
-                Background = UiHelpers.Theme("NeutralLogBackgroundBrush", this),
-                BorderBrush = UiHelpers.Theme("CardStrokeColorDefaultBrush", this),
-                BorderThickness = new Thickness(1),
-                CornerRadius = UiHelpers.ControlRadius,
-                Padding = new Thickness(4, 2, 4, 2),
-                HorizontalAlignment = HorizontalAlignment.Stretch,
-                HorizontalContentAlignment = HorizontalAlignment.Left,
-                MinWidth = 0,
-                MinHeight = 24,
-                Content = new TextBlock { Text = ad.Title, Style = UiHelpers.AppStyle("CaptionTextBlockStyle"), MaxLines = 1, TextTrimming = TextTrimming.CharacterEllipsis }
-            };
-            CalendarDetails.SetAccessibilityLabel(chip, _ctx, ad);
-            chip.Click += (_, _) => CalendarDetails.ShowFlyout(chip, _ctx, ad);
-            CalendarDetails.AttachContextMenu(chip, _ctx, () => AllDayEditRequested?.Invoke(ad), () => AllDayDeleteRequested?.Invoke(ad) ?? Task.CompletedTask);
-            stack.Children.Add(chip);
-        }
+            stack.Children.Add(CalendarDetails.AllDayChip(this, _ctx, ad, AllDayEditRequested, AllDayDeleteRequested));
 
         foreach (var ddl in allDayDeadlines.Take(Math.Max(0, limit - day.Banners.Count - day.AllDayItems.Count)))
         {

@@ -1,6 +1,6 @@
 # Scheduler Windows 模块与插件
 
-适用于 Windows Review v22 x64，插件接口版本为 1。Android 继续作为独立的日程副本，手机不安装这些插件。
+适用于 Windows Review v22、v23 x64，插件接口版本为 1。Android 继续作为独立的日程副本，手机不安装这些插件。
 
 ## 在应用里使用
 

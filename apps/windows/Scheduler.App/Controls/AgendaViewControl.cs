@@ -385,7 +385,7 @@ public sealed class AgendaViewControl : UserControl
         foreach (var ad in day.AllDayItems)
         {
             var btn = AgendaRow(lang.Get("Common.AllDay"), null, ad.Title, ad.Location,
-                UiHelpers.Theme("ScheduleMarkerBrush", this));
+                UiHelpers.CalendarMarker(ad, this));
             CalendarDetails.SetAccessibilityLabel(btn, _ctx, ad);
             btn.Click += (_, _) => CalendarDetails.ShowFlyout(btn, _ctx, ad);
             CalendarDetails.AttachContextMenu(btn, _ctx, () => AllDayEditRequested?.Invoke(ad),

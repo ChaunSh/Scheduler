@@ -52,7 +52,7 @@
                         </Grid.ColumnDefinitions>
                         <TextBlock x:Name="DateTitle" Style="{StaticResource TitleTextBlockStyle}" FontSize="24" FontWeight="SemiBold"
                                    Foreground="{ThemeResource ScheduleInkBrush}"
-                                   Text="{x:Bind Vm.RangeTitle, Mode=OneWay}"
+                                   MaxLines="1" Text="{x:Bind Vm.RangeTitle, Mode=OneWay}"
                                    TextTrimming="CharacterEllipsis" />
                         <FontIcon Grid.Column="1" Glyph="&#xE70D;" FontSize="12" />
                     </Grid>
@@ -60,43 +60,11 @@
                 <TextBlock
                     Style="{StaticResource CaptionTextBlockStyle}"
                     Foreground="{ThemeResource ScheduleSecondaryBrush}"
-                    Text="{x:Bind Vm.Subtitle, Mode=OneWay}"
+                    MinHeight="16" MaxLines="1" Text="{x:Bind Vm.Subtitle, Mode=OneWay}"
                     TextTrimming="CharacterEllipsis" />
             </StackPanel>
 
-            <StackPanel x:Name="NavRow" Grid.Column="1" Orientation="Horizontal" Spacing="2" VerticalAlignment="Center">
-                <Button x:Name="PrevButton" AutomationProperties.AutomationId="CalendarPrevButton" Style="{StaticResource SubtleButtonStyle}" Padding="8" Click="OnPrevClick">
-                    <Button.KeyboardAccelerators>
-                        <KeyboardAccelerator Modifiers="Menu" Key="Left" Invoked="OnPrevAccelInvoked" />
-                    </Button.KeyboardAccelerators>
-                    <FontIcon Glyph="&#xE76B;" FontSize="14" />
-                </Button>
-                <Button x:Name="TodayButton" CornerRadius="6" AutomationProperties.AutomationId="CalendarTodayButton" Content="{x:Bind Vm.TodayLabel, Mode=OneWay}" Click="OnTodayClick">
-                    <Button.KeyboardAccelerators>
-                        <KeyboardAccelerator Modifiers="Control" Key="T" Invoked="OnTodayAccelInvoked" />
-                    </Button.KeyboardAccelerators>
-                </Button>
-                <Button x:Name="NextButton" AutomationProperties.AutomationId="CalendarNextButton" Style="{StaticResource SubtleButtonStyle}" Padding="8" Click="OnNextClick">
-                    <Button.KeyboardAccelerators>
-                        <KeyboardAccelerator Modifiers="Menu" Key="Right" Invoked="OnNextAccelInvoked" />
-                    </Button.KeyboardAccelerators>
-                    <FontIcon Glyph="&#xE76C;" FontSize="14" />
-                </Button>
-                <Button x:Name="ZoomButton" AutomationProperties.AutomationId="CalendarZoomButton"
-                        Style="{StaticResource SubtleButtonStyle}" Padding="8"
-                        Visibility="{x:Bind helpers:XamlHelpers.BoolToVis(Vm.IsZoomVisible), Mode=OneWay}">
-                    <FontIcon Glyph="&#xE8A3;" FontSize="16" />
-                    <Button.Flyout>
-                        <Flyout Placement="Bottom">
-                            <StackPanel Spacing="6" MinWidth="200">
-                                <TextBlock x:Name="ZoomHeading" Style="{StaticResource BodyStrongTextBlockStyle}" />
-                                <Slider x:Name="ZoomSlider" AutomationProperties.AutomationId="CalendarZoomSlider"
-                                        ValueChanged="OnZoomValueChanged" />
-                            </StackPanel>
-                        </Flyout>
-                    </Button.Flyout>
-                </Button>
-            </StackPanel>
+            <Grid x:Name="ActionsHost" Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Right" />
 
             <toolkit:Segmented
                 x:Name="ModeSegmented"
@@ -122,7 +90,40 @@
                 <ComboBoxItem Content="{x:Bind Vm.AgendaLabel, Mode=OneWay}" />
             </ComboBox>
 
-            <Grid x:Name="ActionsHost" Grid.Column="3" VerticalAlignment="Center" HorizontalAlignment="Right" />
+            <StackPanel x:Name="NavRow" Grid.Column="3" HorizontalAlignment="Right" Orientation="Horizontal" Spacing="2" VerticalAlignment="Center">
+                <Button x:Name="ZoomButton" AutomationProperties.AutomationId="CalendarZoomButton"
+                        Style="{StaticResource SubtleButtonStyle}" Padding="8"
+                        Visibility="{x:Bind helpers:XamlHelpers.BoolToVis(Vm.IsTimeline), Mode=OneWay}"
+                        IsEnabled="{x:Bind Vm.CanZoom, Mode=OneWay}">
+                    <FontIcon Glyph="&#xE8A3;" FontSize="16" />
+                    <Button.Flyout>
+                        <Flyout Placement="Bottom">
+                            <StackPanel Spacing="6" MinWidth="200">
+                                <TextBlock x:Name="ZoomHeading" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                <Slider x:Name="ZoomSlider" AutomationProperties.AutomationId="CalendarZoomSlider"
+                                        ValueChanged="OnZoomValueChanged" />
+                            </StackPanel>
+                        </Flyout>
+                    </Button.Flyout>
+                </Button>
+                <Button x:Name="PrevButton" AutomationProperties.AutomationId="CalendarPrevButton" Style="{StaticResource SubtleButtonStyle}" Padding="8" Click="OnPrevClick">
+                    <Button.KeyboardAccelerators>
+                        <KeyboardAccelerator Modifiers="Menu" Key="Left" Invoked="OnPrevAccelInvoked" />
+                    </Button.KeyboardAccelerators>
+                    <FontIcon Glyph="&#xE76B;" FontSize="14" />
+                </Button>
+                <Button x:Name="TodayButton" CornerRadius="6" AutomationProperties.AutomationId="CalendarTodayButton" Content="{x:Bind Vm.TodayLabel, Mode=OneWay}" Click="OnTodayClick">
+                    <Button.KeyboardAccelerators>
+                        <KeyboardAccelerator Modifiers="Control" Key="T" Invoked="OnTodayAccelInvoked" />
+                    </Button.KeyboardAccelerators>
+                </Button>
+                <Button x:Name="NextButton" AutomationProperties.AutomationId="CalendarNextButton" Style="{StaticResource SubtleButtonStyle}" Padding="8" Click="OnNextClick">
+                    <Button.KeyboardAccelerators>
+                        <KeyboardAccelerator Modifiers="Menu" Key="Right" Invoked="OnNextAccelInvoked" />
+                    </Button.KeyboardAccelerators>
+                    <FontIcon Glyph="&#xE76C;" FontSize="14" />
+                </Button>
+            </StackPanel>
         </Grid>
 
         <Grid Grid.Row="1">

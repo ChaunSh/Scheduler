@@ -582,13 +582,7 @@ public sealed class ScheduleEditor : UserControl
 
         foreach (var ad in day.AllDayItems)
         {
-            var button = new Button
-            {
-                Content = new TextBlock { Text = $"{lang.Get("Common.AllDay")}   {ad.Title}", TextWrapping = TextWrapping.Wrap },
-                HorizontalAlignment = HorizontalAlignment.Stretch,
-                HorizontalContentAlignment = HorizontalAlignment.Left
-            };
-            CalendarDetails.SetAccessibilityLabel(button, _ctx, ad);
+            var button = CalendarDetails.AllDayButton(this, _ctx, ad, summary: true);
             button.Click += (_, _) => ShowAllDayItem(ad);
             _body.Children.Add(button);
         }
