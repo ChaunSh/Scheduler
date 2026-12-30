@@ -24,6 +24,8 @@ public sealed class CourseDocument
 
     private CourseDocument() { }
 
+    public static CourseDocument Online() => new();
+
     public static async Task<CourseDocument> ReadFileAsync(string path, string format, CancellationToken ct = default)
     {
         var extension = Path.GetExtension(path).ToLowerInvariant();

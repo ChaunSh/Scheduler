@@ -232,6 +232,13 @@ internal sealed partial class ModulesView : UserControl
         if (entry.Enabled && entry.Id is ModuleIds.Widget or ModuleIds.Canvas or ModuleIds.Mail or ModuleIds.Tablink)
             Option("Modules.Configure", "\uE713", () => { _openSettings(entry.Id); return Task.CompletedTask; });
         Option("Modules.Details", "\uE946", () => ReviewAsync(pkg, false, null));
+        if (entry.Enabled && manifest.LoginUrl != null)
+            Option("Modules.Logout", "\uE8AC", () =>
+            {
+                Catalog.Logout(pkg);
+                _ctx.Notify(Lang.Get("Modules.LoggedOut"));
+                return Task.CompletedTask;
+            });
         if (entry.Installed)
         {
             menu.Items.Add(new MenuFlyoutSeparator());
@@ -304,6 +311,8 @@ internal sealed partial class ModulesView : UserControl
             Lang.IsChinese && p.TitleZh != null ? p.TitleZh : p.Title)));
         if (pkg.HasScript)
             content.Children.Add(PluginUi.Text(Lang.Get("Modules.ScriptNotice"), "BodyStrongTextBlockStyle"));
+        if (m.NetworkHosts.Length > 0)
+            content.Children.Add(PluginUi.Text(PluginUi.NetworkNotice(Lang, m)));
         if (!pkg.IsBundled)
         {
             Note("SHA-256");
@@ -319,6 +328,16 @@ internal sealed partial class ModulesView : UserControl
             CloseButtonText = Lang.Get(install ? "Common.Cancel" : "Calendar.Close"),
             DefaultButton = ContentDialogButton.Close,
         };
+        if (install && m.NetworkHosts.Length > 0)
+        {
+            var label = Lang.Get(m.LoginUrl == null ? "Modules.NetworkGrant" : "Modules.LoginGrant");
+            var grant = new CheckBox { Content = PluginUi.Text(label) };
+            UiHelpers.SetAutomation(grant, "PluginNetworkGrant", label);
+            dialog.IsPrimaryButtonEnabled = false;
+            grant.Checked += (_, _) => dialog.IsPrimaryButtonEnabled = true;
+            grant.Unchecked += (_, _) => dialog.IsPrimaryButtonEnabled = false;
+            content.Children.Add(grant);
+        }
         UiHelpers.SetAutomation(dialog, "ModuleReviewDialog", m.DisplayName(Lang.IsChinese));
         return await dialog.ShowAsync() == ContentDialogResult.Primary;
     }

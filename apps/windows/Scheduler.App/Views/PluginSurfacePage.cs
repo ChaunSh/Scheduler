@@ -1,6 +1,7 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Scheduler.App.Helpers;
+using Scheduler.App.Controls;
 using Scheduler.Client.Modules;
 
 namespace Scheduler.App.Views;
@@ -23,6 +24,7 @@ internal sealed partial class PluginSurfacePage : UserControl
     private readonly PluginFields _fields;
     private Action? _cancelWork;
     private Button? _submit;
+    private readonly Button _logout;
 
     public PluginSurfacePage(AppWindowContext ctx, PluginRoute route)
     {
@@ -30,6 +32,14 @@ internal sealed partial class PluginSurfacePage : UserControl
         _route = route;
         var lang = ctx.I18n;
         var pkg = route.Module.Package;
+        _logout = PluginUi.Button(lang.Get("Modules.Logout"), "PluginLogout");
+        _logout.Click += (_, _) =>
+        {
+            ctx.Modules.Logout(pkg);
+            _result.Children.Clear();
+            _resultCard.Visibility = _status.Visibility = _logout.Visibility = Visibility.Collapsed;
+            ctx.Notify(lang.Get("Modules.LoggedOut"));
+        };
         var page = route.Page;
         var outer = new Grid { Padding = new Thickness(22, 6, 22, 28) };
         outer.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star), MaxWidth = 680 });
@@ -74,10 +84,14 @@ internal sealed partial class PluginSurfacePage : UserControl
         _fields = new PluginFields(page.Fields, lang.IsChinese, _form);
         if (page.Action != null)
         {
+            if (pkg.Manifest.NetworkHosts.Length > 0)
+                _form.Children.Add(UiHelpers.CreateSecondaryText(PluginUi.NetworkNotice(lang, pkg.Manifest), true, this));
             _submit = PluginUi.Button(lang.IsChinese && page.ActionZh != null ? page.ActionZh : page.Action,
                 "PluginRun", true);
             _submit.Click += OnSubmit;
-            _form.Children.Add(_submit);
+            var actions = new WrappingButtonPanel { Spacing = 8, Children = { _submit, _logout } };
+            _form.Children.Add(actions);
+            Loaded += (_, _) => UpdateSession();
             _form.Children.Add(_busy);
             _status.Visibility = Visibility.Collapsed;
             _form.Children.Add(_status);
@@ -89,6 +103,9 @@ internal sealed partial class PluginSurfacePage : UserControl
         UiHelpers.SetAutomation(this, route.Tag + "/content", route.Label(lang.IsChinese));
         Unloaded += (_, _) => _cancelWork?.Invoke();
     }
+
+    private void UpdateSession() =>
+        _logout.Visibility = _ctx.Modules.HasSession(_route.Module.Package) ? Visibility.Visible : Visibility.Collapsed;
 
     private void StyleResult()
     {
@@ -102,12 +119,17 @@ internal sealed partial class PluginSurfacePage : UserControl
         using var work = new CancellationTokenSource();
         _cancelWork = work.Cancel;
         _submit.IsEnabled = false;
+        _logout.IsEnabled = false;
         _result.Children.Clear();
         _resultCard.Visibility = _status.Visibility = Visibility.Collapsed;
         _busy.Visibility = Visibility.Visible;
         _busy.IsIndeterminate = true;
         try
         {
+            var package = _route.Module.Package;
+            if (package.Manifest.LoginUrl != null && !_ctx.Modules.HasSession(package)
+                && !await PluginLogin.ShowAsync(_ctx, package, work.Token)) return;
+            work.Token.ThrowIfCancellationRequested();
             var response = await new PluginRuntime(_ctx.Modules)
                 .RunPageAsync(_route, _fields.Read(), _ctx.I18n.IsChinese, work.Token);
             if (work.IsCancellationRequested || !IsLoaded) return;
@@ -144,6 +166,8 @@ internal sealed partial class PluginSurfacePage : UserControl
             _busy.IsIndeterminate = false;
             _busy.Visibility = Visibility.Collapsed;
             _submit.IsEnabled = true;
+            _logout.IsEnabled = true;
+            UpdateSession();
             _cancelWork = null;
         }
     }

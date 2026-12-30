@@ -157,6 +157,33 @@ class CalendarScreenTest {
         ui.onAllNodesWithText("Lab 1").assertCountEquals(1)
     }
 
+    private fun checkTabletRail(agenda: String, name: String, dark: Boolean) {
+        val controller = calendar(dark = dark)
+        val rail = ui.onNodeWithTag("calendar-rail")
+        val bounds = rail.fetchSemanticsNode().boundsInRoot
+        Assert.assertEquals(ui.onRoot().fetchSemanticsNode().boundsInRoot.height, bounds.height, 1f)
+        val last = ui.onNode(hasText(agenda) and hasAnyAncestor(hasTestTag("calendar-rail")))
+        last.assertIsDisplayed()
+        Assert.assertTrue(last.fetchSemanticsNode().boundsInRoot.center.y > bounds.height * 0.75f)
+        snap(name)
+        last.performClick()
+        ui.runOnIdle { Assert.assertEquals(3, controller.selectedTab) }
+    }
+
+    @Config(qualifiers = "zh-rCN-w800dp-h1200dp-port-mdpi")
+    @Test fun portraitTabletRail() = checkTabletRail("议程", "tablet-portrait", false)
+
+    @Config(qualifiers = "en-rUS-w1280dp-h800dp-land-mdpi")
+    @Test fun landscapeTabletRail() = checkTabletRail("Agenda", "tablet-landscape", true)
+
+    @Config(qualifiers = "en-rUS-w720dp-h280dp-land-mdpi")
+    @Test fun shortRailCanScroll() {
+        val controller = calendar(fontScale = 1.4f)
+        ui.onNode(hasText("Agenda") and hasAnyAncestor(hasTestTag("calendar-rail")))
+            .performScrollTo().assertIsDisplayed().performClick()
+        ui.runOnIdle { Assert.assertEquals(3, controller.selectedTab) }
+    }
+
     @Config(qualifiers = "en-rUS-w720dp-h320dp-land-xhdpi")
     @Test fun addMenuInLandscape() {
         val controller = calendar()

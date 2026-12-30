@@ -1,0 +1,25 @@
+{
+  "apiVersion": 1,
+  "id": "example.online",
+  "version": "1.0.0",
+  "name": "Online timetable",
+  "nameZh": "在线示例课表",
+  "author": "Scheduler",
+  "description": "Read two sample meetings from the public Scheduler repository. No form or term data is uploaded.",
+  "descriptionZh": "从 Scheduler 公开仓库读取两条示例课程时段。示例不会上传表单或学期数据。",
+  "permissions": ["import", "pages", "javascript", "network"],
+  "networkHosts": ["raw.githubusercontent.com"],
+  "importer": { "format": "network", "useScript": true },
+  "pages": [
+    {
+      "key": "meetings",
+      "title": "Example classes",
+      "titleZh": "示例课程",
+      "icon": "calendar",
+      "body": "Preview the public timetable here. Use Course import to add it to a term.",
+      "bodyZh": "在这里查看公开示例课表。如需添加到学期，请在课程导入时选择「在线示例课表」。",
+      "action": "Load classes",
+      "actionZh": "获取课程"
+    }
+  ]
+}

@@ -181,8 +181,159 @@ internal static class ModuleTests
         c.Install(Example());
         var result = await Run(c);
         Check(result.Text == "练习" && result.Rows.Select(r => r.Value).SequenceEqual(["4", "100", "5"]), "action");
-        c.Install(Example("function run(i) { return {text:[typeof System,typeof importNamespace,typeof require,typeof process,typeof fetch,typeof console].join(',')}; }", "1.1.0"));
-        Check((await Run(c)).Text == "undefined,undefined,undefined,undefined,undefined,undefined", "no host objects");
+        c.Install(Example("function run(i) { return {text:[typeof System,typeof importNamespace,typeof require,typeof process,typeof fetch,typeof console,typeof http,typeof __send].join(',')}; }", "1.1.0"));
+        Check((await Run(c)).Text == string.Join(',', Enumerable.Repeat("undefined", 8)), "no host objects");
+    }
+
+    public static async Task Online()
+    {
+        var manifest = File.ReadAllText(FileIn("online/plugin.json"));
+        var source = File.ReadAllText(FileIn("online/main.js"));
+        PluginPackage Make(string json, string? script = null) =>
+            PluginPackage.Read(Zip(("plugin.json", json), ("main.js", script ?? source)));
+        var sample = Make(manifest);
+        Check(sample.Manifest.NetworkHosts.SequenceEqual(["raw.githubusercontent.com"]), "explicit network grant");
+        foreach (var host in new[] { "localhost", "127.0.0.1", "0x7f.0.0.1", "*.example.org", "example.org:443",
+            "private.local", "dev.internal", "bad.example/", "example.org.", "a@b.net", "a.b" })
+            Reject(() => Make(manifest.Replace("raw.githubusercontent.com", host)), "Permissions");
+        Reject(() => Make(manifest.Replace("\"javascript\", \"network\"", "\"javascript\"")), "Permissions");
+        Reject(() => Make(manifest.Replace("[\"raw.githubusercontent.com\"]", "[]")), "Format");
+        Reject(() => Make(manifest.Replace("[\"raw.githubusercontent.com\"]", "[\"a.co\",\"a.co\"]")), "Permissions");
+        using var scope = new Scope();
+        var c = scope.Catalog;
+        var pkg = Make(manifest, """
+            function run(input) {
+                if (typeof http.request !== "function" || typeof __send !== "undefined") throw Error();
+                if (input.kind === "page") return { text: http.request({url:"https://unlisted.invalid/"}).body };
+                if (input.format !== "network" || input.text !== "" || input.rows.length) throw Error();
+                return [{ code:"CS101", title:"Online", days:"Tue", start:"08:30", end:"09:50" }];
+            }
+            """);
+        c.Install(pkg);
+        var result = await LocalPreview(c, pkg, CourseDocument.Online());
+        Check(result.Courses.Single().Slots.Count == 1, "online draft without file or clipboard");
+        try
+        {
+            await new PluginRuntime(c).RunPageAsync(c.Routes.Single(), new Dictionary<string,string>(), false);
+            throw new Exception("Unlisted host reached");
+        }
+        catch (PluginException e) when (e.Code == "NetworkDenied") { }
+    }
+
+    private sealed class ResponseStub(Func<HttpRequestMessage, HttpResponseMessage> handle) : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken token)
+            => Task.FromResult(handle(request));
+    }
+
+    public static async Task HttpPolicy()
+    {
+        foreach (var blocked in new[] { "127.0.0.1", "10.0.0.1", "172.31.0.1", "192.168.1.1", "169.254.169.254",
+            "100.64.0.1", "198.18.0.1", "::1", "fe80::1", "fc00::1", "2002::1", "::ffff:10.0.0.1", "64:ff9b::1" })
+            Check(!PluginHttp.Public(IPAddress.Parse(blocked)), "nonpublic address " + blocked);
+        Check(PluginHttp.Public(IPAddress.Parse("1.1.1.1")) && PluginHttp.Public(IPAddress.Parse("2606:4700:4700::1111")), "public DNS");
+        const string url = "https://api.example.org/schedule";
+        static async Task Deny(object options, string reason = "NetworkDenied")
+        {
+            using var http = new PluginHttp(["api.example.org"], new ResponseStub(_ => throw new Exception("sent request")));
+            try { await http.SendAsync(JsonSerializer.Serialize(options)); throw new Exception("Expected request rejection"); }
+            catch (PluginException e) when (e.Code == reason) { }
+        }
+        foreach (string target in new[] { "http://api.example.org", "https://api.example.org:9443", "https://api.example.org.evil.test",
+            "https://api.example.org@evil.test", "https://name@api.example.org", "https://127.0.0.1", "file:///test", "https://sub.api.example.org" })
+            await Deny(new { url = target });
+        await Deny(new { url, method = "PUT" });
+        await Deny(new { url, headers = new { Host = "another.example" } });
+        await Deny(new { url, headers = new { Accept = "text/plain\r\nBad: test" } });
+        await Deny(new { url, method = "POST", body = new string('x', 262145) }, "NetworkLimit");
+        int sent = 0;
+        using var client = new PluginHttp(["api.example.org"], new ResponseStub(request =>
+        {
+            sent++;
+            if (sent == 1)
+            {
+                Check(request.Method == HttpMethod.Post && request.Content!.ReadAsStringAsync().Result == "测试"
+                    && request.Content.Headers.ContentType!.MediaType == "application/json", "POST content");
+                return new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent("响应") };
+            }
+            if (sent == 2)
+                return new HttpResponseMessage(HttpStatusCode.Redirect) { Headers = { Location = new Uri("https://other.example/") } };
+            return new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(new byte[1048577]) };
+        }));
+        var response = await client.SendAsync(JsonSerializer.Serialize(new { url, method = "POST", body = "测试",
+            headers = new Dictionary<string,string> { ["Content-Type"] = "application/json" } }));
+        using var parsed = JsonDocument.Parse(response);
+        Check(parsed.RootElement.GetProperty("ok").GetBoolean() && parsed.RootElement.GetProperty("body").GetString() == "响应", "UTF-8 response");
+        var get = JsonSerializer.Serialize(new { url });
+        Check((await client.SendAsync(get)).Contains("\"status\":302") && sent == 2, "no second request on redirect");
+        for (int i = 0; i < 3; i++)
+        {
+            try { await client.SendAsync(get); throw new Exception("Expected network limit"); }
+            catch (PluginException e) when (e.Code == "NetworkLimit") { }
+        }
+        Check(sent == 4, "call count limit");
+    }
+
+    public static async Task WebLogin()
+    {
+        var manifest = File.ReadAllText(FileIn("weblogin/plugin.json"));
+        PluginPackage Make(string json, string? script = null) => PluginPackage.Read(Zip(
+            ("plugin.json", json), ("main.js", script ?? File.ReadAllText(FileIn("weblogin/main.js")))));
+        var pkg = Make(manifest);
+        Check(pkg.Manifest.AllowsLoginNavigation("https://sso.campus.example/verify?next=a"), "SSO redirect");
+        foreach (string link in new[] { "http://portal.campus.example", "https://sso.campus.example.bad.example/",
+            "https://a@sso.campus.example", "https://other.example", "https://sso.campus.example:9443", "file:///tmp" })
+            Check(!pkg.Manifest.AllowsLoginNavigation(link), "blocked navigation");
+        Reject(() => Make(manifest.Replace(", \"webLogin\"", "")), "Permissions");
+        Reject(() => Make(manifest.Replace("https://portal.campus.example", "https://other.example")), "Permissions");
+        Reject(() => Make(manifest.Replace("[\"portal.campus.example\"]", "[\"other.example\"]")), "Permissions");
+        using var scope = new Scope();
+        var c = scope.Catalog;
+        c.Install(pkg);
+        try { await LocalPreview(c, pkg, CourseDocument.Online()); throw new Exception("required session"); }
+        catch (PluginException ex) when (ex.Code == "LoginRequired") { }
+        var isolated = new Cookie("only_sso", "private", "/", "sso.campus.example");
+        Reject(() => c.StartSession(pkg, [isolated]), "NoSession");
+        var expired = new Cookie("old", "sample", "/", "portal.campus.example") { Expired = true };
+        Reject(() => c.StartSession(pkg, [expired]), "NoSession");
+        var cookie = new Cookie("course", "sample", "/api", ".campus.example") { Secure = true, HttpOnly = true };
+        c.StartSession(pkg, [cookie, isolated]);
+        var session = c.CurrentSession(pkg)!;
+        Check(!new ModuleCatalog(scope.Root).HasSession(pkg), "no session persisted");
+        int calls = 0;
+        using var http = new PluginHttp(pkg.Manifest.NetworkHosts, new ResponseStub(request =>
+        {
+            calls++;
+            string value = request.Headers.TryGetValues("Cookie", out var cookies) ? cookies.Single() : "";
+            Check(value == (calls switch { 1 => "course=sample", 2 => "course=renewed", _ => "" }), "cookie scope and rotation");
+            var response = new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent("classes") };
+            response.Headers.Add("Set-Cookie", "course=renewed; Path=/api; Secure; HttpOnly");
+            return response;
+        }));
+        const string query = """{"url":"https://portal.campus.example/api/timetable"}""";
+        string answer = await http.SendAsync(query, session);
+        Check(!answer.Contains("renewed") && !answer.Contains("sample"), "no cookie headers in script result");
+        await http.SendAsync(query, session);
+        await http.SendAsync(query);
+        await http.SendAsync(query.Replace("/api/", "/public/"), session);
+        c.SetEnabled(pkg.Id, false);
+        Check(!c.HasSession(pkg) && session.Revoked.IsCancellationRequested, "disable revokes");
+        c.SetEnabled(pkg.Id, true);
+        c.StartSession(pkg, [cookie]);
+        var next = Make(manifest.Replace("1.0.0", "1.0.1"), """
+            function run() {
+                if (typeof session.request!=="function" || !session.logout()) throw Error();
+                return [{code:"CS102",title:"Demo",days:"Mon",start:"10:00",end:"11:00"}];
+            }
+            """);
+        c.Install(next);
+        Check(!c.HasSession(pkg) && !c.HasSession(next), "updated package needs fresh session");
+        c.StartSession(next, [cookie]);
+        await LocalPreview(c, next, CourseDocument.Online());
+        Check(!c.HasSession(next), "script logout");
+        c.StartSession(next, [cookie]);
+        c.Remove(next.Id);
+        Check(!c.HasSession(next), "uninstall revokes");
     }
 
     public static async Task StalePlugin()

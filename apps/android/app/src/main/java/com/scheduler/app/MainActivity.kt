@@ -8,6 +8,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.verticalScroll
@@ -312,17 +313,24 @@ internal fun CalendarSurface(controller: SchedulerStateController, snackbarHostS
         }
         Row(Modifier.fillMaxSize()) {
             if (rail) NavigationRail(
-                containerColor = colors.surface,
-                modifier = Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState()),
+                containerColor = colors.surfaceContainer,
+                modifier = Modifier.fillMaxHeight().testTag("calendar-rail"),
             ) {
-                if (!typing) createButton()
-                tabs.forEach { (idx, label, icon) ->
-                    NavigationRailItem(
-                        selected = controller.selectedTab == idx,
-                        onClick = { controller.selectedTab = idx },
-                        icon = { Icon(icon, contentDescription = null) },
-                        label = { Text(label, maxLines = 1) },
-                    )
+                // Keep the rail bounded by the window. Only its contents scroll in short windows.
+                Column(
+                    modifier = Modifier.fillMaxHeight().verticalScroll(androidx.compose.foundation.rememberScrollState()),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.SpaceEvenly,
+                ) {
+                    if (!typing) createButton()
+                    tabs.forEach { (idx, label, icon) ->
+                        NavigationRailItem(
+                            selected = controller.selectedTab == idx,
+                            onClick = { controller.selectedTab = idx },
+                            icon = { Icon(icon, contentDescription = null) },
+                            label = { Text(label, maxLines = 1) },
+                        )
+                    }
                 }
             }
             Scaffold(

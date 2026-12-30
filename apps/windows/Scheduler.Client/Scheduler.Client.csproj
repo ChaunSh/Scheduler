@@ -7,6 +7,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
+    <InternalsVisibleTo Include="Scheduler.Tests" />
     <EmbeddedResource Include="Modules/Bundled/*.json" LogicalName="Scheduler.Modules.%(Filename)%(Extension)" WithCulture="false" />
     <EmbeddedResource Include="../Scheduler.App/Strings/en-US/Resources.resw" LogicalName="Strings.en-US.resw" WithCulture="false" />
     <EmbeddedResource Include="../Scheduler.App/Strings/zh-CN/Resources.resw" LogicalName="Strings.zh-CN.resw" WithCulture="false" />

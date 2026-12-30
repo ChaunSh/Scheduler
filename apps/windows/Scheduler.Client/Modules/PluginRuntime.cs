@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Buffers.Binary;
 using System.Text;
 using System.Text.Json;
 using Scheduler.Client.Services;
@@ -49,7 +50,8 @@ public sealed class PluginRuntime(ModuleCatalog catalog)
             var host = Path.Combine(AppContext.BaseDirectory, "Scheduler.PluginHost.exe");
             if (!File.Exists(host)) throw new PluginException("Host");
             using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
-            timeout.CancelAfter(TimeSpan.FromSeconds(5));
+            var networkHosts = pkg.Manifest.NetworkHosts;
+            timeout.CancelAfter(TimeSpan.FromSeconds(networkHosts.Length == 0 ? 5 : 25));
             var token = timeout.Token;
             var info = new ProcessStartInfo
             {
@@ -75,7 +77,10 @@ public sealed class PluginRuntime(ModuleCatalog catalog)
                 }, process);
                 var discard = process.StandardError.BaseStream.CopyToAsync(Stream.Null, token);
                 await JsonSerializer.SerializeAsync(process.StandardInput.BaseStream,
-                    new { Script = pkg.Script, Input = data }, cancellationToken: token);
+                    new { Script = pkg.Script, Input = data, Network = networkHosts.Length > 0,
+                        WebLogin = pkg.Manifest.LoginUrl != null }, cancellationToken: token);
+                await process.StandardInput.WriteLineAsync(ReadOnlyMemory<char>.Empty, token);
+                bool signedOut = await ServeAsync(process, pkg, token);
                 process.StandardInput.Close();
                 // The worker also checks its own UTF-8 output size before writing anything.
                 var bytes = new byte[1024 * 1024 + 1];
@@ -84,7 +89,7 @@ public sealed class PluginRuntime(ModuleCatalog catalog)
                 await process.WaitForExitAsync(token);
                 await discard;
                 token.ThrowIfCancellationRequested();
-                if (process.ExitCode != 0) throw new PluginException("Script");
+                if (process.ExitCode != 0) throw new PluginException(signedOut ? "LoginRequired" : "Script");
                 catalog.RequireCurrent(pkg);
                 return JsonSerializer.Deserialize<T>(bytes.AsSpan(0, count), PluginSchema.Json)
                     ?? throw new PluginException("Output");
@@ -103,5 +108,45 @@ public sealed class PluginRuntime(ModuleCatalog catalog)
             throw new PluginException("Host", e);
         }
         finally { Capacity.Release(); }
+    }
+
+    // A zero byte starts the final result. Intermediate frames have a bounded little-endian length.
+    private async Task<bool> ServeAsync(Process child, PluginPackage pkg, CancellationToken ct)
+    {
+        var stream = child.StandardOutput.BaseStream;
+        var header = new byte[4];
+        var session = catalog.CurrentSession(pkg);
+        using var http = pkg.Manifest.NetworkHosts.Length > 0 ? new PluginHttp(pkg.Manifest.NetworkHosts) : null;
+        bool signedOut = false;
+        int frames = 0;
+        while (await stream.ReadAsync(header.AsMemory(0, 1), ct) != 0 && header[0] != 0)
+        {
+            var op = header[0];
+            if (http == null || op > 3 || (op != 1 && pkg.Manifest.LoginUrl == null))
+                throw new PluginException("NetworkDenied");
+            if (++frames > 5) throw new PluginException("NetworkLimit");
+            catalog.RequireCurrent(pkg);
+            await stream.ReadExactlyAsync(header, ct);
+            int size = BinaryPrimitives.ReadInt32LittleEndian(header);
+            if (size is < 0 or > 1048576) throw new PluginException("NetworkLimit");
+            var data = new byte[size];
+            await stream.ReadExactlyAsync(data, ct);
+            string reply;
+            if (op == 3)
+            {
+                if (catalog.CurrentSession(pkg) == session) catalog.Logout(pkg);
+                session = null;
+                signedOut = true;
+                reply = "true";
+            }
+            else
+            {
+                if (op == 2 && (session == null || session.Revoked.IsCancellationRequested))
+                    throw new PluginException("LoginRequired");
+                reply = await http.SendAsync(Utf8.GetString(data), op == 2 ? session : null, ct);
+            }
+            await child.StandardInput.WriteLineAsync(reply.AsMemory(), ct);
+        }
+        return signedOut;
     }
 }

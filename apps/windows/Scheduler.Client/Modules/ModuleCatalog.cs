@@ -29,6 +29,7 @@ public sealed class ModuleCatalog
     private readonly string _settings;
     private CatalogFile _state = new(1, Guid.Empty, new());
     private readonly Dictionary<string, PluginPackage> _packagesById = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, PluginSession> _sessions = new(StringComparer.Ordinal);
     private static readonly IReadOnlyList<PluginPackage> Bundles = PluginPackage.Bundled;
 
     public static string DefaultDirectory => Path.Combine(
@@ -59,6 +60,30 @@ public sealed class ModuleCatalog
     public bool IsCurrent(PluginPackage package) => Enabled(package.Id)
         && _packagesById[package.Id].Digest == package.Digest;
 
+    public void StartSession(PluginPackage package, IEnumerable<System.Net.Cookie> cookies)
+    {
+        RequireCurrent(package);
+        if (package.Manifest.LoginUrl == null) throw new PluginException("Permissions");
+        var session = new PluginSession(package, cookies);
+        Logout(package);
+        _sessions.Add(package.Digest, session);
+    }
+
+    public void Logout(PluginPackage package)
+    {
+        if (_sessions.Remove(package.Digest, out var session)) session.Revoke();
+    }
+
+    public bool HasSession(PluginPackage package) => CurrentSession(package) != null;
+    internal PluginSession? CurrentSession(PluginPackage package) => _sessions.GetValueOrDefault(package.Digest);
+
+    private void DropInactiveSessions()
+    {
+        var enabled = Entries.Where(e => e.Enabled).Select(e => e.Package.Digest).ToHashSet();
+        foreach (var key in _sessions.Keys.Where(k => !enabled.Contains(k)).ToList())
+            if (_sessions.Remove(key, out var old)) old.Revoke();
+    }
+
     // Long-lived pages must recheck the on-disk registration before using a package.
     // Another Scheduler instance may have disabled, uninstalled or updated it.
     internal void RequireCurrent(PluginPackage package)
@@ -76,6 +101,7 @@ public sealed class ModuleCatalog
     public void Refresh()
     {
         Reload();
+        DropInactiveSessions();
         Changed?.Invoke();
     }
 
@@ -198,6 +224,7 @@ public sealed class ModuleCatalog
             if (previous != null && !installed.Values.Any(r => r.Digest == previous.Digest))
                 TryDelete(BlobPath(previous.Digest));
         }
+        DropInactiveSessions();
         Changed?.Invoke();
     }
 

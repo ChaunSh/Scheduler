@@ -24,11 +24,11 @@ Scheduler 把日历保存在本机。Windows 可独立使用，Android 在离线
 
 | 下载 | 使用方式 |
 | --- | --- |
-| [Windows 安装版 · x64](https://github.com/ChaunSh/Scheduler/releases/download/review-v23/Scheduler-Windows-Setup-Review-v23-x64.exe) | 退出旧版及托盘程序后覆盖安装。此版本的安装程序未签名。 |
-| [Windows 便携版 · x64](https://github.com/ChaunSh/Scheduler/releases/download/review-v23/Scheduler-Windows-Review-v23-x64.zip) | 完整解压，运行 `Scheduler.App.exe`。保留同目录下的后台和插件运行文件。 |
-| [Android 0.4.2 · 通用 APK](https://github.com/ChaunSh/Scheduler/releases/download/review-v23/Scheduler-Android-v0.4.2-universal.apk) | Android 8.0 及以上，支持 arm64-v8a 和 x86_64。升级时直接覆盖安装，保留本地修改和待同步操作。 |
+| [Windows 安装版 · x64](https://github.com/ChaunSh/Scheduler/releases/download/review-v24/Scheduler-Windows-Setup-Review-v24-x64.exe) | 退出旧版及托盘程序后覆盖安装。此版本的安装程序未签名。 |
+| [Windows 便携版 · x64](https://github.com/ChaunSh/Scheduler/releases/download/review-v24/Scheduler-Windows-Review-v24-x64.zip) | 完整解压，运行 `Scheduler.App.exe`。保留同目录下的后台和插件运行文件。 |
+| [Android 0.4.3 · 通用 APK](https://github.com/ChaunSh/Scheduler/releases/download/review-v24/Scheduler-Android-v0.4.3-universal.apk) | Android 8.0 及以上，支持 arm64-v8a 和 x86_64。升级时直接覆盖安装，保留本地修改和待同步操作。 |
 
-可用 PowerShell 的 `Get-FileHash -Algorithm SHA256 文件名` 与[发布校验清单](https://github.com/ChaunSh/Scheduler/releases/download/review-v23/SHA256SUMS.txt)核对。Windows 安装版与便携版默认共用 `%LOCALAPPDATA%\Scheduler`。备份时请完全退出应用，复制整个数据目录。目录中可能含私人邮件和带令牌的订阅地址，请妥善保管。
+可用 PowerShell 的 `Get-FileHash -Algorithm SHA256 文件名` 与[发布校验清单](https://github.com/ChaunSh/Scheduler/releases/download/review-v24/SHA256SUMS.txt)核对。Windows 安装版与便携版默认共用 `%LOCALAPPDATA%\Scheduler`。备份时请完全退出应用，复制整个数据目录。目录中可能含私人邮件和带令牌的订阅地址，请妥善保管。
 
 ## 第一次使用
 
@@ -49,7 +49,8 @@ Scheduler 把日历保存在本机。Windows 可独立使用，Android 在离线
 
 - **适配本校课表**。修改[教务处示例](apps/windows/PluginSamples/school)的列名映射，使用附带的 CSV 验证结果。
 - **添加独立页面**。[学习计划示例](apps/windows/PluginSamples/study)演示导航、设置表单与本地脚本，也能导入按节次表示的课表。
-- **试用插件**。解压[示例开发包](https://github.com/ChaunSh/Scheduler/releases/download/review-v23/Scheduler-Plugin-Starter-v1.zip)，点击「安装插件」，选择其中的 `.schedplugin` 文件并核对权限。脚本在独立进程中运行，未提供操作系统级沙箱。请只安装信任的插件。
+- **在线取课**。[在线课表示例](apps/windows/PluginSamples/online)可以直接获取公开课表。[校园登录模板](apps/windows/PluginSamples/weblogin)供开发者适配学校统一认证。安装时请核对访问域名，登录只在学校网页完成。
+- **试用插件**。解压[示例开发包](https://github.com/ChaunSh/Scheduler/releases/download/review-v24/Scheduler-Plugin-Starter-v1.zip)，点击「安装插件」，选择其中的 `.schedplugin` 文件并核对权限。脚本在独立进程中运行，未提供操作系统级沙箱。请只安装信任的插件。
 
 查看[插件接口与打包指南](docs/WINDOWS_PLUGINS.md)和[清单 Schema](docs/plugin-v1.schema.json)。
 

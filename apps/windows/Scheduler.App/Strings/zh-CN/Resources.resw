@@ -635,6 +635,25 @@
   <data name="Modules_PerSettings" xml:space="preserve"><value>在本机保存本插件的设置</value></data>
   <data name="Modules_PerPages" xml:space="preserve"><value>在导航栏中添加独立页面</value></data>
   <data name="Modules_PerJavascript" xml:space="preserve"><value>提交操作时运行 JavaScript</value></data>
+  <data name="Modules_PerNetwork" xml:space="preserve"><value>访问指定的 HTTPS 域名</value></data>
+  <data name="Modules_NetworkGrant" xml:space="preserve"><value>允许此插件访问以上域名</value></data>
+  <data name="Modules_NetworkNotice" xml:space="preserve"><value>运行时，插件可将提交的内容、学期信息和已保存的插件设置发送至以下域名。&#xA;{0}</value></data>
+  <data name="Modules_Fetch" xml:space="preserve"><value>在线获取</value></data>
+  <data name="Modules_PerWebLogin" xml:space="preserve"><value>在独立窗口登录并以你的身份请求数据</value></data>
+  <data name="Modules_LoginNotice" xml:space="preserve"><value>登录入口为 {0}。允许登录跳转到 {1}。插件可使用登录状态访问上述数据接口。</value></data>
+  <data name="Modules_LoginGrant" xml:space="preserve"><value>允许插件联网并使用我的网页登录会话</value></data>
+  <data name="Modules_SignIn" xml:space="preserve"><value>网页登录</value></data>
+  <data name="Modules_Logout" xml:space="preserve"><value>退出登录</value></data>
+  <data name="Modules_LoggedOut" xml:space="preserve"><value>此插件的本地登录状态已清除。</value></data>
+  <data name="Modules_LoginHint" xml:space="preserve"><value>请核对学校域名，在网页中完成登录后继续。仅本次运行保留登录状态。</value></data>
+  <data name="Modules_LoginDone" xml:space="preserve"><value>使用此会话继续</value></data>
+  <data name="Modules_LoginBlocked" xml:space="preserve"><value>网页加载失败或跳转域名未获授权。请核对学校网址。</value></data>
+  <data name="Modules_Error_Browser" xml:space="preserve"><value>无法打开登录窗口。请检查 WebView2 运行时。</value></data>
+  <data name="Modules_Error_NoSession" xml:space="preserve"><value>未找到可用于取课域名的登录状态。请完成网页登录后重试。</value></data>
+  <data name="Modules_Error_LoginRequired" xml:space="preserve"><value>请重新登录学校网站。</value></data>
+  <data name="Modules_Error_NetworkDenied" xml:space="preserve"><value>联网请求已阻止。请检查插件声明的域名和请求格式。</value></data>
+  <data name="Modules_Error_NetworkFailed" xml:space="preserve"><value>无法获取在线数据。请检查网络和服务状态后重试。</value></data>
+  <data name="Modules_Error_NetworkLimit" xml:space="preserve"><value>插件超出了请求次数或数据大小限制。</value></data>
   <data name="Modules_PerPortal" xml:space="preserve"><value>点击后在浏览器中打开学校教务系统</value></data>
   <data name="Modules_Error_Archive" xml:space="preserve"><value>请使用根目录只含 plugin.json 和可选 main.js 的 ZIP 包。</value></data>
   <data name="Modules_Error_Manifest" xml:space="preserve"><value>插件清单格式错误或信息不完整。</value></data>

@@ -1,0 +1,15 @@
+{
+  "apiVersion": 1,
+  "id": "example.weblogin",
+  "version": "1.0.0",
+  "name": "Campus login template",
+  "nameZh": "校园登录模板",
+  "description": "Developer template. Replace the example domains, endpoint and data mapping before use.",
+  "descriptionZh": "开发模板。使用前请替换学校域名、接口和字段映射。",
+  "author": "Scheduler",
+  "permissions": ["import", "javascript", "network", "webLogin"],
+  "loginUrl": "https://portal.campus.example/login",
+  "allowedHosts": ["portal.campus.example", "sso.campus.example"],
+  "networkHosts": ["portal.campus.example"],
+  "importer": { "format": "network", "useScript": true }
+}

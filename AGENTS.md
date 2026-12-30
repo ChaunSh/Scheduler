@@ -305,3 +305,11 @@ dotnet apps/windows/Scheduler.Tests/bin/x64/Debug/net10.0/Scheduler.Tests.dll
 - `CalendarPage.xaml` 由星号列容纳日期和学期文字，右端依次为上一时段、今天、下一时段。缩放按钮在这组操作左侧。`CalendarPage.OnCalendarSizeChanged` 负责窄窗换行和对齐。加载期间用 `CalendarViewModel.IsTimeline` 保留缩放按钮位置，用 `CanZoom` 控制可用性。翻页时不重新测算固定标题宽度。
 - `Scheduler.Tests/Program.cs` 覆盖跨年换日时的缩放状态、全天活动与个人事件的颜色及单项改色。Windows x64 Debug、Release 均零警告和零错误，分别通过 55/55，配套发布后台复测 55/55。隔离 WinUI 测试使用临时库，验证四种视图在改色前后的控件颜色、明暗主题、中文与英文，11 种宽度共 28 组布局和 112 次前后翻页均通过。测试包已注销，未切换系统高对比度。
 - 交付路径为 `dist/windows/Review-v23-x64/`、同目录的 v23 安装包、便携 ZIP 和 SHA256SUMS。安装器未签名，内部版本仍为 0.1.0。已备份后原位覆盖 v22，539 个程序文件与发布目录、ZIP 逐项一致，36 个数据及偏好文件安装前后哈希一致，未启动安装版。GitHub 标签为 `review-v23`，附件校验清单在 `dist/github/review-v23/SHA256SUMS.txt`。守护进程、Android 0.4.2、插件开发包与示例沿用 v22 原文件。共享引擎、Tablink 取数与传输逻辑均未改变。
+
+## Windows Review v24 与 Android 0.4.3 · 独立联网、校园登录与平板导航
+
+- Android `MainActivity.kt` 的 `CalendarSurface` 在宽度 ≥ 600 dp 时固定导航栏高度，滚动只作用于内层 Column，新建和四个视图按剩余高度均布。小窗保留底部导航。versionCode 9。Robolectric 新增中英文平板竖屏、深色横屏和低高度大字体滚动检查，45/45 通过，lint 0 错误及 6 项已有提示。APK 通过签名与 16 KiB ZIP 对齐检查，证书、权限和 6 个原生库与 0.4.2 一致。截图为模拟数据，未做真机验证。
+- Windows 插件 API 1 新增 `network` 与 `networkHosts`，可选 `webLogin`、`loginUrl`、`allowedHosts`。安装与更新时需勾选授权。脚本操作和 `format: "network"` 导入由用户触发，在线导入不读文件和剪贴板。旧的离线插件不获得新权限。清单、登录及请求限制详见 [插件指南](docs/WINDOWS_PLUGINS.md)。`PluginSamples/online` 读取本仓库公开样本，`weblogin` 是需替换学校域名和数据映射的开发模板。
+- `PluginRuntime.ServeAsync` 通过子进程管道处理操作码 1 普通请求、2 会话请求、3 退出。请求有 4 字节小端长度，响应为单行 JSON，0 后为最终 JSON。客户端 `PluginHttp` 负责 HTTPS GET/POST、可信目标检查、超时及限流。每次最多 4 次，单次 8 秒，联网引擎 20 秒、进程 25 秒。脚本进程不接收 Cookie 容器，普通 `http.request` 不带登录会话。替换 Windows 客户端时必须带上同版脚本进程。
+- `PluginLogin.ShowAsync` 使用全新私密 WebView2，限制登录与框架跳转。用户明确继续后，`ModuleCatalog` 仅在内存按包摘要和取课域名维护 `PluginSession`。页面、导入器、模块菜单和 `session.logout()` 可清除本地会话。停用、卸载和升级会撤销旧会话。不可记录请求正文、含票据的登录地址、凭据或 Cookie。依赖浏览器本地令牌、弹窗或禁止内嵌登录的学校需另行适配。
+- x64 Debug、Release 均零警告和零错误，客户端和配套发布后台各轮 58/58 通过。隔离 WinUI 以临时库验证联网授权与取消、真实公开样例页面和导入、模拟校方登录、带会话取课、退出清空预览与取消不写库。未登录真实学校。守护进程与旧版二进制一致，Tablink 取数、传输、同步及共享 Rust 均未改。便携 ZIP 和发布目录逐一核对 539 个文件。安装程序未签名。产物在 `dist/windows`、`dist/android`、`dist/plugins/review-v24`，GitHub 标签 `review-v24`，校验清单在 `dist/github/review-v24/SHA256SUMS.txt`。

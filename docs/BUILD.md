@@ -61,6 +61,9 @@ cargo test --locked -p schedule-core -p sync-engine -p win-daemon -p win-ai-mail
 cargo run --locked -p android-ffi --example tablink_lab -- --check
 .\scripts\package-plugin.ps1 .\apps\windows\PluginSamples\school
 .\scripts\package-plugin.ps1 .\apps\windows\PluginSamples\study
+.\scripts\package-plugin.ps1 .\apps\windows\PluginSamples\online
 ```
+
+校园登录示例 `apps/windows/PluginSamples/weblogin` 使用占位域名，需按学校调整后再打包。网页登录使用 WebView2 Runtime。常规测试以模拟响应检查会话隔离和清除，运行测试不需要学校账号。
 
 [Tablink 联调指南](TABLINK.md)介绍本机模拟和真实设备的差异。[Windows 插件指南](WINDOWS_PLUGINS.md)介绍清单校验、脚本权限与安装流程。

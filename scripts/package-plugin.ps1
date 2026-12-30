@@ -1,4 +1,4 @@
-# Build an offline Windows plugin. Only the two documented root entries are packaged.
+# Package a Windows plugin locally. Only the two documented root entries are packaged.
 [CmdletBinding()]
 param(
     [Parameter(Mandatory, Position=0)] [string]$Source,
@@ -16,6 +16,20 @@ if ($manifest.apiVersion -ne 1 -or $manifest.id -cnotmatch '^[a-z][a-z0-9-]{0,30
 $names = @('plugin.json')
 $js = Test-Path -PathType Leaf -LiteralPath (Join-Path $sourceFolder 'main.js')
 if ($js -ne ($manifest.permissions -ccontains 'javascript')) { throw 'main.js and the javascript permission must agree' }
+$network = $manifest.permissions -ccontains 'network'
+if ($network -ne ($null -ne $manifest.networkHosts) -or
+    ($network -and (!$js -or $manifest.networkHosts.Count -notin (1..8))) -or
+    ($manifest.importer.format -ceq 'network' -and (!$network -or !$manifest.importer.useScript))) {
+    throw 'Network access requires JavaScript, the network permission and 1-8 networkHosts.'
+}
+$webLogin = $manifest.permissions -ccontains 'webLogin'
+if ($webLogin -ne ($null -ne $manifest.loginUrl) -or $webLogin -ne ($null -ne $manifest.allowedHosts) -or
+    ($webLogin -and (!$network -or $manifest.allowedHosts.Count -notin (1..8) -or
+        ([uri]$manifest.loginUrl).Scheme -ne 'https' -or
+        ([uri]$manifest.loginUrl).IdnHost -cnotin $manifest.allowedHosts -or
+        @($manifest.networkHosts | Where-Object { $_ -cnotin $manifest.allowedHosts }).Count))) {
+    throw 'webLogin requires network access and explicit login and data hosts in allowedHosts.'
+}
 if ($js) { $names += 'main.js' }
 
 Add-Type -AssemblyName System.IO.Compression

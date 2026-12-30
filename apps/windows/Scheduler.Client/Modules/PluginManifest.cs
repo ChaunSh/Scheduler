@@ -72,12 +72,17 @@ public sealed record PluginManifest
     public required string Description { get; init; }
     public string? DescriptionZh { get; init; }
     public required string[] Permissions { get; init; }
+    public string[] NetworkHosts { get; init; } = [];
+    public string? LoginUrl { get; init; }
+    public string[] AllowedHosts { get; init; } = [];
     public CourseImporter? Importer { get; init; }
     public PluginPage[] Pages { get; init; } = [];
     public PluginField[] Settings { get; init; } = [];
 
     public string DisplayName(bool zh) => zh && NameZh is not null ? NameZh : Name;
     public string Summary(bool zh) => zh && DescriptionZh is not null ? DescriptionZh : Description;
+
+    public bool AllowsLoginNavigation(string url) => LoginUrl != null && PluginSchema.Https(url, AllowedHosts, out _);
 }
 
 public sealed class PluginException(string code, Exception? inner = null) : Exception(code, inner)
@@ -106,6 +111,25 @@ internal static partial class PluginSchema
 
     [GeneratedRegex(@"\A(0|[1-9][0-9]{0,5})\.(0|[1-9][0-9]{0,5})\.(0|[1-9][0-9]{0,5})\z")]
     private static partial Regex VersionPattern();
+
+    [GeneratedRegex(@"\A(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}\z", RegexOptions.NonBacktracking)]
+    private static partial Regex NetworkName();
+
+    private static bool ValidHost(string? name) => name is { Length: <= 253 } && NetworkName().IsMatch(name)
+        && name[(name.LastIndexOf('.') + 1)..] is not ("local" or "localhost" or "internal" or "arpa" or "onion");
+
+    internal static bool Https(string url, IEnumerable<string> hosts,
+        [System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out Uri? uri)
+    {
+        uri = null;
+        return url is { Length: > 0 and <= 8192 } && !url.Any(char.IsControl)
+            && Uri.TryCreate(url, UriKind.Absolute, out uri) && uri.Scheme == Uri.UriSchemeHttps
+            && uri.Port == 443 && uri.HostNameType == UriHostNameType.Dns && uri.UserInfo.Length == 0
+            && hosts.Contains(uri.IdnHost, StringComparer.Ordinal);
+    }
+
+    private static bool ValidHosts(string[] names) => names.Length is > 0 and <= 8
+        && names.All(ValidHost) && names.Distinct(StringComparer.Ordinal).Count() == names.Length;
 
     public static bool ValidId(string? id) => id is { Length: <= 80 } && PackagePattern().IsMatch(id)
         && !Path.GetInvalidFileNameChars().Any(id.Contains);
@@ -153,6 +177,19 @@ internal static partial class PluginSchema
                 default: throw new PluginException("Reserved");
             }
         }
+        if (m.NetworkHosts.Length > 0)
+        {
+            if (bundled || !script || !ValidHosts(m.NetworkHosts))
+                throw new PluginException("Permissions");
+            permissions.Add("network");
+        }
+        if (m.LoginUrl != null || m.AllowedHosts.Length != 0)
+        {
+            if (m.NetworkHosts.Length == 0 || !ValidHosts(m.AllowedHosts) || !Text(m.LoginUrl, 512)
+                || !m.AllowsLoginNavigation(m.LoginUrl!) || m.NetworkHosts.Except(m.AllowedHosts).Any())
+                throw new PluginException("Permissions");
+            permissions.Add("webLogin");
+        }
         if (m.Importer is { } import)
         {
             permissions.Add("import");
@@ -164,7 +201,8 @@ internal static partial class PluginSchema
                 permissions.Add("portal");
             }
             if (import.Format == "hkust" && m.Id == ModuleIds.Hkust) permissions.Add("portal");
-            else if (import.Format is not ("table" or "text" or "html") ||
+            else if (import.Format is not ("table" or "text" or "html" or "network") ||
+                (import.Format == "network" && m.NetworkHosts.Length == 0) ||
                 (import.Format != "table" && !import.UseScript))
                 throw new PluginException("Format");
             if (import.Columns is { } columns)

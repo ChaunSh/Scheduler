@@ -547,6 +547,8 @@ public sealed partial class CoursesAndSisPage : UserControl
 
         var busyRing = new ProgressRing { Width = 20, Height = 20, IsActive = false, Visibility = Visibility.Collapsed };
         var chooseFile = PluginUi.Button(lang.Get("Modules.Pick"), "ImportChooseFile");
+        var fetch = PluginUi.Button(lang.Get("Modules.Fetch"), "ImportOnline", true);
+        var logout = PluginUi.Button(lang.Get("Modules.Logout"), "ImportLogout");
         var openPortal = PluginUi.Button(lang.Get("Modules.OpenSchool"), "ImportOpenSchool");
         openPortal.Click += async (_, _) =>
         {
@@ -554,7 +556,7 @@ public sealed partial class CoursesAndSisPage : UserControl
         };
         var actionBar = new WrappingButtonPanel
         {
-            Spacing = 8, Children = { pasteBtn, chooseFile, openSisBtn, openPortal, busyRing }
+            Spacing = 8, Children = { pasteBtn, chooseFile, fetch, logout, openSisBtn, openPortal, busyRing }
         };
 
         var statusText = new TextBlock { TextWrapping = TextWrapping.Wrap, Visibility = Visibility.Collapsed };
@@ -607,7 +609,9 @@ public sealed partial class CoursesAndSisPage : UserControl
         void SetBusy(bool value)
         {
             busy = value;
-            pasteBtn.IsEnabled = chooseFile.IsEnabled = newSemBtn.IsEnabled = !busy;
+            logout.IsEnabled = !busy;
+            logout.Visibility = _ctx.Modules.HasSession(Current()) ? Visibility.Visible : Visibility.Collapsed;
+            pasteBtn.IsEnabled = chooseFile.IsEnabled = fetch.IsEnabled = newSemBtn.IsEnabled = !busy;
             semCombo.IsEnabled = adapters.IsEnabled = !busy || activePreview != null;
             busyRing.IsActive = value;
             busyRing.Visibility = value ? Visibility.Visible : Visibility.Collapsed;
@@ -927,13 +931,19 @@ public sealed partial class CoursesAndSisPage : UserControl
             var package = Current();
             var spec = package.Manifest.Importer!;
             bool hkust = package.Id == ModuleIds.Hkust;
+            bool online = spec.Format == "network";
+            pasteBtn.Visibility = chooseFile.Visibility = online ? Visibility.Collapsed : Visibility.Visible;
+            fetch.Visibility = online ? Visibility.Visible : Visibility.Collapsed;
             instructions.Text = package.Id switch
             {
                 ModuleIds.Hkust => lang.Get("Sis.Instructions"),
                 ModuleIds.Table => lang.Get("Modules.Header"),
+                _ when online => package.Manifest.Summary(lang.IsChinese),
                 _ => package.Manifest.Summary(lang.IsChinese) + "\n" +
                      string.Join("  ", CourseDocument.Extensions(spec.Format)),
             };
+            if (spec.UseScript && package.Manifest.NetworkHosts.Length > 0)
+                instructions.Text += "\n" + PluginUi.NetworkNotice(lang, package.Manifest);
             openSisBtn.Visibility = hkust ? Visibility.Visible : Visibility.Collapsed;
             openPortal.Visibility = spec.Portal == null ? Visibility.Collapsed : Visibility.Visible;
             if (spec.Portal != null) ToolTipService.SetToolTip(openPortal, spec.Portal);
@@ -944,7 +954,7 @@ public sealed partial class CoursesAndSisPage : UserControl
             }
         }
 
-        async Task ReadAsync(bool file)
+        async Task ReadAsync(bool file, bool online = false)
         {
             if (busy) return;
             if (semCombo.SelectedItem is not SemesterDto sem || _ctx.Api is not { } api)
@@ -954,6 +964,7 @@ public sealed partial class CoursesAndSisPage : UserControl
             }
             var package = Current();
             var format = package.Manifest.Importer!.Format;
+            if (online != (format == "network")) return;
             var version = previewVersion;
             var hint = lang.Get(format == "hkust" ? "Sis.ClipboardHint" : "Modules.NoClipboard");
             SetBusy(true);
@@ -969,9 +980,14 @@ public sealed partial class CoursesAndSisPage : UserControl
                 version = previewVersion;
                 using var read = activePreview = new CancellationTokenSource();
                 SetBusy(true);
+                if (package.Manifest.LoginUrl != null && !_ctx.Modules.HasSession(package)
+                    && !await PluginLogin.ShowAsync(_ctx, package, read.Token)) return;
+                if (version != previewVersion || read.IsCancellationRequested) return;
                 SetStatus(lang.Get("Modules.Loading"));
                 CourseDocument document;
-                if (path != null)
+                if (online)
+                    document = CourseDocument.Online();
+                else if (path != null)
                     document = await CourseDocument.ReadFileAsync(path, format, read.Token);
                 else
                 {
@@ -1021,10 +1037,17 @@ public sealed partial class CoursesAndSisPage : UserControl
         SelectImporter();
         pasteBtn.Click += async (_, _) => await ReadAsync(false);
         chooseFile.Click += async (_, _) => await ReadAsync(true);
+        fetch.Click += async (_, _) => await ReadAsync(false, online: true);
+        logout.Click += (_, _) =>
+        {
+            _ctx.Modules.Logout(Current());
+            InvalidatePreview();
+            SetStatus(lang.Get("Modules.LoggedOut"));
+        };
         var pasteAccel = new KeyboardAccelerator { Key = VirtualKey.V, Modifiers = VirtualKeyModifiers.Control };
         pasteAccel.Invoked += async (_, args) =>
         {
-            if (FocusManager.GetFocusedElement(root) is TextBox) return;
+            if (pasteBtn.Visibility != Visibility.Visible || FocusManager.GetFocusedElement(root) is TextBox) return;
             args.Handled = true;
             await ReadAsync(false);
         };

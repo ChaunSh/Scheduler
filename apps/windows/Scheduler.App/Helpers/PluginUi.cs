@@ -35,6 +35,11 @@ internal static class PluginUi
     public static TextBlock Text(string text, string style = "BodyTextBlockStyle") =>
         new() { Text = text, TextWrapping = TextWrapping.Wrap, Style = UiHelpers.AppStyle(style) };
 
+    public static string NetworkNotice(LocalizationService lang, PluginManifest manifest) =>
+        lang.Format("Modules.NetworkNotice", string.Join("\n", manifest.NetworkHosts))
+        + (manifest.LoginUrl == null ? "" : "\n" + lang.Format("Modules.LoginNotice",
+            manifest.LoginUrl, string.Join(" · ", manifest.AllowedHosts)));
+
     public static Button Button(string label, string id, bool accent = false)
     {
         var button = new Button { Content = label, MinHeight = 34 };
@@ -63,6 +68,8 @@ internal static class PluginUi
         error.Foreground = UiHelpers.Theme("SystemFillColorCriticalBrush", host);
         error.Visibility = Visibility.Collapsed;
         content.Children.Add(UiHelpers.CreateSecondaryText(lang.Get("Modules.DataNotice"), true, host));
+        if (package.Manifest.NetworkHosts.Length > 0)
+            content.Children.Add(Text(NetworkNotice(lang, package.Manifest)));
         content.Children.Add(error);
         var dialog = new ContentDialog
         {
