@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.sln text eol=crlf
+*.iss text eol=crlf
+*.eml -text
+*.ics -text
+*.ico binary
+*.jar binary
+*.png binary
+apps/android/app/src/main/java/com/scheduler/app/ffi/android_ffi.kt linguist-generated=true -whitespace

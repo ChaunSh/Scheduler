@@ -1,0 +1,16 @@
+{
+  "apiVersion": 1,
+  "id": "scheduler.table",
+  "name": "Spreadsheet import",
+  "nameZh": "表格课表",
+  "version": "1.0.0",
+  "author": "Scheduler",
+  "description": "Import CSV, TSV or XLSX schedules, or paste rows copied from a spreadsheet.",
+  "descriptionZh": "从 CSV、TSV 或 XLSX 课表导入，也可以直接粘贴电子表格中的行。",
+  "permissions": [
+    "import"
+  ],
+  "importer": {
+    "format": "table"
+  }
+}

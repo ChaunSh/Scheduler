@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="无外框白底蓝辅色日程管理图标">
+  <defs>
+    <mask id="calendar-cutout" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <rect width="512" height="512" fill="#FFFFFF" />
+      <rect x="124" y="18" width="48" height="116" rx="24" fill="#000000" />
+      <rect x="300" y="18" width="48" height="116" rx="24" fill="#000000" />
+      <circle cx="404" cy="404" r="94" fill="#000000" />
+    </mask>
+  </defs>
+  <g mask="url(#calendar-cutout)">
+    <rect x="40" y="72" width="392" height="380" rx="40" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="8" />
+    <path d="M36 112 A44 44 0 0 1 80 68 H392 A44 44 0 0 1 436 112 V176 H36 Z" fill="#2563EB" />
+    <rect x="80" y="222" width="160" height="44" rx="14" fill="#3B82F6" />
+    <rect x="258" y="222" width="134" height="44" rx="14" fill="#DBEAFE" />
+    <rect x="80" y="290" width="82" height="44" rx="14" fill="#DBEAFE" />
+    <rect x="180" y="290" width="144" height="44" rx="14" fill="#F59E0B" />
+    <rect x="80" y="358" width="204" height="44" rx="14" fill="#93C5FD" />
+  </g>
+  <rect x="134" y="28" width="28" height="96" rx="14" fill="#2563EB" />
+  <rect x="310" y="28" width="28" height="96" rx="14" fill="#2563EB" />
+  <circle cx="404" cy="404" r="76" fill="#10B981" />
+  <path d="M369 406 L392 429 L440 381" fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

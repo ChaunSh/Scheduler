@@ -1,0 +1,13 @@
+{
+  "apiVersion": 1,
+  "id": "scheduler.tablink",
+  "name": "Tablink display",
+  "nameZh": "Tablink 摆件",
+  "version": "1.0.0",
+  "author": "Scheduler",
+  "description": "Pair read-only displays and share your schedule over the local network. Phone sync works independently.",
+  "descriptionZh": "为只读摆件配对，在局域网分享日程。停用后保留授权，手机同步照常工作。",
+  "permissions": [
+    "display"
+  ]
+}

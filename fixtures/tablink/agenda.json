@@ -1,0 +1,337 @@
+{
+  "after_delete": {
+    "days": [
+      {
+        "date": "2026-09-07",
+        "items": [],
+        "offset": 0,
+        "total": 0,
+        "version": "f302783ea3a39b8da2b301087bf85896e88da1cb7b651852ff1aab7d67cc079f"
+      }
+    ],
+    "end": "2026-09-14",
+    "full": false,
+    "next": null,
+    "protocol": 1,
+    "snapshot": "54c8e75491f06c5cdc1e8e24ffdb44abdbe41cbf652247c6355f07454e349186",
+    "source": {
+      "authority_id": "win-example",
+      "conflicts": false,
+      "cursor": 2,
+      "history_id": "00000000-0000-4000-8000-000000000001",
+      "id": "win-example",
+      "kind": "windows",
+      "pending": false,
+      "synced_at": null
+    },
+    "start": "2026-09-07",
+    "tzid": "Asia/Hong_Kong"
+  },
+  "android_before_delete_sync": {
+    "days": [
+      {
+        "date": "2026-09-07",
+        "items": [
+          {
+            "end": "18:00",
+            "id": "47351144547190fc1d29ab35b93dc2c3",
+            "kind": "personal",
+            "location": "Room 2",
+            "start": "17:00",
+            "title": "Reading group"
+          }
+        ],
+        "offset": 0,
+        "total": 1,
+        "version": "9e7ac4123066e4ddac2dfa049af99c3943cc9e7c3b31038f506553ce471af220"
+      },
+      {
+        "date": "2026-09-08",
+        "items": [],
+        "offset": 0,
+        "total": 0,
+        "version": "cec5cfca841933607fee3218f63b19c3292b7ddff47ccb9be3a5bd6fa755203a"
+      },
+      {
+        "date": "2026-09-09",
+        "items": [],
+        "offset": 0,
+        "total": 0,
+        "version": "a217fbba81392da8f2b85a9c0c8c7d82db0650c3913fd26a8e3d1aec758ef6cb"
+      },
+      {
+        "date": "2026-09-10",
+        "items": [],
+        "offset": 0,
+        "total": 0,
+        "version": "332e1e70db6796af5cde9bb9a32afe01815de049048d21653ada553cd312bddd"
+      },
+      {
+        "date": "2026-09-11",
+        "items": [],
+        "offset": 0,
+        "total": 0,
+        "version": "c750c6fe5632fec5f11fa8fb34e8304b8d509caf9ceb41f0b6a04803d5350c40"
+      },
+      {
+        "date": "2026-09-12",
+        "items": [],
+        "offset": 0,
+        "total": 0,
+        "version": "4e2a6a82d8e67ee2aa6827b3ef0840e32456ca69124a24c2e51f1208e98dd2d9"
+      },
+      {
+        "date": "2026-09-13",
+        "items": [],
+        "offset": 0,
+        "total": 0,
+        "version": "5ffc7a6eb84478c209f6f06f1749f8b36cdd12f241827b1192a359adab78bb91"
+      },
+      {
+        "date": "2026-09-14",
+        "items": [],
+        "offset": 0,
+        "total": 0,
+        "version": "14af8b1029a59d6b0aa457c98ad376a830e7fd41ed403cbbfdadeccb75e47641"
+      }
+    ],
+    "end": "2026-09-14",
+    "full": true,
+    "next": null,
+    "protocol": 1,
+    "snapshot": "fd2ace87249f45f49beab10ba7109d5de111b4e166876451637254f3e550be07",
+    "source": {
+      "authority_id": "win-example",
+      "conflicts": false,
+      "cursor": 1,
+      "history_id": "00000000-0000-4000-8000-000000000001",
+      "id": "phone-example",
+      "kind": "android",
+      "pending": false,
+      "synced_at": "2026-09-07T08:00:00Z"
+    },
+    "start": "2026-09-07",
+    "tzid": "Asia/Hong_Kong"
+  },
+  "android_pending": {
+    "days": [
+      {
+        "date": "2026-09-07",
+        "items": [
+          {
+            "end": "18:00",
+            "id": "47351144547190fc1d29ab35b93dc2c3",
+            "kind": "personal",
+            "location": "Room 2",
+            "start": "17:00",
+            "title": "Local reading group"
+          }
+        ],
+        "offset": 0,
+        "total": 1,
+        "version": "32ab5091f0581f03e569acfcb5268ee8dbd6dcbd6e2a3fa334c19fd1fcd3c7a6"
+      },
+      {
+        "date": "2026-09-08",
+        "items": [],
+        "offset": 0,
+        "total": 0,
+        "version": "cec5cfca841933607fee3218f63b19c3292b7ddff47ccb9be3a5bd6fa755203a"
+      },
+      {
+        "date": "2026-09-09",
+        "items": [],
+        "offset": 0,
+        "total": 0,
+        "version": "a217fbba81392da8f2b85a9c0c8c7d82db0650c3913fd26a8e3d1aec758ef6cb"
+      },
+      {
+        "date": "2026-09-10",
+        "items": [],
+        "offset": 0,
+        "total": 0,
+        "version": "332e1e70db6796af5cde9bb9a32afe01815de049048d21653ada553cd312bddd"
+      },
+      {
+        "date": "2026-09-11",
+        "items": [],
+        "offset": 0,
+        "total": 0,
+        "version": "c750c6fe5632fec5f11fa8fb34e8304b8d509caf9ceb41f0b6a04803d5350c40"
+      },
+      {
+        "date": "2026-09-12",
+        "items": [],
+        "offset": 0,
+        "total": 0,
+        "version": "4e2a6a82d8e67ee2aa6827b3ef0840e32456ca69124a24c2e51f1208e98dd2d9"
+      },
+      {
+        "date": "2026-09-13",
+        "items": [],
+        "offset": 0,
+        "total": 0,
+        "version": "5ffc7a6eb84478c209f6f06f1749f8b36cdd12f241827b1192a359adab78bb91"
+      },
+      {
+        "date": "2026-09-14",
+        "items": [],
+        "offset": 0,
+        "total": 0,
+        "version": "14af8b1029a59d6b0aa457c98ad376a830e7fd41ed403cbbfdadeccb75e47641"
+      }
+    ],
+    "end": "2026-09-14",
+    "full": true,
+    "next": null,
+    "protocol": 1,
+    "snapshot": "9afdf1ba030711bee6f5b1a8d8abcf2426823266a6fa16e1feabc96ef8441456",
+    "source": {
+      "authority_id": "win-example",
+      "conflicts": false,
+      "cursor": 1,
+      "history_id": "00000000-0000-4000-8000-000000000001",
+      "id": "phone-example",
+      "kind": "android",
+      "pending": true,
+      "synced_at": "2026-09-07T08:00:00Z"
+    },
+    "start": "2026-09-07",
+    "tzid": "Asia/Hong_Kong"
+  },
+  "known": "2026-09-07:3e9167348bdad568efc8b83db4009ec94ef25de612b12c5ca38b3906013a8136,2026-09-08:10092428306cf369ccae46d26aa29e4cd8aba95fd32d9018e09a1abc6ee0fd97,2026-09-09:09968c6f6c27cc1665e7d8b37e87275edbd66038459858b0557dc2f667695ee6,2026-09-10:8ab2f0029cd68d65a1d6608868e564ed6d8e2ede6037541a4c3574dd2f8a7e5e,2026-09-11:af840b502aeeea8db22cd1d63933d5ca20c73d38b0d1b5f5cfae44c5d9881d25,2026-09-12:de561f57ea2fcfa100462f276b83365df83d5218423495a93c27f62b97e3245c,2026-09-13:c28f0d627c3a0809c02ec05e14efa01693477894a26cc47e1c655764ebd25e6f,2026-09-14:c787175c246c85f6f2d4f814004c619c75b7d2b7ba67bdae3085e50df1576c73",
+  "rollover_without_edit": {
+    "days": [
+      {
+        "date": "2026-09-15",
+        "items": [],
+        "offset": 0,
+        "total": 0,
+        "version": "4eacfaf94298ddc9eff3eb4c54b9100dde902e5a444a1fad2e25fbf5398f1114"
+      }
+    ],
+    "end": "2026-09-15",
+    "full": false,
+    "next": null,
+    "protocol": 1,
+    "snapshot": "5f444595790b2a17ce38b038cef2df0fc4474e5929924a934f1a0b9117bb324b",
+    "source": {
+      "authority_id": "win-example",
+      "conflicts": false,
+      "cursor": 1,
+      "history_id": "00000000-0000-4000-8000-000000000001",
+      "id": "win-example",
+      "kind": "windows",
+      "pending": false,
+      "synced_at": null
+    },
+    "start": "2026-09-08",
+    "tzid": "Asia/Hong_Kong"
+  },
+  "unchanged": {
+    "days": [],
+    "end": "2026-09-14",
+    "full": false,
+    "next": null,
+    "protocol": 1,
+    "snapshot": "5807e93c934bf73daec577795d1dd25862d05649138b12af26cfccd48f7d4953",
+    "source": {
+      "authority_id": "win-example",
+      "conflicts": false,
+      "cursor": 1,
+      "history_id": "00000000-0000-4000-8000-000000000001",
+      "id": "win-example",
+      "kind": "windows",
+      "pending": false,
+      "synced_at": null
+    },
+    "start": "2026-09-07",
+    "tzid": "Asia/Hong_Kong"
+  },
+  "windows": {
+    "days": [
+      {
+        "date": "2026-09-07",
+        "items": [
+          {
+            "end": "18:00",
+            "id": "47351144547190fc1d29ab35b93dc2c3",
+            "kind": "personal",
+            "location": "Room 2",
+            "start": "17:00",
+            "title": "Reading group"
+          }
+        ],
+        "offset": 0,
+        "total": 1,
+        "version": "3e9167348bdad568efc8b83db4009ec94ef25de612b12c5ca38b3906013a8136"
+      },
+      {
+        "date": "2026-09-08",
+        "items": [],
+        "offset": 0,
+        "total": 0,
+        "version": "10092428306cf369ccae46d26aa29e4cd8aba95fd32d9018e09a1abc6ee0fd97"
+      },
+      {
+        "date": "2026-09-09",
+        "items": [],
+        "offset": 0,
+        "total": 0,
+        "version": "09968c6f6c27cc1665e7d8b37e87275edbd66038459858b0557dc2f667695ee6"
+      },
+      {
+        "date": "2026-09-10",
+        "items": [],
+        "offset": 0,
+        "total": 0,
+        "version": "8ab2f0029cd68d65a1d6608868e564ed6d8e2ede6037541a4c3574dd2f8a7e5e"
+      },
+      {
+        "date": "2026-09-11",
+        "items": [],
+        "offset": 0,
+        "total": 0,
+        "version": "af840b502aeeea8db22cd1d63933d5ca20c73d38b0d1b5f5cfae44c5d9881d25"
+      },
+      {
+        "date": "2026-09-12",
+        "items": [],
+        "offset": 0,
+        "total": 0,
+        "version": "de561f57ea2fcfa100462f276b83365df83d5218423495a93c27f62b97e3245c"
+      },
+      {
+        "date": "2026-09-13",
+        "items": [],
+        "offset": 0,
+        "total": 0,
+        "version": "c28f0d627c3a0809c02ec05e14efa01693477894a26cc47e1c655764ebd25e6f"
+      },
+      {
+        "date": "2026-09-14",
+        "items": [],
+        "offset": 0,
+        "total": 0,
+        "version": "c787175c246c85f6f2d4f814004c619c75b7d2b7ba67bdae3085e50df1576c73"
+      }
+    ],
+    "end": "2026-09-14",
+    "full": true,
+    "next": null,
+    "protocol": 1,
+    "snapshot": "ac210259cd352823308a495af4a35310acbe85d6a1493ed9db33d172ec0a6907",
+    "source": {
+      "authority_id": "win-example",
+      "conflicts": false,
+      "cursor": 1,
+      "history_id": "00000000-0000-4000-8000-000000000001",
+      "id": "win-example",
+      "kind": "windows",
+      "pending": false,
+      "synced_at": null
+    },
+    "start": "2026-09-07",
+    "tzid": "Asia/Hong_Kong"
+  }
+}

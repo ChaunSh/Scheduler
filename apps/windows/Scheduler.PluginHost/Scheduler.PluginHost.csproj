@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <Platforms>x64</Platforms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseAppHost>true</UseAppHost>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Jint" Version="4.19.0" />
+  </ItemGroup>
+  <!-- The app and the helper use the same .NET runtime in a self-contained publish. -->
+  <Target Name="GetPluginHostFiles" DependsOnTargets="Build" Returns="@(_HostDependencies)">
+    <ItemGroup>
+      <_HostDependencies Include="$(TargetDir)Scheduler.PluginHost.*;$(TargetDir)Acornima.dll;$(TargetDir)Jint.dll" />
+    </ItemGroup>
+  </Target>
+</Project>

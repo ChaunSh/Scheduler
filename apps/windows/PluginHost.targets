@@ -1,0 +1,21 @@
+<Project>
+  <PropertyGroup>
+    <_HostProject>$(MSBuildThisFileDirectory)Scheduler.PluginHost/Scheduler.PluginHost.csproj</_HostProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(_HostProject)" ReferenceOutputAssembly="false" Private="false" />
+    <Content Include="$(MSBuildThisFileDirectory)Scheduler.PluginHost/licenses/*.txt"
+             Link="licenses/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest"
+             CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="CollectPluginHost" AfterTargets="Build" Condition="'$(DesignTimeBuild)' != 'true'">
+    <MSBuild Projects="$(_HostProject)" Targets="GetPluginHostFiles"
+             Properties="Configuration=$(Configuration);Platform=x64;SelfContained=$(SelfContained);RuntimeIdentifier=win-x64">
+      <Output TaskParameter="TargetOutputs" ItemName="_PluginHostOutput" />
+    </MSBuild>
+    <Copy SourceFiles="@(_PluginHostOutput)" DestinationFolder="$(TargetDir)" SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="PublishPluginHost" AfterTargets="Publish" DependsOnTargets="CollectPluginHost">
+    <Copy SourceFiles="@(_PluginHostOutput)" DestinationFolder="$(PublishDir)" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

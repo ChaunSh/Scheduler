@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="Scheduler.App.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:helpers="using:Scheduler.App.Helpers"
+    Title="Scheduler">
+    <Window.SystemBackdrop>
+        <MicaBackdrop />
+    </Window.SystemBackdrop>
+
+    <Grid x:Name="Shell">
+        <Grid x:Name="Workspace" SizeChanged="OnWorkspaceSizeChanged">
+            <NavigationView
+                x:Name="RootNav"
+                AutomationProperties.AutomationId="MainNavigationView"
+                PaneDisplayMode="Left"
+                OpenPaneLength="208" CompactPaneLength="48"
+                CompactModeThresholdWidth="560" ExpandedModeThresholdWidth="1080"
+                IsSettingsVisible="False"
+                IsBackButtonVisible="Collapsed"
+                DisplayModeChanged="OnNavDisplayModeChanged"
+                SelectionChanged="OnNavSelectionChanged">
+                <NavigationView.MenuItems>
+                    <NavigationViewItem x:Name="NavCalendar" AutomationProperties.AutomationId="NavCalendar" Icon="Calendar" Content="Calendar" Tag="calendar" />
+                    <NavigationViewItem x:Name="NavAiInbox" AutomationProperties.AutomationId="NavAiInbox" Icon="Mail" Content="Mail schedules" Tag="ai_inbox">
+                        <NavigationViewItem.InfoBadge>
+                            <InfoBadge x:Name="AiBadge" AutomationProperties.AutomationId="NavAiBadge"
+                                       Value="{x:Bind Vm.PendingProposalCount, Mode=OneWay}"
+                                       Visibility="{x:Bind helpers:XamlHelpers.IntToVis(Vm.PendingProposalCount), Mode=OneWay}" />
+                        </NavigationViewItem.InfoBadge>
+                    </NavigationViewItem>
+                    <NavigationViewItem x:Name="NavCourses" AutomationProperties.AutomationId="NavCourses" Icon="Library" Content="Terms &amp; Courses" Tag="courses">
+                        <NavigationViewItem.InfoBadge>
+                            <InfoBadge x:Name="PdfBadge" AutomationProperties.AutomationId="NavPdfBadge"
+                                       Value="{x:Bind Vm.PendingPdfCount, Mode=OneWay}"
+                                       Visibility="{x:Bind helpers:XamlHelpers.IntToVis(Vm.PendingPdfCount), Mode=OneWay}" />
+                        </NavigationViewItem.InfoBadge>
+                    </NavigationViewItem>
+                    <NavigationViewItem x:Name="NavCanvas" AutomationProperties.AutomationId="NavCanvas" Icon="Bullets" Content="To-do" Tag="canvas_ddl">
+                        <NavigationViewItem.InfoBadge>
+                            <InfoBadge x:Name="CanvasBadge" AutomationProperties.AutomationId="NavCanvasBadge"
+                                       Value="{x:Bind Vm.UpcomingDdlCount, Mode=OneWay}"
+                                       Visibility="{x:Bind helpers:XamlHelpers.IntToVis(Vm.UpcomingDdlCount), Mode=OneWay}" />
+                        </NavigationViewItem.InfoBadge>
+                    </NavigationViewItem>
+                    <NavigationViewItem x:Name="NavOther" AutomationProperties.AutomationId="NavOther" Icon="Clock" Content="Other events" Tag="other" />
+                </NavigationView.MenuItems>
+                <NavigationView.FooterMenuItems>
+                    <NavigationViewItem x:Name="NavSettings" AutomationProperties.AutomationId="NavSettings" Icon="Setting" Content="Settings" Tag="settings">
+                        <NavigationViewItem.InfoBadge>
+                            <InfoBadge x:Name="ConflictBadge" AutomationProperties.AutomationId="NavConflictBadge"
+                                       Value="{x:Bind Vm.PendingConflictCount, Mode=OneWay}"
+                                       Visibility="{x:Bind helpers:XamlHelpers.IntToVis(Vm.PendingConflictCount), Mode=OneWay}" />
+                        </NavigationViewItem.InfoBadge>
+                    </NavigationViewItem>
+                </NavigationView.FooterMenuItems>
+
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <ProgressBar
+                        x:Name="GlobalLoadingBar"
+                        Grid.Row="0"
+                        AutomationProperties.AutomationId="GlobalLoadingBar"
+                        IsIndeterminate="True"
+                        Height="3"
+                        VerticalAlignment="Top"
+                        Canvas.ZIndex="10"
+                        Visibility="{x:Bind helpers:XamlHelpers.BoolToVis(Vm.IsBusy), Mode=OneWay}" />
+
+                    <StackPanel x:Name="NoticeHost" Grid.Row="1" Spacing="4" Margin="16,4,16,0">
+                        <InfoBar
+                            x:Name="ConnectionInfoBar"
+                            AutomationProperties.AutomationId="MainConnectionInfoBar"
+                            IsOpen="{x:Bind Vm.IsConnectionError, Mode=OneWay}"
+                            IsClosable="False"
+                            Severity="Error"
+                            Title="{x:Bind Vm.ConnectionErrorTitle, Mode=OneWay}"
+                            Message="{x:Bind Vm.ConnectionErrorMessage, Mode=OneWay}">
+                            <InfoBar.ActionButton>
+                                <Button
+                                    x:Name="RetryConnectionButton"
+                                    AutomationProperties.AutomationId="MainRetryConnectionButton"
+                                    Content="{x:Bind Vm.RetryButtonText, Mode=OneWay}"
+                                    Click="OnRetryConnectionClick" />
+                            </InfoBar.ActionButton>
+                        </InfoBar>
+
+                        <StackPanel Spacing="0">
+                            <InfoBar
+                                x:Name="StatusInfoBar"
+                                AutomationProperties.AutomationId="MainStatusInfoBar"
+                                IsOpen="{x:Bind Vm.IsNoticeOpen, Mode=TwoWay}"
+                                IsClosable="True"
+                                Severity="{x:Bind helpers:XamlHelpers.NoticeSeverity(Vm.IsNoticeError), Mode=OneWay}"
+                                Title="{x:Bind Vm.NoticeTitle, Mode=OneWay}"
+                                Message="{x:Bind Vm.NoticeMessage, Mode=OneWay}"
+                                Closed="OnStatusInfoBarClosed" />
+                            <ProgressBar
+                                x:Name="NoticeProgressBar"
+                                AutomationProperties.AutomationId="MainNoticeProgressBar"
+                                Minimum="0"
+                                Maximum="100"
+                                Value="{x:Bind Vm.NoticeProgress, Mode=OneWay}"
+                                ShowError="{x:Bind Vm.IsNoticeError, Mode=OneWay}"
+                                Background="Transparent"
+                                BorderBrush="Transparent"
+                                BorderThickness="0"
+                                Height="3"
+                                Margin="2,-3,2,0"
+                                Visibility="{x:Bind helpers:XamlHelpers.BoolToVis(Vm.IsNoticeOpen), Mode=OneWay}">
+                                <ProgressBar.Resources>
+                                    <SolidColorBrush x:Key="ProgressBarBackground" Color="Transparent" />
+                                    <SolidColorBrush x:Key="ProgressBarBorderBrush" Color="Transparent" />
+                                </ProgressBar.Resources>
+                            </ProgressBar>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <TextBlock
+                        x:Name="PageHeading"
+                        TextTrimming="CharacterEllipsis"
+                        Grid.Row="2"
+                        Style="{StaticResource TitleTextBlockStyle}"
+                        Margin="20,12,16,0"
+                        Text="{x:Bind Vm.PageHeadingText, Mode=OneWay}"
+                        Visibility="{x:Bind helpers:XamlHelpers.BoolToVis(Vm.IsPageHeadingVisible), Mode=OneWay}" />
+
+                    <ContentControl
+                        x:Name="PageHost"
+                        Grid.Row="3"
+                        HorizontalContentAlignment="Stretch"
+                        VerticalContentAlignment="Stretch">
+                        <ContentControl.ContentTransitions>
+                            <TransitionCollection />
+                        </ContentControl.ContentTransitions>
+                    </ContentControl>
+                </Grid>
+            </NavigationView>
+        </Grid>
+
+        <Grid x:Name="ActionsStaging" Visibility="Collapsed">
+            <StackPanel x:Name="GlobalActions" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                <Button x:Name="NewMenuButton" AutomationProperties.AutomationId="CalendarNewMenuButton" Style="{StaticResource AccentButtonStyle}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <FontIcon Glyph="&#xE710;" FontSize="14" />
+                        <TextBlock x:Name="NewLabel" />
+                        <FontIcon x:Name="NewChevron" Glyph="&#xE70D;" FontSize="10" />
+                    </StackPanel>
+                    <Button.Flyout>
+                        <MenuFlyout Placement="Bottom">
+                            <MenuFlyoutItem x:Name="NewCourseMenuItem" AutomationProperties.AutomationId="NewCourseMenuItem" Text="Course" Click="OnNewCourseClick" />
+                            <MenuFlyoutItem x:Name="NewExamMenuItem" AutomationProperties.AutomationId="NewExamMenuItem" Text="Exam" Click="OnNewExamClick" />
+                            <MenuFlyoutItem x:Name="NewActivityMenuItem" AutomationProperties.AutomationId="NewActivityMenuItem" Text="Activity" Click="OnNewActivityClick" />
+                            <MenuFlyoutItem x:Name="NewPersonalMenuItem" AutomationProperties.AutomationId="NewPersonalMenuItem" Text="Personal Event" Click="OnNewPersonalClick" />
+                            <MenuFlyoutSeparator />
+                            <MenuFlyoutItem x:Name="NewHolidayMenuItem" AutomationProperties.AutomationId="NewHolidayMenuItem" Text="Holiday / Substitution" Click="OnNewHolidayClick" />
+                        </MenuFlyout>
+                    </Button.Flyout>
+                </Button>
+
+                <Button x:Name="WidgetMenuButton" AutomationProperties.AutomationId="CalendarWidgetMenuButton" Style="{StaticResource SubtleButtonStyle}">
+                    <FontIcon FontSize="17" Glyph="&#xE8A9;" />
+                    <Button.Flyout>
+                        <Flyout Placement="Bottom">
+                            <StackPanel Spacing="8" Width="220">
+                                <ToggleSwitch x:Name="WidgetVisibleToggle" AutomationProperties.AutomationId="QuickWidgetVisibleToggle" Header="Show Desktop Widget" MinWidth="0" Toggled="OnWidgetVisibleToggled" />
+                                <Button x:Name="WidgetUnlockBtn" AutomationProperties.AutomationId="QuickWidgetUnlockBtn" HorizontalAlignment="Stretch" Content="Unlock Widget" Click="OnWidgetQuickUnlockClick" />
+                                <ToggleSwitch x:Name="WidgetLockToggle" AutomationProperties.AutomationId="QuickWidgetLockToggle" Header="Lock &amp; Click-Through" MinWidth="0" Toggled="OnWidgetLockToggled" />
+                                <ToggleSwitch x:Name="WidgetTopMostToggle" AutomationProperties.AutomationId="QuickWidgetTopMostToggle" Header="Always on Top" MinWidth="0" Toggled="OnWidgetTopMostToggled" />
+                                <ToggleSwitch x:Name="WidgetCompactToggle" AutomationProperties.AutomationId="QuickWidgetCompactToggle" Header="Compact Mode" MinWidth="0" Toggled="OnWidgetCompactToggled" />
+                                <StackPanel Spacing="4">
+                                    <TextBlock x:Name="WidgetOpacityLabel" Style="{StaticResource CaptionTextBlockStyle}" Text="Opacity: 88%" />
+                                    <Slider x:Name="WidgetOpacitySlider" AutomationProperties.AutomationId="QuickWidgetOpacitySlider" Minimum="20" Maximum="100" Value="88" ValueChanged="OnWidgetOpacityChanged" />
+                                </StackPanel>
+                                <Button x:Name="WidgetResetPosBtn" AutomationProperties.AutomationId="QuickWidgetResetPosBtn" HorizontalAlignment="Stretch" Content="Reset Position" Click="OnWidgetResetPosClick" />
+                            </StackPanel>
+                        </Flyout>
+                    </Button.Flyout>
+                </Button>
+
+                <Button x:Name="DisplayButton" AutomationProperties.AutomationId="CalendarDisplayOptionsButton" Style="{StaticResource SubtleButtonStyle}">
+                    <FontIcon FontSize="17" Glyph="&#xE9E9;" />
+                    <Button.Flyout>
+                        <Flyout Placement="Bottom">
+                            <StackPanel Width="236" Spacing="12">
+                                <ToggleSwitch x:Name="GhostToggle" AutomationProperties.AutomationId="QuickGhostToggle" Toggled="OnGhostToggleToggled" />
+                                <ComboBox x:Name="QuickLangCombo" AutomationProperties.AutomationId="QuickLangCombo" HorizontalAlignment="Stretch" SelectionChanged="OnQuickLangChanged">
+                                    <ComboBoxItem x:Name="SystemLanguage" Content="System" />
+                                    <ComboBoxItem Content="简体中文" />
+                                    <ComboBoxItem Content="English" />
+                                </ComboBox>
+                            </StackPanel>
+                        </Flyout>
+                    </Button.Flyout>
+                </Button>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

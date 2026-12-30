@@ -1,0 +1,28 @@
+{
+  "apiVersion": 1,
+  "id": "example.school",
+  "version": "1.0.0",
+  "name": "Teaching office spreadsheet",
+  "nameZh": "教务处课表样例",
+  "author": "Scheduler Examples",
+  "description": "Read a school spreadsheet using its own column names. The first row must contain column titles.",
+  "descriptionZh": "识别使用校内列名的课表。第一行填写列名，每个时段单独一行。",
+  "permissions": [
+    "import"
+  ],
+  "importer": {
+    "format": "table",
+    "columns": {
+      "code": "科目编号",
+      "title": "科目",
+      "days": "上课日",
+      "start": "上课",
+      "end": "下课",
+      "room": "教室",
+      "section": "教学班",
+      "teacher": "任课老师",
+      "weeks": "授课周",
+      "parity": "单双"
+    }
+  }
+}

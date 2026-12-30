@@ -1,0 +1,13 @@
+{
+  "apiVersion": 1,
+  "id": "scheduler.mail",
+  "name": "Mail and AI",
+  "nameZh": "邮箱与 AI",
+  "version": "1.0.0",
+  "author": "Scheduler",
+  "description": "Sync mail, review suggestions and import academic calendars from PDF. Sending to AI requires an explicit action.",
+  "descriptionZh": "收取邮件、审核建议和解析校历 PDF。只有手动发送时才会调用模型。",
+  "permissions": [
+    "mail"
+  ]
+}

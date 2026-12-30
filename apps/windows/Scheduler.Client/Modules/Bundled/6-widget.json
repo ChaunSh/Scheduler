@@ -1,0 +1,13 @@
+{
+  "apiVersion": 1,
+  "id": "scheduler.widget",
+  "name": "Desktop widget",
+  "nameZh": "桌面小组件",
+  "version": "1.0.0",
+  "author": "Scheduler",
+  "description": "Show a compact schedule on your desktop and control it from the tray.",
+  "descriptionZh": "在桌面查看近期日程，支持通过托盘控制显示和锁定。",
+  "permissions": [
+    "widget"
+  ]
+}

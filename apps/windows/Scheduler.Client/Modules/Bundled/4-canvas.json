@@ -1,0 +1,13 @@
+{
+  "apiVersion": 1,
+  "id": "scheduler.canvas",
+  "name": "Canvas subscriptions",
+  "nameZh": "Canvas 订阅",
+  "version": "1.0.0",
+  "author": "Scheduler",
+  "description": "Manage subscription feeds, refresh deadlines and organize tasks. Imported deadlines stay on the calendar.",
+  "descriptionZh": "管理订阅、刷新截止时间和整理待办。停用后已导入的截止项仍保留在日历中。",
+  "permissions": [
+    "canvas"
+  ]
+}

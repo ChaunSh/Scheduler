@@ -1,0 +1,51 @@
+From: Prof. Desmond TSOI <desmond@ust.hk>
+To: student@connect.ust.hk
+Date: Mon, 12 Oct 2026 09:30:00 +0800
+Subject: [COMP 2011] Midterm Exam Venue & Make-up Lecture Notice
+MIME-Version: 1.0
+Content-Type: multipart/related; boundary="SCHED_BOUNDARY_01"
+
+--SCHED_BOUNDARY_01
+Content-Type: multipart/alternative; boundary="SCHED_ALT_01"
+
+--SCHED_ALT_01
+Content-Type: text/plain; charset="utf-8"
+
+Dear COMP 2011 students,
+
+Please note that the Midterm Exam will take place on 2026-10-20 from 19:00 to 21:00 at LTA.
+Also, our Monday lecture on 2026-10-19 (10:30-11:50) is rescheduled to 2026-10-22 from 15:00 to 16:20 in Rm 2464 due to the faculty symposium.
+
+See the attached campus map and flyer below for seat zones.
+
+Best,
+Desmond
+
+--SCHED_ALT_01
+Content-Type: text/html; charset="utf-8"
+
+<html>
+<head><style>body { color: #333; }</style><script>alert('strip-me')</script></head>
+<body>
+<p>Dear <strong>COMP 2011</strong> students,</p>
+<p>The <b>Midterm Exam</b> is on 2026-10-20 19:00-21:00 at LTA.</p>
+<p>Please check the seat zone map:</p>
+<img src="cid:venue_map_01" alt="Venue Map" />
+<p>Event flyer:</p>
+<img src="__EXTERNAL_FLYER_URL__" alt="Exam Flyer" />
+<img src="__TRACKING_PIXEL_URL__" width="1" height="1" alt="" />
+<p>Also, Monday lecture 2026-10-19 is moved to 2026-10-22 15:00-16:20 in Rm 2464.</p>
+</body>
+</html>
+
+--SCHED_ALT_01--
+
+--SCHED_BOUNDARY_01
+Content-Type: image/png; name="venue_map.png"
+Content-Transfer-Encoding: base64
+Content-ID: <venue_map_01>
+Content-Disposition: inline; filename="venue_map.png"
+
+__CID_PNG_BASE64__
+
+--SCHED_BOUNDARY_01--

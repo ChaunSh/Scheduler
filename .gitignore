@@ -1,0 +1,57 @@
+# Rust
+/target/
+**/*.rs.bk
+Cargo.lock.bak
+
+# Windows / .NET / WinUI 3
+apps/windows/**/bin/
+apps/windows/**/obj/
+apps/windows/**/AppPackages/
+apps/windows/**/BundleArtifacts/
+.vs/
+*.user
+*.suo
+
+# Android / Gradle
+apps/android/.gradle/
+apps/android/.kotlin/
+apps/android/build/
+apps/android/app/build/
+apps/android/app/src/main/jniLibs/
+apps/android/local.properties
+.gradle-home/
+*.apk
+*.aab
+
+# Local databases & secrets
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3
+*.password
+*.pem
+*.key
+*.log
+preferences.json
+.env
+.env.*
+*token*.json
+*credential*.json
+*.pfx
+*.p12
+*.jks
+*.keystore
+apps/android/keystore/
+/dist/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local editor tools and material installed separately from the project
+/.agents/
+/.codex/

@@ -1,0 +1,90 @@
+{
+  "apiVersion": 1,
+  "id": "example.study",
+  "version": "1.0.0",
+  "name": "Study planner",
+  "nameZh": "学习计划",
+  "author": "Scheduler Examples",
+  "description": "Plan study blocks and convert a local JSON schedule with numbered class periods.",
+  "descriptionZh": "按可用时间安排自习，或导入按节次编排的 JSON 示例课表。",
+  "permissions": [
+    "javascript",
+    "pages",
+    "settings",
+    "import"
+  ],
+  "importer": {
+    "format": "text",
+    "useScript": true
+  },
+  "pages": [
+    {
+      "key": "planner",
+      "title": "Study plan",
+      "titleZh": "学习计划",
+      "icon": "calculator",
+      "body": "Enter the time you have today. Change your break length in plugin settings.",
+      "bodyZh": "填写今天的空闲时间。每次休息多久，可以在插件设置中调整。",
+      "fields": [
+        {
+          "key": "minutes",
+          "type": "number",
+          "label": "Available minutes",
+          "labelZh": "可用分钟数",
+          "default": "120"
+        },
+        {
+          "key": "focus",
+          "label": "Study topic",
+          "labelZh": "学习内容",
+          "default": ""
+        }
+      ],
+      "action": "Plan sessions",
+      "actionZh": "安排自习"
+    },
+    {
+      "key": "guide",
+      "title": "Study guide",
+      "titleZh": "自习指南",
+      "icon": "book",
+      "body": "Pick one topic per block. Keep a short break between blocks.",
+      "bodyZh": "每段自习只安排一个主题。每两段之间留一点休息时间。"
+    }
+  ],
+  "settings": [
+    {
+      "key": "length",
+      "label": "Minutes per block",
+      "labelZh": "每段学习分钟数",
+      "type": "choice",
+      "choices": [
+        "25",
+        "40",
+        "50"
+      ],
+      "default": "25"
+    },
+    {
+      "key": "breakTime",
+      "label": "Break in minutes",
+      "labelZh": "休息分钟数",
+      "type": "number",
+      "default": "5"
+    },
+    {
+      "key": "details",
+      "label": "Show unused time",
+      "labelZh": "显示剩余时间",
+      "type": "toggle",
+      "default": "true"
+    },
+    {
+      "key": "campus",
+      "label": "Classroom prefix",
+      "labelZh": "导入时的教室前缀",
+      "type": "text",
+      "default": ""
+    }
+  ]
+}

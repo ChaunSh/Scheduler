@@ -1,0 +1,441 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="Scheduler.App.Views.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:toolkit="using:CommunityToolkit.WinUI.Controls"
+    xmlns:vm="using:Scheduler.App.ViewModels">
+    <UserControl.Resources>
+        <x:Double x:Key="SettingsCardSpacing">4</x:Double>
+        <x:Double x:Key="SettingsCardWrapThreshold">480</x:Double>
+        <x:Double x:Key="SettingsRightControlWidth">200</x:Double>
+    </UserControl.Resources>
+
+    <Grid x:Name="RootGrid" Padding="20,8,20,16" ColumnSpacing="24" RowSpacing="0" SizeChanged="OnRootSizeChanged">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition x:Name="RailCol" Width="220" />
+            <ColumnDefinition x:Name="DetailCol" Width="*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition x:Name="CompactNavRow" Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Wide-mode category rail -->
+        <ListView
+            x:Name="CategoryList"
+            Grid.Row="1"
+            Grid.Column="0"
+            Margin="-4,-2,0,0"
+            AutomationProperties.AutomationId="SettingsCategoryList"
+            ItemsSource="{x:Bind Vm.Categories, Mode=OneTime}"
+            SelectionMode="Single"
+            SelectionChanged="OnCategoryListSelectionChanged">
+            <ListView.ItemContainerStyle>
+                <Style TargetType="ListViewItem">
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                    <Setter Property="MinHeight" Value="40" />
+                    <Setter Property="Padding" Value="12,0,12,0" />
+                </Style>
+            </ListView.ItemContainerStyle>
+            <ListView.ItemTemplate>
+                <DataTemplate x:DataType="vm:SettingsCategoryVm">
+                    <Grid ColumnSpacing="12" AutomationProperties.AutomationId="{x:Bind AutomationId, Mode=OneTime}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="16" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <FontIcon Glyph="{x:Bind Glyph, Mode=OneTime}" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="1" Text="{x:Bind Label, Mode=OneWay}" Style="{StaticResource BodyTextBlockStyle}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <!-- Narrow-mode category picker -->
+        <ComboBox
+            x:Name="CategoryCombo"
+            Grid.Row="0"
+            Grid.Column="0"
+            Grid.ColumnSpan="2"
+            AutomationProperties.AutomationId="SettingsCategoryCombo"
+            HorizontalAlignment="Stretch"
+            Visibility="Collapsed"
+            ItemsSource="{x:Bind Vm.Categories, Mode=OneTime}"
+            SelectionChanged="OnCategoryComboSelectionChanged">
+            <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="vm:SettingsCategoryVm">
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="16" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <FontIcon Glyph="{x:Bind Glyph, Mode=OneTime}" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="1" Text="{x:Bind Label, Mode=OneWay}" Style="{StaticResource BodyTextBlockStyle}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                    </Grid>
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
+
+        <!-- Category content host -->
+        <Grid x:Name="ContentHost" Grid.Row="1" Grid.Column="1">
+            <!-- 0: General -->
+            <ScrollViewer x:Name="GeneralPanel" HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Padding="0,0,16,24">
+                <Grid HorizontalAlignment="Stretch">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" MaxWidth="1000" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Spacing="{StaticResource SettingsCardSpacing}" HorizontalAlignment="Stretch">
+                        <toolkit:SettingsCard x:Name="LangCard" Header="{x:Bind Vm.LanguageHeader, Mode=OneWay}">
+                            <toolkit:SettingsCard.HeaderIcon>
+                                <FontIcon Glyph="&#xE774;" />
+                            </toolkit:SettingsCard.HeaderIcon>
+                            <ComboBox
+                                x:Name="LangCombo"
+                                AutomationProperties.Name="{x:Bind Vm.LanguageHeader, Mode=OneWay}"
+                                AutomationProperties.AutomationId="SettingsLangCombo"
+                                Width="{StaticResource SettingsRightControlWidth}"
+                                SelectionChanged="OnLangChanged" />
+                        </toolkit:SettingsCard>
+
+                        <toolkit:SettingsCard
+                            x:Name="AccentCard"
+                            Header="{x:Bind Vm.AccentHeader, Mode=OneWay}"
+                            ContentAlignment="Vertical"
+                            HorizontalContentAlignment="Stretch">
+                            <toolkit:SettingsCard.HeaderIcon>
+                                <FontIcon Glyph="&#xE790;" />
+                            </toolkit:SettingsCard.HeaderIcon>
+                            <StackPanel x:Name="AccentHost" Spacing="4" />
+                        </toolkit:SettingsCard>
+
+                        <toolkit:SettingsCard
+                            x:Name="DurationCard"
+                            Header="{x:Bind Vm.DurationHeader, Mode=OneWay}"
+                            Description="{x:Bind Vm.AllDayReminderNote, Mode=OneWay}">
+                            <toolkit:SettingsCard.HeaderIcon>
+                                <FontIcon Glyph="&#xEA8F;" />
+                            </toolkit:SettingsCard.HeaderIcon>
+                            <NumberBox
+                                x:Name="SecondsBox"
+                                AutomationProperties.Name="{x:Bind Vm.DurationHeader, Mode=OneWay}"
+                                AutomationProperties.AutomationId="SettingsNotificationSecondsBox"
+                                Minimum="1"
+                                Maximum="60"
+                                SpinButtonPlacementMode="Inline"
+                                Width="{StaticResource SettingsRightControlWidth}"
+                                ValueChanged="OnSecondsChanged" />
+                        </toolkit:SettingsCard>
+
+                        <toolkit:SettingsCard
+                            x:Name="ActiveHoursCard"
+                            ContentAlignment="Vertical"
+                            HorizontalContentAlignment="Stretch"
+                            Header="{x:Bind Vm.ActiveHoursHeader, Mode=OneWay}">
+                            <toolkit:SettingsCard.HeaderIcon>
+                                <FontIcon Glyph="&#xE823;" />
+                            </toolkit:SettingsCard.HeaderIcon>
+                            <Grid ColumnSpacing="8" HorizontalAlignment="Stretch">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <NumberBox
+                                    x:Name="ActiveStartBox"
+                                    Grid.Column="0"
+                                    AutomationProperties.AutomationId="SettingsActiveStartHourBox"
+                                    Header="{x:Bind Vm.ActiveStartLabel, Mode=OneWay}"
+                                    Minimum="0"
+                                    Maximum="22"
+                                    SpinButtonPlacementMode="Inline"
+                                    HorizontalAlignment="Stretch" />
+                                <NumberBox
+                                    x:Name="ActiveEndBox"
+                                    Grid.Column="1"
+                                    AutomationProperties.AutomationId="SettingsActiveEndHourBox"
+                                    Header="{x:Bind Vm.ActiveEndLabel, Mode=OneWay}"
+                                    Minimum="2"
+                                    Maximum="24"
+                                    SpinButtonPlacementMode="Inline"
+                                    HorizontalAlignment="Stretch" />
+                                <Button
+                                    Grid.Column="2"
+                                    AutomationProperties.AutomationId="SettingsSaveHoursButton"
+                                    Content="{x:Bind Vm.SaveText, Mode=OneWay}"
+                                    VerticalAlignment="Bottom"
+                                    Click="OnSaveHoursClick" />
+                            </Grid>
+                        </toolkit:SettingsCard>
+                        <toolkit:SettingsCard Header="{x:Bind Vm.CloseToTrayHeader, Mode=OneWay}">
+                            <toolkit:SettingsCard.HeaderIcon>
+                                <FontIcon Glyph="&#xE921;" />
+                            </toolkit:SettingsCard.HeaderIcon>
+                            <ToggleSwitch x:Name="CloseToTraySwitch" AutomationProperties.Name="{x:Bind Vm.CloseToTrayHeader, Mode=OneWay}" AutomationProperties.AutomationId="SettingsCloseToTraySwitch" Toggled="OnWidgetSwitchToggled" />
+                        </toolkit:SettingsCard>
+                    </StackPanel>
+                </Grid>
+            </ScrollViewer>
+
+            <ContentControl x:Name="ModuleHost" HorizontalContentAlignment="Stretch"
+                VerticalContentAlignment="Stretch" Visibility="Collapsed" />
+
+            <!-- 1: Model -->
+            <ScrollViewer x:Name="ModelPanel" HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Padding="0,0,16,24" Visibility="Collapsed">
+                <Grid HorizontalAlignment="Stretch">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" MaxWidth="1000" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Spacing="{StaticResource SettingsCardSpacing}" HorizontalAlignment="Stretch">
+                        <InfoBar
+                            IsOpen="True"
+                            IsClosable="False"
+                            Severity="Informational"
+                            Margin="0,0,0,4"
+                            Message="{x:Bind Vm.MultimodalNotice, Mode=OneWay}" />
+
+                        <toolkit:SettingsCard
+                            x:Name="LlmPresetCard"
+                            ContentAlignment="Vertical"
+                            HorizontalContentAlignment="Stretch"
+                            Header="{x:Bind Vm.LlmPresetHeader, Mode=OneWay}">
+                            <toolkit:SettingsCard.HeaderIcon>
+                                <FontIcon Glyph="&#xE99A;" />
+                            </toolkit:SettingsCard.HeaderIcon>
+                            <Grid ColumnSpacing="8" HorizontalAlignment="Stretch">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <ComboBox x:Name="PresetCombo" AutomationProperties.Name="{x:Bind Vm.LlmPresetHeader, Mode=OneWay}" Grid.Column="0" AutomationProperties.AutomationId="SettingsLlmPresetCombo" HorizontalAlignment="Stretch" SelectionChanged="OnPresetChanged" />
+                                <ComboBox x:Name="RegionCombo" AutomationProperties.Name="{x:Bind Vm.RegionHeader, Mode=OneWay}" Grid.Column="1" AutomationProperties.AutomationId="SettingsLlmRegionCombo" HorizontalAlignment="Stretch" SelectionChanged="OnPresetChanged" />
+                            </Grid>
+                        </toolkit:SettingsCard>
+
+                        <toolkit:SettingsCard
+                            x:Name="ApiKeyCard"
+                            ContentAlignment="Vertical"
+                            HorizontalContentAlignment="Stretch"
+                            Header="{x:Bind Vm.ApiKeyHeader, Mode=OneWay}"
+                            Description="{x:Bind Vm.ApiKeyStatus, Mode=OneWay}">
+                            <toolkit:SettingsCard.HeaderIcon>
+                                <FontIcon Glyph="&#xE8D7;" />
+                            </toolkit:SettingsCard.HeaderIcon>
+                            <PasswordBox x:Name="ApiKeyBox" AutomationProperties.Name="{x:Bind Vm.ApiKeyHeader, Mode=OneWay}" AutomationProperties.AutomationId="SettingsApiKeyBox" PlaceholderText="{x:Bind Vm.ApiKeyStatus, Mode=OneWay}" HorizontalAlignment="Stretch" />
+                        </toolkit:SettingsCard>
+
+                        <toolkit:SettingsExpander x:Name="AdvancedOverrideExpander" Header="{x:Bind Vm.AdvancedOverrideHeader, Mode=OneWay}">
+                            <toolkit:SettingsExpander.HeaderIcon>
+                                <FontIcon Glyph="&#xE90F;" />
+                            </toolkit:SettingsExpander.HeaderIcon>
+                            <toolkit:SettingsExpander.Items>
+                                <toolkit:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch" Header="{x:Bind Vm.BaseUrlHeader, Mode=OneWay}">
+                                    <TextBox x:Name="BaseUrlBox" AutomationProperties.Name="{x:Bind Vm.BaseUrlHeader, Mode=OneWay}" AutomationProperties.AutomationId="SettingsBaseUrlBox" HorizontalAlignment="Stretch" />
+                                </toolkit:SettingsCard>
+                                <toolkit:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch" Header="{x:Bind Vm.ModelIdHeader, Mode=OneWay}">
+                                    <TextBox x:Name="ModelBox" AutomationProperties.Name="{x:Bind Vm.ModelIdHeader, Mode=OneWay}" AutomationProperties.AutomationId="SettingsModelIdBox" HorizontalAlignment="Stretch" />
+                                </toolkit:SettingsCard>
+                                <toolkit:SettingsCard ContentAlignment="Left" HorizontalContentAlignment="Left">
+                                    <CheckBox x:Name="NativePdfCheck" AutomationProperties.AutomationId="SettingsNativePdfCheck" Content="{x:Bind Vm.NativePdfLabel, Mode=OneWay}" />
+                                </toolkit:SettingsCard>
+                            </toolkit:SettingsExpander.Items>
+                        </toolkit:SettingsExpander>
+
+                        <Button
+                            AutomationProperties.AutomationId="SettingsSaveLlmButton"
+                            Style="{StaticResource AccentButtonStyle}"
+                            Content="{x:Bind Vm.SaveText, Mode=OneWay}"
+                            Margin="0,8,0,0"
+                            Click="OnSaveLlmClick" />
+                    </StackPanel>
+                </Grid>
+            </ScrollViewer>
+
+            <!-- 2: Mail -->
+            <ScrollViewer x:Name="MailPanel" HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Padding="0,0,16,24" Visibility="Collapsed">
+                <Grid HorizontalAlignment="Stretch">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" MaxWidth="1000" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Spacing="{StaticResource SettingsCardSpacing}" HorizontalAlignment="Stretch">
+                        <toolkit:SettingsCard
+                            x:Name="MailSyncCard"
+                            Header="{x:Bind Vm.MailSyncHeader, Mode=OneWay}"
+                            Description="{x:Bind Vm.MailHintText, Mode=OneWay}">
+                            <toolkit:SettingsCard.HeaderIcon>
+                                <FontIcon Glyph="&#xE895;" />
+                            </toolkit:SettingsCard.HeaderIcon>
+                            <ComboBox
+                                x:Name="MailIntervalCombo"
+                                AutomationProperties.Name="{x:Bind Vm.MailSyncHeader, Mode=OneWay}"
+                                AutomationProperties.AutomationId="SettingsMailIntervalCombo"
+                                Width="{StaticResource SettingsRightControlWidth}" />
+                        </toolkit:SettingsCard>
+                        <toolkit:SettingsCard
+                            x:Name="MailDaysCard"
+                            Header="{x:Bind Vm.MailDaysHeader, Mode=OneWay}"
+                            Description="{x:Bind Vm.MailDaysHint, Mode=OneWay}">
+                            <toolkit:SettingsCard.HeaderIcon>
+                                <FontIcon Glyph="&#xE787;" />
+                            </toolkit:SettingsCard.HeaderIcon>
+                            <NumberBox
+                                x:Name="MailDaysBox"
+                                Width="{StaticResource SettingsRightControlWidth}"
+                                Minimum="1"
+                                Maximum="3650"
+                                AutomationProperties.Name="{x:Bind Vm.MailDaysHeader, Mode=OneWay}"
+                                AutomationProperties.AutomationId="SettingsMailDaysBox"
+                                SpinButtonPlacementMode="Inline"
+                                ValueChanged="OnMailDaysChanged" />
+                        </toolkit:SettingsCard>
+                        <ContentPresenter x:Name="MailAccountsHost" Margin="0,8,0,0" />
+                    </StackPanel>
+                </Grid>
+            </ScrollViewer>
+
+            <!-- 3: Cache -->
+            <ScrollViewer x:Name="CachePanel" HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Padding="0,0,16,24" Visibility="Collapsed">
+                <Grid HorizontalAlignment="Stretch">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" MaxWidth="1000" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Spacing="{StaticResource SettingsCardSpacing}" HorizontalAlignment="Stretch">
+                        <toolkit:SettingsCard Header="{x:Bind Vm.AutoCleanupHeader, Mode=OneWay}">
+                            <toolkit:SettingsCard.HeaderIcon>
+                                <FontIcon Glyph="&#xE74D;" />
+                            </toolkit:SettingsCard.HeaderIcon>
+                            <ToggleSwitch x:Name="AutoCleanupSwitch" AutomationProperties.Name="{x:Bind Vm.AutoCleanupHeader, Mode=OneWay}" AutomationProperties.AutomationId="SettingsAutoCleanupSwitch" Toggled="OnAutoCleanupToggled" />
+                        </toolkit:SettingsCard>
+
+                        <toolkit:SettingsCard
+                            x:Name="RetentionCard"
+                            ContentAlignment="Vertical"
+                            HorizontalContentAlignment="Stretch"
+                            Header="{x:Bind Vm.RetentionHeader, Mode=OneWay}">
+                            <toolkit:SettingsCard.HeaderIcon>
+                                <FontIcon Glyph="&#xE81C;" />
+                            </toolkit:SettingsCard.HeaderIcon>
+                            <Grid ColumnSpacing="8" HorizontalAlignment="Stretch">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <ComboBox x:Name="RetentionCombo" AutomationProperties.Name="{x:Bind Vm.RetentionHeader, Mode=OneWay}" Grid.Column="0" AutomationProperties.AutomationId="SettingsRetentionCombo" HorizontalAlignment="Stretch" SelectionChanged="OnRetentionChanged" />
+                                <Button
+                                    Grid.Column="1"
+                                    AutomationProperties.AutomationId="SettingsCleanNowButton"
+                                    Content="{x:Bind Vm.CleanNowText, Mode=OneWay}"
+                                    Click="OnCleanNowClick" />
+                            </Grid>
+                        </toolkit:SettingsCard>
+                    </StackPanel>
+                </Grid>
+            </ScrollViewer>
+
+            <!-- 4: Desktop Widget -->
+            <ScrollViewer x:Name="WidgetPanel" HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Padding="0,0,16,24" Visibility="Collapsed">
+                <Grid HorizontalAlignment="Stretch">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" MaxWidth="1000" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Spacing="{StaticResource SettingsCardSpacing}" HorizontalAlignment="Stretch">
+                        <toolkit:SettingsCard Header="{x:Bind Vm.WidgetVisibleHeader, Mode=OneWay}">
+                            <toolkit:SettingsCard.HeaderIcon>
+                                <FontIcon Glyph="&#xE8A9;" />
+                            </toolkit:SettingsCard.HeaderIcon>
+                            <ToggleSwitch x:Name="WidgetVisibleSwitch" AutomationProperties.Name="{x:Bind Vm.WidgetVisibleHeader, Mode=OneWay}" AutomationProperties.AutomationId="SettingsWidgetVisibleSwitch" Toggled="OnWidgetSwitchToggled" />
+                        </toolkit:SettingsCard>
+                        <toolkit:SettingsCard Header="{x:Bind Vm.WidgetTopMostHeader, Mode=OneWay}">
+                            <toolkit:SettingsCard.HeaderIcon>
+                                <FontIcon Glyph="&#xE840;" />
+                            </toolkit:SettingsCard.HeaderIcon>
+                            <ToggleSwitch x:Name="WidgetTopMostSwitch" AutomationProperties.Name="{x:Bind Vm.WidgetTopMostHeader, Mode=OneWay}" AutomationProperties.AutomationId="SettingsWidgetTopMostSwitch" Toggled="OnWidgetSwitchToggled" />
+                        </toolkit:SettingsCard>
+                        <toolkit:SettingsCard Header="{x:Bind Vm.WidgetCompactHeader, Mode=OneWay}">
+                            <toolkit:SettingsCard.HeaderIcon>
+                                <FontIcon Glyph="&#xE73F;" />
+                            </toolkit:SettingsCard.HeaderIcon>
+                            <ToggleSwitch x:Name="WidgetCompactSwitch" AutomationProperties.Name="{x:Bind Vm.WidgetCompactHeader, Mode=OneWay}" AutomationProperties.AutomationId="SettingsWidgetCompactSwitch" Toggled="OnWidgetSwitchToggled" />
+                        </toolkit:SettingsCard>
+                        <toolkit:SettingsCard Header="{x:Bind Vm.WidgetLockHeader, Mode=OneWay}">
+                            <toolkit:SettingsCard.HeaderIcon>
+                                <FontIcon Glyph="&#xE72E;" />
+                            </toolkit:SettingsCard.HeaderIcon>
+                            <ToggleSwitch x:Name="WidgetLockSwitch" AutomationProperties.Name="{x:Bind Vm.WidgetLockHeader, Mode=OneWay}" AutomationProperties.AutomationId="SettingsWidgetLockSwitch" Toggled="OnWidgetSwitchToggled" />
+                        </toolkit:SettingsCard>
+                        <toolkit:SettingsCard
+                            x:Name="WidgetOpacityCard"
+                            ContentAlignment="Vertical"
+                            HorizontalContentAlignment="Stretch"
+                            Header="{x:Bind Vm.WidgetOpacityHeader, Mode=OneWay}">
+                            <toolkit:SettingsCard.HeaderIcon>
+                                <FontIcon Glyph="&#xE793;" />
+                            </toolkit:SettingsCard.HeaderIcon>
+                            <Grid ColumnSpacing="8" HorizontalAlignment="Stretch">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Slider
+                                    x:Name="WidgetOpacitySlider"
+                                    AutomationProperties.Name="{x:Bind Vm.WidgetOpacityHeader, Mode=OneWay}"
+                                    Grid.Column="0"
+                                    AutomationProperties.AutomationId="SettingsWidgetOpacitySlider"
+                                    Minimum="20"
+                                    Maximum="100"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Center"
+                                    ValueChanged="OnWidgetOpacityChanged" />
+                                <TextBlock
+                                    Grid.Column="1"
+                                    Text="{x:Bind Vm.WidgetOpacityValue, Mode=OneWay}"
+                                    Style="{StaticResource BodyTextBlockStyle}"
+                                    VerticalAlignment="Center"
+                                    MinWidth="40" />
+                            </Grid>
+                        </toolkit:SettingsCard>
+                        <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,8,0,0">
+                            <Button
+                                x:Name="WidgetUnlockButton"
+                                AutomationProperties.AutomationId="SettingsWidgetUnlockButton"
+                                Content="{x:Bind Vm.WidgetUnlockText, Mode=OneWay}"
+                                Click="OnWidgetUnlockClick" />
+                            <Button
+                                AutomationProperties.AutomationId="SettingsWidgetResetPosButton"
+                                Content="{x:Bind Vm.WidgetResetPosText, Mode=OneWay}"
+                                Click="OnWidgetResetPosClick" />
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+            </ScrollViewer>
+
+            <!-- 5: Canvas -->
+            <ScrollViewer x:Name="CanvasPanel" HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Padding="0,0,16,24" Visibility="Collapsed">
+                <Grid HorizontalAlignment="Stretch">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" MaxWidth="1000" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Spacing="{StaticResource SettingsCardSpacing}" HorizontalAlignment="Stretch">
+                        <toolkit:SettingsCard x:Name="CanvasIntervalCard" Header="{x:Bind Vm.CanvasIntervalHeader, Mode=OneWay}">
+                            <toolkit:SettingsCard.HeaderIcon>
+                                <FontIcon Glyph="&#xE895;" />
+                            </toolkit:SettingsCard.HeaderIcon>
+                            <ComboBox
+                                x:Name="CanvasIntervalCombo"
+                                AutomationProperties.Name="{x:Bind Vm.CanvasIntervalHeader, Mode=OneWay}"
+                                AutomationProperties.AutomationId="SettingsCanvasIntervalCombo"
+                                Width="{StaticResource SettingsRightControlWidth}" />
+                        </toolkit:SettingsCard>
+                        <ContentPresenter x:Name="CanvasConfigHost" Margin="0,8,0,0" />
+                    </StackPanel>
+                </Grid>
+            </ScrollViewer>
+
+            <!-- 6: Sync (lazy) -->
+            <ContentControl x:Name="SyncHost" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" Visibility="Collapsed" />
+
+            <!-- 7: Logs (lazy) -->
+            <ContentControl x:Name="LogsHost" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" Visibility="Collapsed" />
+        </Grid>
+    </Grid>
+</UserControl>

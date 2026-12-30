@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="Scheduler.App.Views.CoursesAndSisPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:helpers="using:Scheduler.App.Helpers"
+    xmlns:vm="using:Scheduler.App.ViewModels">
+    <Grid Padding="20,12,20,16" RowSpacing="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid ColumnSpacing="12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <AutoSuggestBox x:Name="CourseSearchBox" QueryIcon="Find" MinWidth="0"
+                            PlaceholderText="{x:Bind Vm.SearchPlaceholder, Mode=OneWay}"
+                            AutomationProperties.AutomationId="CoursesSearchBox"
+                            AutomationProperties.Name="{x:Bind Vm.SearchPlaceholder, Mode=OneWay}"
+                            IsEnabled="{x:Bind Vm.HasSelectedTerm, Mode=OneWay}"
+                            Visibility="{x:Bind helpers:XamlHelpers.InvertBoolToVis(Vm.IsBackVisible), Mode=OneWay}"
+                            TextChanged="OnCourseSearchChanged" />
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                <Button
+                    x:Name="BackButton"
+                    AutomationProperties.AutomationId="CoursesBackButton"
+                    Style="{StaticResource SubtleButtonStyle}"
+                    Padding="8"
+                    Visibility="{x:Bind helpers:XamlHelpers.BoolToVis(Vm.IsBackVisible), Mode=OneWay}"
+                    Click="OnBackClick">
+                    <FontIcon Glyph="&#xE72B;" FontSize="14" />
+                </Button>
+                <Button
+                    x:Name="PdfButton"
+                    AutomationProperties.AutomationId="CoursesOpenPdfButton"
+                    Content="{x:Bind Vm.PdfTabLabel, Mode=OneWay}"
+                    Click="OnOpenPdfClick" />
+                <ProgressRing
+                    IsActive="{x:Bind Vm.IsBusy, Mode=OneWay}"
+                    Visibility="{x:Bind helpers:XamlHelpers.BoolToVis(Vm.IsBusy), Mode=OneWay}"
+                    Width="20"
+                    Height="20"
+                    VerticalAlignment="Center" />
+            </StackPanel>
+        </Grid>
+
+        <!-- Overview Pane -->
+        <Grid x:Name="OverviewGrid" Grid.Row="1" ColumnSpacing="20" RowSpacing="16" SizeChanged="OnOverviewSizeChanged">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition x:Name="TermsCol" Width="0.32*" MinWidth="200" MaxWidth="330" />
+                <ColumnDefinition x:Name="CoursesCol" Width="0.68*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition x:Name="TermsRow" Height="*" />
+                <RowDefinition x:Name="CoursesRow" Height="0" />
+            </Grid.RowDefinitions>
+
+            <!-- Semesters Column -->
+            <Grid x:Name="TermsPane" RowSpacing="8">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="40" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Grid>
+                    <TextBlock Text="{x:Bind Vm.TermsHeader, Mode=OneWay}" Style="{StaticResource SubtitleTextBlockStyle}" VerticalAlignment="Center" />
+                    <Button
+                        x:Name="NewSemButton"
+                        AutomationProperties.AutomationId="CoursesNewSemesterButton"
+                        Style="{StaticResource SubtleButtonStyle}"
+                        Padding="8"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Click="OnNewSemesterClick">
+                        <FontIcon Glyph="&#xE710;" FontSize="14" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    </Button>
+                </Grid>
+
+                <ListView
+                    x:Name="TermsList"
+                    Grid.Row="1"
+                    AutomationProperties.AutomationId="CoursesTermsListView"
+                    ItemsSource="{x:Bind Vm.Semesters, Mode=OneTime}"
+                    SelectionMode="Single"
+                    SelectionChanged="OnTermSelectionChanged">
+                    <ListView.ItemContainerStyle>
+                        <Style TargetType="ListViewItem">
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                            <Setter Property="Padding" Value="12,8,8,8" />
+                        </Style>
+                    </ListView.ItemContainerStyle>
+                    <ListView.ItemTemplate>
+                        <DataTemplate x:DataType="vm:SemesterRowVm">
+                            <Grid
+                                ColumnSpacing="4"
+                                Background="Transparent"
+                                AutomationProperties.AutomationId="{x:Bind AutomationId, Mode=OneTime}"
+                                PointerEntered="OnTermRowPointerEntered"
+                                PointerExited="OnTermRowPointerExited"
+                                PointerCanceled="OnTermRowPointerExited"
+                                GotFocus="OnTermRowGotFocus"
+                                LostFocus="OnTermRowLostFocus">
+                                <Grid.ContextFlyout>
+                                    <MenuFlyout>
+                                        <MenuFlyoutItem AutomationProperties.AutomationId="{x:Bind EditMenuId, Mode=OneTime}" Text="{x:Bind EditTooltip, Mode=OneTime}" Tag="{x:Bind Model, Mode=OneTime}" Click="OnEditSemesterClick">
+                                            <MenuFlyoutItem.Icon>
+                                                <FontIcon Glyph="&#xE70F;" />
+                                            </MenuFlyoutItem.Icon>
+                                        </MenuFlyoutItem>
+                                        <MenuFlyoutItem AutomationProperties.AutomationId="{x:Bind DeleteMenuId, Mode=OneTime}" Text="{x:Bind DeleteTooltip, Mode=OneTime}" Tag="{x:Bind Model, Mode=OneTime}" Click="OnDeleteSemesterClick">
+                                            <MenuFlyoutItem.Icon>
+                                                <FontIcon Glyph="&#xE74D;" />
+                                            </MenuFlyoutItem.Icon>
+                                        </MenuFlyoutItem>
+                                    </MenuFlyout>
+                                </Grid.ContextFlyout>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Spacing="4" VerticalAlignment="Center">
+                                    <TextBlock Text="{x:Bind Name, Mode=OneTime}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
+                                    <TextBlock Text="{x:Bind DateRange, Mode=OneTime}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" x:Phase="1" />
+                                </StackPanel>
+                                <StackPanel
+                                    x:Name="RowActions"
+                                    Grid.Column="1"
+                                    Orientation="Horizontal"
+                                    Spacing="2"
+                                    VerticalAlignment="Center"
+                                    Visibility="Collapsed">
+                                    <Button
+                                        Style="{StaticResource SubtleButtonStyle}"
+                                        Padding="6"
+                                        Tag="{x:Bind Model, Mode=OneTime}"
+                                        ToolTipService.ToolTip="{x:Bind EditTooltip, Mode=OneTime}"
+                                        AutomationProperties.Name="{x:Bind EditTooltip, Mode=OneTime}"
+                                        AutomationProperties.AutomationId="{x:Bind EditButtonId, Mode=OneTime}"
+                                        Click="OnEditSemesterClick">
+                                        <FontIcon Glyph="&#xE70F;" FontSize="13" />
+                                    </Button>
+                                    <Button
+                                        Style="{StaticResource SubtleButtonStyle}"
+                                        Padding="6"
+                                        Tag="{x:Bind Model, Mode=OneTime}"
+                                        ToolTipService.ToolTip="{x:Bind DeleteTooltip, Mode=OneTime}"
+                                        AutomationProperties.Name="{x:Bind DeleteTooltip, Mode=OneTime}"
+                                        AutomationProperties.AutomationId="{x:Bind DeleteButtonId, Mode=OneTime}"
+                                        Click="OnDeleteSemesterClick">
+                                        <FontIcon Glyph="&#xE74D;" FontSize="13" />
+                                    </Button>
+                                </StackPanel>
+                            </Grid>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </Grid>
+
+            <!-- Courses Column -->
+            <Grid x:Name="CoursesPane" Grid.Column="1" RowSpacing="8">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <Grid ColumnSpacing="8" MinHeight="40" SizeChanged="OnCourseHeaderSizeChanged">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock
+                        x:Name="SelectedTermTitleBlock"
+                        Style="{StaticResource SubtitleTextBlockStyle}"
+                        Text="{x:Bind Vm.SelectedTermTitle, Mode=OneWay}"
+                        TextTrimming="CharacterEllipsis"
+                        VerticalAlignment="Center" />
+                    <StackPanel x:Name="CourseActions" Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                        <Button
+                            x:Name="SisImportButton"
+                            AutomationProperties.AutomationId="CoursesSisImportButton"
+                            Content="{x:Bind Vm.SisImportLabel, Mode=OneWay}"
+                            Click="OnOpenSisWizardClick" />
+                        <Button
+                            x:Name="ManualImportButton"
+                            AutomationProperties.AutomationId="CoursesManualImportButton"
+                            Content="{x:Bind Vm.ManualImportLabel, Mode=OneWay}"
+                            IsEnabled="{x:Bind Vm.HasSelectedTerm, Mode=OneWay}"
+                            Click="OnManualAddCourseClick" />
+                    </StackPanel>
+                </Grid>
+
+                <Grid Grid.Row="1">
+                    <ListView
+                        x:Name="CoursesList"
+                        Background="{ThemeResource CalendarPanelBrush}"
+                        BorderBrush="{ThemeResource ScheduleDividerBrush}" BorderThickness="1"
+                        CornerRadius="{StaticResource OverlayCornerRadius}"
+                        AutomationProperties.AutomationId="CoursesListView"
+                        ItemsSource="{x:Bind Vm.Courses, Mode=OneTime}"
+                        SelectionMode="None"
+                        IsItemClickEnabled="True"
+                        ItemClick="OnCourseItemClick"
+                        Visibility="{x:Bind helpers:XamlHelpers.InvertBoolToVis(Vm.IsCoursesEmpty), Mode=OneWay}">
+                        <ListView.ItemContainerStyle>
+                            <Style TargetType="ListViewItem">
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                <Setter Property="Margin" Value="0" />
+                                <Setter Property="Padding" Value="0" />
+                            </Style>
+                        </ListView.ItemContainerStyle>
+                        <ListView.ItemTemplate>
+                            <DataTemplate x:DataType="vm:CourseRowVm">
+                                <Border
+                                    BorderBrush="{ThemeResource ScheduleDividerBrush}" BorderThickness="0,0,0,1"
+                                    Padding="12"
+                                    AutomationProperties.AutomationId="{x:Bind AutomationId, Mode=OneTime}">
+                                    <Border BorderBrush="{x:Bind helpers:UiHelpers.AccentBrush(ColorHex), Mode=OneTime}" BorderThickness="3,0,0,0" Padding="12,0,0,0">
+                                        <StackPanel Spacing="4">
+                                            <TextBlock Text="{x:Bind Heading, Mode=OneTime}" FontSize="15" FontWeight="SemiBold" Foreground="{ThemeResource ScheduleInkBrush}" TextWrapping="Wrap" />
+                                            <TextBlock
+                                                Text="{x:Bind Instructor, Mode=OneTime}"
+                                                FontSize="13" Foreground="{ThemeResource ScheduleSecondaryBrush}"
+                                                Visibility="{x:Bind helpers:XamlHelpers.BoolToVis(HasInstructor), Mode=OneTime}"
+                                                TextWrapping="Wrap"
+                                                x:Phase="1" />
+                                            <TextBlock
+                                                Text="{x:Bind SlotsSummary, Mode=OneTime}"
+                                                FontSize="13" Foreground="{ThemeResource ScheduleInkBrush}"
+                                                TextWrapping="Wrap"
+                                                x:Phase="1" />
+                                        </StackPanel>
+                                    </Border>
+                                </Border>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+
+                    <StackPanel
+                        x:Name="EmptyCoursesPanel"
+                        x:Load="{x:Bind Vm.IsCoursesEmpty, Mode=OneWay}"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Spacing="12">
+                        <FontIcon Glyph="&#xE82D;" FontSize="32" Foreground="{ThemeResource TextFillColorSecondaryBrush}" HorizontalAlignment="Center" />
+                        <TextBlock
+                            Text="{x:Bind Vm.EmptyCoursesMessage, Mode=OneWay}"
+                            Style="{StaticResource BodyTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            TextWrapping="Wrap"
+                            HorizontalAlignment="Center" />
+                        <Button Content="{x:Bind Vm.ResetLabel, Mode=OneWay}" HorizontalAlignment="Center"
+                                AutomationProperties.AutomationId="CoursesClearSearch"
+                                Visibility="{x:Bind helpers:XamlHelpers.BoolToVis(Vm.ShowClearSearch), Mode=OneWay}"
+                                Click="OnClearCourseSearch" />
+                        <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center"
+                                    Visibility="{x:Bind helpers:XamlHelpers.InvertBoolToVis(Vm.ShowClearSearch), Mode=OneWay}">
+                            <Button
+                                Style="{StaticResource AccentButtonStyle}"
+                                Content="{x:Bind Vm.SisImportLabel, Mode=OneWay}"
+                                Visibility="{x:Bind helpers:XamlHelpers.BoolToVis(Vm.ShowEmptyImport), Mode=OneWay}"
+                                AutomationProperties.AutomationId="EmptySisImportButton"
+                                Click="OnOpenSisWizardClick" />
+                            <Button
+                                Content="{x:Bind Vm.ManualImportLabel, Mode=OneWay}"
+                                Visibility="{x:Bind helpers:XamlHelpers.BoolToVis(Vm.HasSelectedTerm), Mode=OneWay}"
+                                AutomationProperties.AutomationId="EmptyManualCourseButton"
+                                Click="OnManualAddCourseClick" />
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </Grid>
+
+        <!-- Embedded PDF Review Host -->
+        <ContentControl
+            x:Name="PdfHost"
+            Grid.Row="1"
+            HorizontalContentAlignment="Stretch"
+            VerticalContentAlignment="Stretch"
+            Visibility="Collapsed" />
+    </Grid>
+</UserControl>

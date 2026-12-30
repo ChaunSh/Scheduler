@@ -1,0 +1,684 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Badge_HolidayShort" xml:space="preserve"><value>休</value></data>
+  <data name="Badge_HolidayBanner" xml:space="preserve"><value>休 · {0}</value></data>
+  <data name="Badge_SubShort" xml:space="preserve"><value>补·{0}</value></data>
+  <data name="Badge_SubBanner" xml:space="preserve"><value>补 · 按{0}课表</value></data>
+  <data name="Badge_Moved" xml:space="preserve"><value>调</value></data>
+  <data name="Badge_MovedTo" xml:space="preserve"><value>调至 {0}</value></data>
+  <data name="Badge_Cancelled" xml:space="preserve"><value>已停课</value></data>
+  <data name="Badge_Exam" xml:space="preserve"><value>考</value></data>
+  <data name="Badge_OddWeek" xml:space="preserve"><value>单周</value></data>
+  <data name="Badge_EvenWeek" xml:space="preserve"><value>双周</value></data>
+  <data name="Badge_TeachingWeek" xml:space="preserve"><value>第 {0} 周</value></data>
+  <data name="Badge_RoomTbd" xml:space="preserve"><value>教室待定</value></data>
+  <data name="Badge_TimeTbd" xml:space="preserve"><value>时间待定</value></data>
+  <data name="Badge_EarlyOverflow" xml:space="preserve"><value>早间溢出</value></data>
+  <data name="Badge_LateOverflow" xml:space="preserve"><value>晚间溢出</value></data>
+  <data name="Entity_Semester" xml:space="preserve"><value>学期</value></data>
+  <data name="Entity_Course" xml:space="preserve"><value>课程</value></data>
+  <data name="Entity_CourseSlot" xml:space="preserve"><value>上课时间槽</value></data>
+  <data name="Entity_Exam" xml:space="preserve"><value>考试</value></data>
+  <data name="Entity_Activity" xml:space="preserve"><value>活动</value></data>
+  <data name="Entity_PersonalEvent" xml:space="preserve"><value>个人日程</value></data>
+  <data name="Entity_Holiday" xml:space="preserve"><value>假期</value></data>
+  <data name="Entity_DayOverride" xml:space="preserve"><value>放假 / 调休</value></data>
+  <data name="Entity_CanvasDeadline" xml:space="preserve"><value>Canvas 截止</value></data>
+  <data name="Weekday_Mon" xml:space="preserve"><value>一</value></data>
+  <data name="Weekday_Tue" xml:space="preserve"><value>二</value></data>
+  <data name="Weekday_Wed" xml:space="preserve"><value>三</value></data>
+  <data name="Weekday_Thu" xml:space="preserve"><value>四</value></data>
+  <data name="Weekday_Fri" xml:space="preserve"><value>五</value></data>
+  <data name="Weekday_Sat" xml:space="preserve"><value>六</value></data>
+  <data name="Weekday_Sun" xml:space="preserve"><value>日</value></data>
+  <data name="Nav_Calendar" xml:space="preserve"><value>日历</value></data>
+  <data name="Nav_AiInbox" xml:space="preserve"><value>邮件日程</value></data>
+  <data name="Nav_Courses" xml:space="preserve"><value>学期与课程</value></data>
+  <data name="Nav_CanvasDdl" xml:space="preserve"><value>待办</value></data>
+  <data name="Nav_Sync" xml:space="preserve"><value>同步与冲突</value></data>
+  <data name="Nav_Logs" xml:space="preserve"><value>日志与审计</value></data>
+  <data name="Nav_Settings" xml:space="preserve"><value>设置</value></data>
+  <data name="View_Day" xml:space="preserve"><value>日</value></data>
+  <data name="View_Week" xml:space="preserve"><value>周</value></data>
+  <data name="View_Month" xml:space="preserve"><value>月</value></data>
+  <data name="View_Agenda" xml:space="preserve"><value>议程</value></data>
+  <data name="Common_New" xml:space="preserve"><value>新建</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>保存</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>删除</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="Common_Today" xml:space="preserve"><value>今天</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>刷新</value></data>
+  <data name="Common_Search" xml:space="preserve"><value>搜索</value></data>
+  <data name="Common_ShowGhosts" xml:space="preserve"><value>显示停课</value></data>
+  <data name="Common_Connected" xml:space="preserve"><value>已连接</value></data>
+  <data name="Common_Connecting" xml:space="preserve"><value>连接中…</value></data>
+  <data name="Common_Zoom" xml:space="preserve"><value>缩放</value></data>
+  <data name="Common_AllDay" xml:space="preserve"><value>全天</value></data>
+  <data name="Common_NoItems" xml:space="preserve"><value>当日无日程</value></data>
+  <data name="Common_None" xml:space="preserve"><value>无</value></data>
+  <data name="Common_Standalone" xml:space="preserve"><value>独立考试（不挂课）</value></data>
+  <data name="Common_Unbound" xml:space="preserve"><value>不绑定学期（可选）</value></data>
+  <data name="Common_CountdownDays" xml:space="preserve"><value>剩 {0} 天</value></data>
+  <data name="Common_CountdownToday" xml:space="preserve"><value>今天</value></data>
+  <data name="Common_CountdownPast" xml:space="preserve"><value>已过 {0} 天</value></data>
+  <data name="Form_CourseDateFallbackHint" xml:space="preserve"><value>默认跟随学期边界 ({0} ~ {1})</value></data>
+  <data name="Form_CourseDateFallbackNoTerm" xml:space="preserve"><value>请先选择学期以预览默认边界</value></data>
+  <data name="Form_OutOfSemesterWarning" xml:space="preserve"><value>自定义日期超出学期起止范围（非阻断提示）。</value></data>
+  <data name="Form_ParityRequiresSemester" xml:space="preserve"><value>选择单周/双周重复时必须绑定一个学期</value></data>
+  <data name="Form_CreateSemesterFirst" xml:space="preserve"><value>新建学期</value></data>
+  <data name="Form_SemesterRequired" xml:space="preserve"><value>绑定学期（必填）</value></data>
+  <data name="Form_SemesterOptional" xml:space="preserve"><value>绑定学期（可选）</value></data>
+  <data name="Form_SkipOnHoliday" xml:space="preserve"><value>法定假期跳过</value></data>
+  <data name="Form_AllowCrossSemester" xml:space="preserve"><value>允许跨学期延伸</value></data>
+  <data name="Form_RemindersHint" xml:space="preserve"><value>提醒（提前分钟数，逗号分隔，留空关闭）</value></data>
+  <data name="Form_CourseCodeRequired" xml:space="preserve"><value>请填写课程代码。</value></data>
+  <data name="Form_TitleRequired" xml:space="preserve"><value>请填写标题。</value></data>
+  <data name="Form_InvalidRange" xml:space="preserve"><value>结束日期不能早于开始日期。</value></data>
+  <data name="Form_TimesRequired" xml:space="preserve"><value>非全天日程需要开始和结束时间。</value></data>
+  <data name="Form_WeekdayRequired" xml:space="preserve"><value>请至少选择一个星期。</value></data>
+  <data name="Form_UnboundStartRequired" xml:space="preserve"><value>未绑定学期时必须填写开始日期。</value></data>
+  <data name="Form_DateRequired" xml:space="preserve"><value>请填写日期。</value></data>
+  <data name="Form_Title" xml:space="preserve"><value>标题</value></data>
+  <data name="Form_Location" xml:space="preserve"><value>地点</value></data>
+  <data name="Form_Notes" xml:space="preserve"><value>备注</value></data>
+  <data name="Form_ColorHex" xml:space="preserve"><value>颜色</value></data>
+  <data name="Form_StartDate" xml:space="preserve"><value>开始日期 (YYYY-MM-DD)</value></data>
+  <data name="Form_EndDate" xml:space="preserve"><value>结束日期 (YYYY-MM-DD)</value></data>
+  <data name="Form_StartTime" xml:space="preserve"><value>开始时间 (HH:MM)</value></data>
+  <data name="Form_EndTime" xml:space="preserve"><value>结束（较早为次日）</value></data>
+  <data name="Form_Recurrence" xml:space="preserve"><value>重复规则</value></data>
+  <data name="Form_Recurrence_None" xml:space="preserve"><value>不重复</value></data>
+  <data name="Form_Recurrence_Daily" xml:space="preserve"><value>每天（每 N 天）</value></data>
+  <data name="Form_Recurrence_Weekly" xml:space="preserve"><value>每周（指定星期）</value></data>
+  <data name="Form_Recurrence_OddWeek" xml:space="preserve"><value>单周（须绑学期）</value></data>
+  <data name="Form_Recurrence_EvenWeek" xml:space="preserve"><value>双周（须绑学期）</value></data>
+  <data name="Form_Recurrence_MonthlyDay" xml:space="preserve"><value>每月第几天</value></data>
+  <data name="Form_Recurrence_MonthlyWeekday" xml:space="preserve"><value>每月按星期</value></data>
+  <data name="Form_SingleClassOverride" xml:space="preserve"><value>单次课程调整</value></data>
+  <data name="Form_CancelThisClass" xml:space="preserve"><value>仅停这节课</value></data>
+  <data name="Adjustment_EditMakeup" xml:space="preserve"><value>编辑或撤销补课</value></data>
+  <data name="Adjustment_EditDay" xml:space="preserve"><value>编辑或撤销全天停课</value></data>
+  <data name="Adjustment_DeleteCourse" xml:space="preserve"><value>删除整门课程</value></data>
+  <data name="Form_RescheduleThisClass" xml:space="preserve"><value>调课 / 移至其他日期</value></data>
+  <data name="Form_ChangeRoomThisClass" xml:space="preserve"><value>仅修改教室</value></data>
+  <data name="Form_RecurrenceException" xml:space="preserve"><value>仅修改本次实例</value></data>
+  <data name="Form_SkipOccurrence" xml:space="preserve"><value>跳过本次</value></data>
+  <data name="Form_ModifyOccurrence" xml:space="preserve"><value>修改本次</value></data>
+  <data name="Ai_EmailTab" xml:space="preserve"><value>收件箱</value></data>
+  <data name="Ai_PdfTab" xml:space="preserve"><value>校历 PDF 审核</value></data>
+  <data name="Ai_Approve" xml:space="preserve"><value>确认写入</value></data>
+  <data name="Ai_EditAndApprove" xml:space="preserve"><value>编辑后写入</value></data>
+  <data name="Ai_Reject" xml:space="preserve"><value>忽略</value></data>
+  <data name="Ai_ConflictWarning" xml:space="preserve"><value>检测到时间冲突</value></data>
+  <data name="Ai_OpenTrace" xml:space="preserve"><value>查看 AI 原始调用记录</value></data>
+  <data name="Ai_ImportEml" xml:space="preserve"><value>导入 .eml</value></data>
+  <data name="Ai_ParsePdf" xml:space="preserve"><value>解析校历 PDF</value></data>
+  <data name="Ai_SyncMail" xml:space="preserve"><value>同步邮件</value></data>
+  <data name="Ai_PreviewCalendar" xml:space="preserve"><value>应用前预览月历</value></data>
+  <data name="Ai_MultimodalRequired" xml:space="preserve"><value>仅支持多模态视觉模型，请选择支持图像输入的模型</value></data>
+  <data name="Ai_PendingCount" xml:space="preserve"><value>待审核提案</value></data>
+  <data name="Sync_Synced" xml:space="preserve"><value>已同步 · {0}</value></data>
+  <data name="Sync_OfflinePending" xml:space="preserve"><value>离线模式 · {0} 条待同步</value></data>
+  <data name="Sync_SyncNow" xml:space="preserve"><value>立即同步</value></data>
+  <data name="Sync_GeneratePairing" xml:space="preserve"><value>配对 Android 手机</value></data>
+  <data name="Sync_KeepWindows" xml:space="preserve"><value>保留 Windows 版</value></data>
+  <data name="Sync_KeepAndroid" xml:space="preserve"><value>采用 Android 版</value></data>
+  <data name="Sync_MergeFields" xml:space="preserve"><value>字段级合并</value></data>
+  <data name="Sync_ApplyMerge" xml:space="preserve"><value>应用字段合并</value></data>
+  <data name="Sync_Revoke" xml:space="preserve"><value>撤销设备</value></data>
+  <data name="Sync_LanEndpoints" xml:space="preserve"><value>局域网地址（手动兜底）</value></data>
+  <data name="Sync_Fingerprint" xml:space="preserve"><value>TLS 证书指纹 (SHA-256)</value></data>
+  <data name="Sync_PairedDevices" xml:space="preserve"><value>已配对设备</value></data>
+  <data name="Sync_Conflicts" xml:space="preserve"><value>冲突审核队列</value></data>
+  <data name="Log_SystemTab" xml:space="preserve"><value>常规日志</value></data>
+  <data name="Log_AiTraceTab" xml:space="preserve"><value>AI 调用审计</value></data>
+  <data name="Log_PromptSent" xml:space="preserve"><value>发送提示词</value></data>
+  <data name="Log_AttachedFiles" xml:space="preserve"><value>发送文件</value></data>
+  <data name="Log_RawResponse" xml:space="preserve"><value>原始返回</value></data>
+  <data name="Log_Reasoning" xml:space="preserve"><value>推理过程</value></data>
+  <data name="Log_Schema" xml:space="preserve"><value>JSON Schema</value></data>
+  <data name="Log_PreviewUnavailable" xml:space="preserve"><value>无法预览（缓存已清理或格式不支持）</value></data>
+  <data name="Sis_Step1" xml:space="preserve"><value>1. 选择或新建学期</value></data>
+  <data name="Sis_Step2" xml:space="preserve"><value>2. 粘贴 SIS 网页课表</value></data>
+  <data name="Sis_Step3" xml:space="preserve"><value>3. 选择导入模式并写入</value></data>
+  <data name="Sis_Paste" xml:space="preserve"><value>粘贴并提取课程</value></data>
+  <data name="Sis_Append" xml:space="preserve"><value>追加到现有课程</value></data>
+  <data name="Sis_Replace" xml:space="preserve"><value>替换该学期全部现有课程</value></data>
+  <data name="Sis_ImportCommit" xml:space="preserve"><value>确认导入</value></data>
+  <data name="Canvas_SyncUrl" xml:space="preserve"><value>同步 Feed URL</value></data>
+  <data name="Canvas_ImportFile" xml:space="preserve"><value>导入 .ics 文件</value></data>
+  <data name="Canvas_CompletedProtected" xml:space="preserve"><value>刷新 Feed 时绝不会覆盖本地已完成的勾选状态。</value></data>
+  <data name="Settings_Language" xml:space="preserve"><value>界面语言</value></data>
+  <data name="Settings_LangSystem" xml:space="preserve"><value>跟随系统</value></data>
+  <data name="Settings_LangZh" xml:space="preserve"><value>简体中文</value></data>
+  <data name="Settings_LangEn" xml:space="preserve"><value>English</value></data>
+  <data name="Settings_ConfirmCleanup" xml:space="preserve"><value>将永久删除超过 {0} 天的系统日志、AI 调用记录和缓存文件。是否继续？</value></data>
+  <data name="Settings_Region" xml:space="preserve"><value>服务区域</value></data>
+  <data name="Settings_BaseUrl" xml:space="preserve"><value>服务地址</value></data>
+  <data name="Settings_ModelId" xml:space="preserve"><value>模型 ID</value></data>
+  <data name="Settings_Category" xml:space="preserve"><value>设置类别</value></data>
+  <data name="Ai_PdfSource" xml:space="preserve"><value>校历原件</value></data>
+  <data name="Sync_ConflictSummary" xml:space="preserve"><value>{0}（{1}） · Windows 版本 {2}，Android 基准版本 {3} · 设备 {4}</value></data>
+  <data name="Settings_LlmSection" xml:space="preserve"><value>多模态 LLM 模型设置</value></data>
+  <data name="Settings_AdvancedOverride" xml:space="preserve"><value>高级选项（区服 / Base URL / Model ID 覆写）</value></data>
+  <data name="Settings_MailSection" xml:space="preserve"><value>邮件账号与预过滤规则</value></data>
+  <data name="Settings_M365Login" xml:space="preserve"><value>登录 Microsoft 365</value></data>
+  <data name="Settings_AddImap" xml:space="preserve"><value>添加通用 IMAP 账号</value></data>
+  <data name="Settings_Retention" xml:space="preserve"><value>缓存与审计日志定期清理</value></data>
+  <data name="Widget_Title" xml:space="preserve"><value>桌面日程小组件</value></data>
+  <data name="Widget_Toggle" xml:space="preserve"><value>桌面组件</value></data>
+  <data name="Widget_ShowHide" xml:space="preserve"><value>显示桌面小组件</value></data>
+  <data name="Widget_RemainingClasses" xml:space="preserve"><value>今日剩余课程</value></data>
+  <data name="Widget_NoRemainingClasses" xml:space="preserve"><value>今日已无剩余课程</value></data>
+  <data name="Widget_Ongoing" xml:space="preserve"><value>上课中 · {0} 下课</value></data>
+  <data name="Widget_StartsIn" xml:space="preserve"><value>{0} 分钟后</value></data>
+  <data name="Widget_StartsInHours" xml:space="preserve"><value>{0}小时{1}分后</value></data>
+  <data name="Widget_UpcomingExamsAndDdls" xml:space="preserve"><value>近期考试与 DDL</value></data>
+  <data name="Widget_NoUpcomingExamsOrDdls" xml:space="preserve"><value>近期无考试或待办 DDL</value></data>
+  <data name="Widget_AlwaysOnTop" xml:space="preserve"><value>始终置顶</value></data>
+  <data name="Widget_LockClickThrough" xml:space="preserve"><value>锁定位置与鼠标穿透</value></data>
+  <data name="Widget_Unlock" xml:space="preserve"><value>解锁小组件</value></data>
+  <data name="Widget_LockedBadge" xml:space="preserve"><value>已穿透锁定</value></data>
+  <data name="Widget_LockedHint" xml:space="preserve"><value>小组件已锁定并开启鼠标穿透。可在系统托盘右键菜单（或中键点击托盘图标）一键解锁。</value></data>
+  <data name="Widget_UnlockedHint" xml:space="preserve"><value>小组件已解锁，可自由拖拽和勾选 DDL。</value></data>
+  <data name="Widget_CompactMode" xml:space="preserve"><value>紧凑模式</value></data>
+  <data name="Widget_ExpandedMode" xml:space="preserve"><value>展开模式</value></data>
+  <data name="Widget_Opacity" xml:space="preserve"><value>背景透明度</value></data>
+  <data name="Widget_ResetPosition" xml:space="preserve"><value>重置小组件位置</value></data>
+  <data name="Widget_SectionTitle" xml:space="preserve"><value>桌面悬浮小组件与系统托盘</value></data>
+  <data name="Tray_OpenMain" xml:space="preserve"><value>打开主窗口</value></data>
+  <data name="Tray_ShowWidget" xml:space="preserve"><value>显示桌面小组件</value></data>
+  <data name="Tray_UnlockWidget" xml:space="preserve"><value>一键解锁小组件（关闭穿透）</value></data>
+  <data name="Tray_LockWidget" xml:space="preserve"><value>锁定位置并开启鼠标穿透</value></data>
+  <data name="Tray_AlwaysOnTop" xml:space="preserve"><value>小组件始终置顶</value></data>
+  <data name="Tray_CompactMode" xml:space="preserve"><value>小组件紧凑模式</value></data>
+  <data name="Tray_CloseToTray" xml:space="preserve"><value>关闭主窗口时最小化到托盘</value></data>
+  <data name="Tray_RefreshNow" xml:space="preserve"><value>立即刷新</value></data>
+  <data name="Tray_Exit" xml:space="preserve"><value>退出程序</value></data>
+  <data name="Calendar_Previous" xml:space="preserve"><value>上一时段</value></data>
+  <data name="Calendar_Next" xml:space="preserve"><value>下一时段</value></data>
+  <data name="Calendar_Options" xml:space="preserve"><value>显示选项</value></data>
+  <data name="Calendar_Hover" xml:space="preserve"><value>点击日程查看详情，右键可编辑或删除</value></data>
+  <data name="Calendar_EditEvent" xml:space="preserve"><value>编辑日程</value></data>
+  <data name="Calendar_DeleteEvent" xml:space="preserve"><value>删除日程</value></data>
+  <data name="Calendar_Empty" xml:space="preserve"><value>这段时间没有安排</value></data>
+  <data name="Calendar_More" xml:space="preserve"><value>另有 {0} 项</value></data>
+  <data name="Calendar_DeadlineGroup" xml:space="preserve"><value>{0} · {1} 项待办</value></data>
+  <data name="Calendar_DeadlineGroupTitle" xml:space="preserve"><value>{0} 截止（共 {1} 项）</value></data>
+  <data name="Calendar_Zoom" xml:space="preserve"><value>时间轴缩放  ·  Ctrl + 滚轮</value></data>
+  <data name="Calendar_Items" xml:space="preserve"><value>{0} 项日程</value></data>
+  <data name="Calendar_Deadlines" xml:space="preserve"><value>{0} 项待完成</value></data>
+  <data name="Calendar_Today" xml:space="preserve"><value>今天</value></data>
+  <data name="Calendar_Close" xml:space="preserve"><value>关闭详情</value></data>
+  <data name="Calendar_Add" xml:space="preserve"><value>新建日程</value></data>
+  <data name="Calendar_NoMatch" xml:space="preserve"><value>没有符合筛选条件的日程</value></data>
+  <data name="Form_InvalidDate" xml:space="preserve"><value>请输入有效日期，格式为 YYYY-MM-DD。</value></data>
+  <data name="Form_InvalidTime" xml:space="preserve"><value>请按 HH:mm 输入两个不同的时间，结束较早表示次日。</value></data>
+  <data name="Form_InvalidRepeat" xml:space="preserve"><value>请检查重复间隔、星期和结束条件。</value></data>
+  <data name="Form_ShortMonth" xml:space="preserve"><value>遇到没有该日期的月份</value></data>
+  <data name="Form_Clamp" xml:space="preserve"><value>改为月末</value></data>
+  <data name="Form_Skip" xml:space="preserve"><value>跳过该月</value></data>
+  <data name="Common_DeleteTitle" xml:space="preserve"><value>确认删除此项？</value></data>
+  <data name="Common_DeleteHint" xml:space="preserve"><value>删除后，后续的重复日程也会移除。</value></data>
+  <data name="Canvas_Empty" xml:space="preserve"><value>粘贴 Canvas 日历订阅地址或导入 .ics 文件。</value></data>
+  <data name="Canvas_AllDone" xml:space="preserve"><value>待办已全部完成</value></data>
+  <data name="Canvas_Result" xml:space="preserve"><value>新增 {0} 项 · 更新 {1} 项 · 未变 {2} 项 · 保留完成状态 {3} 项</value></data>
+  <data name="Calendar_Reconnect" xml:space="preserve"><value>重新连接中…</value></data>
+  <data name="Common_Error" xml:space="preserve"><value>服务未连接</value></data>
+  <data name="Common_ErrorTitle" xml:space="preserve"><value>操作失败</value></data>
+  <data name="Settings_General" xml:space="preserve"><value>常规</value></data>
+  <data name="Nav_Other" xml:space="preserve"><value>其他日程</value></data>
+  <data name="Settings_ModelTab" xml:space="preserve"><value>模型</value></data>
+  <data name="Settings_MailTab" xml:space="preserve"><value>邮箱</value></data>
+  <data name="Settings_WidgetTab" xml:space="preserve"><value>桌面</value></data>
+  <data name="Settings_CacheTab" xml:space="preserve"><value>缓存</value></data>
+  <data name="Settings_SyncTab" xml:space="preserve"><value>同步</value></data>
+  <data name="Settings_LogTab" xml:space="preserve"><value>日志</value></data>
+  <data name="Canvas_Tab" xml:space="preserve"><value>Canvas</value></data>
+  <data name="Color_Default" xml:space="preserve"><value>默认颜色</value></data>
+  <data name="Color_Inherit" xml:space="preserve"><value>跟随课程</value></data>
+  <data name="Color_System" xml:space="preserve"><value>跟随系统</value></data>
+  <data name="Settings_Accent" xml:space="preserve"><value>应用主色</value></data>
+  <data name="Settings_Duration" xml:space="preserve"><value>通知显示时长（1–60 秒）</value></data>
+  <data name="Term_Overview" xml:space="preserve"><value>学期与课程</value></data>
+  <data name="Term_Import" xml:space="preserve"><value>SIS 导入</value></data>
+  <data name="Term_ManualImport" xml:space="preserve"><value>手动导入</value></data>
+  <data name="Canvas_RealDueDate" xml:space="preserve"><value>真实截止日期 (YYYY-MM-DD)</value></data>
+  <data name="Canvas_RealDueTime" xml:space="preserve"><value>真实截止时间 (HH:MM)</value></data>
+  <data name="Canvas_DisplayDate" xml:space="preserve"><value>日历显示日期（留空则跟随截止日期）</value></data>
+  <data name="Ai_Filtered" xml:space="preserve"><value>已过滤邮件</value></data>
+  <data name="Ai_ApplyMailboxFilter" xml:space="preserve"><value>使用以下邮箱的过滤规则</value></data>
+  <data name="Ai_CreatedProposals" xml:space="preserve"><value>生成 {0} 个提案</value></data>
+  <data name="Ai_DefaultRules" xml:space="preserve"><value>默认规则</value></data>
+  <data name="Ai_EnterTitle" xml:space="preserve"><value>请输入标题。</value></data>
+  <data name="Ai_FilteredBeforeAi" xml:space="preserve"><value>已过滤，未发送给 AI</value></data>
+  <data name="Ai_FilteredNote" xml:space="preserve"><value>这里显示被规则拦截或手动排除的邮件。排除只影响本地列表，不会删除邮箱里的原件。</value></data>
+  <data name="Ai_IngestConfirmBody" xml:space="preserve"><value>通过筛选的邮件会保存在本地收件箱。选择“发送给 AI”后才会上传。</value></data>
+  <data name="Ai_JumpToPdfPage" xml:space="preserve"><value>跳转到第 {0} 页</value></data>
+  <data name="Ai_ManualImport" xml:space="preserve"><value>手动导入</value></data>
+  <data name="Ai_NextPage" xml:space="preserve"><value>下一页</value></data>
+  <data name="Ai_NoFilteredMail" xml:space="preserve"><value>暂无被过滤的邮件</value></data>
+  <data name="Ai_NoPendingEmails" xml:space="preserve"><value>暂无邮件。同步邮箱或导入 .eml 文件后，可选择邮件发送给 AI。</value></data>
+  <data name="Ai_NoPendingPdfRules" xml:space="preserve"><value>暂无待审核校历规则</value></data>
+  <data name="Ai_NoSubject" xml:space="preserve"><value>无主题</value></data>
+  <data name="Ai_OriginalClassDate" xml:space="preserve"><value>原上课日期</value></data>
+  <data name="Ai_ParsedRulesCount" xml:space="preserve"><value>解析出 {0} 条校历规则</value></data>
+  <data name="Ai_PdfPreviewAlt" xml:space="preserve"><value>校历 PDF 页面预览</value></data>
+  <data name="Ai_PreviewLocalPdf" xml:space="preserve"><value>打开本地 PDF 预览</value></data>
+  <data name="Ai_PrevPage" xml:space="preserve"><value>上一页</value></data>
+  <data name="Ai_ProposalMeta" xml:space="preserve"><value>{0} · {1} 处冲突</value></data>
+  <data name="Ai_ReasonLegacy" xml:space="preserve"><value>旧版过滤记录</value></data>
+  <data name="Ai_ReasonLegacyUnmatched" xml:space="preserve"><value>旧规则未命中白名单</value></data>
+  <data name="Ai_ReasonSender" xml:space="preserve"><value>发件人黑名单</value></data>
+  <data name="Ai_ReasonSubject" xml:space="preserve"><value>主题黑名单</value></data>
+  <data name="Ai_RemovedMailbox" xml:space="preserve"><value>已移除的邮箱</value></data>
+  <data name="Ai_SourceUnavailable" xml:space="preserve"><value>本机没有保留这封邮件的原文。如需重新解析，请导入原始 .eml 文件。</value></data>
+  <data name="Ai_SyncedMailCount" xml:space="preserve"><value>已同步 {0} 个邮箱 · 同步 {1} 封 · 排除 {2} 封</value></data>
+  <data name="Ai_TraceShort" xml:space="preserve"><value>追踪</value></data>
+  <data name="Ai_UnknownSender" xml:space="preserve"><value>未知发件人</value></data>
+  <data name="Ai_EmailListHeader" xml:space="preserve"><value>邮件列表（{0}）</value></data>
+  <data name="Ai_ExtractedSchedulesHeader" xml:space="preserve"><value>AI 提取的日程安排（{0}）</value></data>
+  <data name="Ai_EmailGroupMeta" xml:space="preserve"><value>待审核 {0} 项</value></data>
+  <data name="Ai_EmailGroupMetaConflicts" xml:space="preserve"><value>待审核 {0} 项 · {1} 处冲突</value></data>
+  <data name="Ai_SelectEmailHint" xml:space="preserve"><value>请在左侧选择一封邮件查看提取的日程安排</value></data>
+  <data name="Ai_SenderLabel" xml:space="preserve"><value>发件人：{0}</value></data>
+  <data name="Canvas_CalendarDisplayShort" xml:space="preserve"><value>日历显示</value></data>
+  <data name="Canvas_DeletedNotice" xml:space="preserve"><value>已删除待办</value></data>
+  <data name="Canvas_FeedUrlLabel" xml:space="preserve"><value>Canvas 订阅地址</value></data>
+  <data name="Canvas_FollowDueDate" xml:space="preserve"><value>跟随截止日期</value></data>
+  <data name="Canvas_HideCompleted" xml:space="preserve"><value>隐藏已完成</value></data>
+  <data name="Canvas_InvalidUrl" xml:space="preserve"><value>请输入有效的 http:// 或 https:// 订阅地址。</value></data>
+  <data name="Canvas_OverrideDueHint" xml:space="preserve"><value>调整真实截止日期后，后续 Canvas 同步将保留此设置。</value></data>
+  <data name="Canvas_RemindersInvalid" xml:space="preserve"><value>请输入非负整数分钟。</value></data>
+  <data name="Canvas_RemindersNote" xml:space="preserve"><value>仅此 Windows 设备。留空关闭，0 表示到点提醒。</value></data>
+  <data name="Canvas_SavedNotice" xml:space="preserve"><value>待办已保存</value></data>
+  <data name="Canvas_SetReminders" xml:space="preserve"><value>设置此待办的提醒</value></data>
+  <data name="Canvas_TimezoneLabel" xml:space="preserve"><value>时区</value></data>
+  <data name="Canvas_ToggleDeadlineAria" xml:space="preserve"><value>切换完成状态：{0}</value></data>
+  <data name="Common_All" xml:space="preserve"><value>全部</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>加载中…</value></data>
+  <data name="Common_LoadMore" xml:space="preserve"><value>加载更多</value></data>
+  <data name="Common_Retry" xml:space="preserve"><value>重试</value></data>
+  <data name="Common_SavedNotice" xml:space="preserve"><value>已保存</value></data>
+  <data name="Course_ClearSlotDates" xml:space="preserve"><value>清除自定义起止日期（跟随学期）</value></data>
+  <data name="Course_CodeLabel" xml:space="preserve"><value>课程代码</value></data>
+  <data name="Course_ComponentLabel" xml:space="preserve"><value>授课类型</value></data>
+  <data name="Course_InstructorLabel" xml:space="preserve"><value>教师</value></data>
+  <data name="Course_InvalidWeeks" xml:space="preserve"><value>周次须为正整数，范围请按 1–8 填写。</value></data>
+  <data name="Course_MeetingInstructorHint" xml:space="preserve"><value>默认沿用课程教师</value></data>
+  <data name="Course_MeetingInstructorLabel" xml:space="preserve"><value>此时段教师</value></data>
+  <data name="Course_OverrideNewDate" xml:space="preserve"><value>调整日期</value></data>
+  <data name="Course_OverrideNewEnd" xml:space="preserve"><value>调整后结束时间</value></data>
+  <data name="Course_OverrideNewRoom" xml:space="preserve"><value>新教室</value></data>
+  <data name="Course_OverrideNewStart" xml:space="preserve"><value>调整后开始时间</value></data>
+  <data name="Course_OverrideReason" xml:space="preserve"><value>原因或备注</value></data>
+  <data name="Course_OverrideSaved" xml:space="preserve"><value>单课调整已保存</value></data>
+  <data name="Course_ParityLabel" xml:space="preserve"><value>周次</value></data>
+  <data name="Course_SavedNotice" xml:space="preserve"><value>课程已保存</value></data>
+  <data name="Course_SectionLabel" xml:space="preserve"><value>班别</value></data>
+  <data name="Course_SpecificWeeksLabel" xml:space="preserve"><value>指定周次（可选）</value></data>
+  <data name="Course_WeekdayLabel" xml:space="preserve"><value>星期</value></data>
+  <data name="Course_WeekRangeLabel" xml:space="preserve"><value>周次范围（可选）</value></data>
+  <data name="Details_CancelledClass" xml:space="preserve"><value>本次已停课</value></data>
+  <data name="Details_CancelledWithReason" xml:space="preserve"><value>已停课：{0}</value></data>
+  <data name="Details_Completed" xml:space="preserve"><value>已完成</value></data>
+  <data name="Details_ContinuesFromPreviousDay" xml:space="preserve"><value>从前一天延续</value></data>
+  <data name="Details_Due" xml:space="preserve"><value>截止：{0}</value></data>
+  <data name="Details_HolidayCancellation" xml:space="preserve"><value>假期停课</value></data>
+  <data name="Details_Modified" xml:space="preserve"><value>已修改</value></data>
+  <data name="Details_MovedFrom" xml:space="preserve"><value>调入自 {0}</value></data>
+  <data name="Details_MovedTo" xml:space="preserve"><value>调至 {0}</value></data>
+  <data name="Details_Pending" xml:space="preserve"><value>未完成</value></data>
+  <data name="Details_Rescheduled" xml:space="preserve"><value>已改期</value></data>
+  <data name="Details_Seat" xml:space="preserve"><value>座位：{0}</value></data>
+  <data name="Details_ShownOn" xml:space="preserve"><value>日历显示：{0}</value></data>
+  <data name="Exam_KindLabel" xml:space="preserve"><value>考试类型</value></data>
+  <data name="Exam_SavedNotice" xml:space="preserve"><value>考试已保存</value></data>
+  <data name="Exam_SeatLabel" xml:space="preserve"><value>座位</value></data>
+  <data name="Holiday_FollowsWeekday" xml:space="preserve"><value>按哪天的课表上课</value></data>
+  <data name="Holiday_LabelField" xml:space="preserve"><value>名称</value></data>
+  <data name="Holiday_ModeCancel" xml:space="preserve"><value>假期并停课</value></data>
+  <data name="Holiday_ModeMarker" xml:space="preserve"><value>假期（仅标记）</value></data>
+  <data name="Holiday_ModeSubstitution" xml:space="preserve"><value>调休补课</value></data>
+  <data name="Holiday_ReplaceOriginal" xml:space="preserve"><value>替换当日原有课程</value></data>
+  <data name="Holiday_RuleTypeLabel" xml:space="preserve"><value>规则类型</value></data>
+  <data name="Holiday_SavedNotice" xml:space="preserve"><value>校历规则已保存</value></data>
+  <data name="Log_ImagePreviewAlt" xml:space="preserve"><value>图片附件预览：{0}</value></data>
+  <data name="Log_NoFilesAttached" xml:space="preserve"><value>本次调用无附件文件</value></data>
+  <data name="Log_PdfPageCount" xml:space="preserve"><value>PDF（共 {0} 页，显示第 1 页）</value></data>
+  <data name="Log_PdfPreviewAlt" xml:space="preserve"><value>PDF 附件预览：{0}（共 {1} 页）</value></data>
+  <data name="Log_RawResponseJson" xml:space="preserve"><value>原始响应 JSON</value></data>
+  <data name="Log_SearchAiPlaceholder" xml:space="preserve"><value>搜索提示词和原始响应</value></data>
+  <data name="Log_SearchSystemPlaceholder" xml:space="preserve"><value>搜索日志</value></data>
+  <data name="Log_SystemPrompt" xml:space="preserve"><value>系统提示词</value></data>
+  <data name="Log_TraceMeta" xml:space="preserve"><value>{0} · {1} ms · {2} tok · {3} 个文件</value></data>
+  <data name="Log_UserPrompt" xml:space="preserve"><value>用户提示词（清洗后的正文与图像标记）</value></data>
+  <data name="Mail_AddMailboxButton" xml:space="preserve"><value>＋ 添加邮箱</value></data>
+  <data name="Mail_AddMailboxTitle" xml:space="preserve"><value>添加邮箱</value></data>
+  <data name="Mail_AdvancedSignIn" xml:space="preserve"><value>高级登录选项</value></data>
+  <data name="Mail_AppPasswordLabel" xml:space="preserve"><value>应用专用密码</value></data>
+  <data name="Mail_DuplicateError" xml:space="preserve"><value>此邮箱已添加，不能通过其他协议重复添加。</value></data>
+  <data name="Mail_EmailLabel" xml:space="preserve"><value>邮箱地址</value></data>
+  <data name="Mail_EmptyHint" xml:space="preserve"><value>尚未添加邮箱。支持 Microsoft 365 和通用 IMAP。</value></data>
+  <data name="Mail_FilterRulesButton" xml:space="preserve"><value>预过滤规则</value></data>
+  <data name="Mail_FilterRulesForMailbox" xml:space="preserve"><value>此邮箱的预过滤规则</value></data>
+  <data name="Mail_FilterSyntaxHint" xml:space="preserve"><value>用逗号或换行分隔，按包含匹配，忽略大小写。任一白名单命中就通过，否则命中任一黑名单会被拦截。未命中规则的邮件通过。</value></data>
+  <data name="Mail_ImapServerLabel" xml:space="preserve"><value>IMAP 服务器</value></data>
+  <data name="Mail_InvalidEmail" xml:space="preserve"><value>请输入有效邮箱地址。</value></data>
+  <data name="Mail_InvalidImapFields" xml:space="preserve"><value>请检查服务器、端口及密码。</value></data>
+  <data name="Mail_InvalidRedirectUri" xml:space="preserve"><value>请输入 http://localhost:0 或指定本机端口。</value></data>
+  <data name="Mail_PortLabel" xml:space="preserve"><value>端口</value></data>
+  <data name="Mail_ProtocolLabel" xml:space="preserve"><value>接入方式</value></data>
+  <data name="Mail_RedirectUriLabel" xml:space="preserve"><value>本机回调地址</value></data>
+  <data name="Mail_SavedNotice" xml:space="preserve"><value>邮箱设置已保存</value></data>
+  <data name="Mail_SenderAllow" xml:space="preserve"><value>发件人白名单</value></data>
+  <data name="Mail_SenderBlock" xml:space="preserve"><value>发件人黑名单</value></data>
+  <data name="Mail_SubjectAllow" xml:space="preserve"><value>主题白名单</value></data>
+  <data name="Mail_SubjectBlock" xml:space="preserve"><value>主题黑名单</value></data>
+  <data name="Reminder_CanvasTitle" xml:space="preserve"><value>Canvas 截止提醒 · {0}</value></data>
+  <data name="Reminder_Now" xml:space="preserve"><value>现在</value></data>
+  <data name="Reminder_Days" xml:space="preserve"><value>提前 {0} 天</value></data>
+  <data name="Reminder_Hours" xml:space="preserve"><value>提前 {0} 小时</value></data>
+  <data name="Reminder_Minutes" xml:space="preserve"><value>提前 {0} 分钟</value></data>
+  <data name="Notice_DaemonStopped" xml:space="preserve"><value>本机日程服务已停止。请重试以重新启动服务。</value></data>
+  <data name="Notice_AutoTaskFailed" xml:space="preserve"><value>{0} 自动任务失败，请检查设置和日志。</value></data>
+  <data name="Notice_CanvasFeedSynced" xml:space="preserve"><value>Canvas DDL 已刷新：+{0} / 更新 {1} / 保留完成 {2}</value></data>
+  <data name="Notice_NewAiProposal" xml:space="preserve"><value>新 AI 提案 ({0})</value></data>
+  <data name="Notice_SyncConflict" xml:space="preserve"><value>检测到同步冲突 ({0})</value></data>
+  <data name="Notice_TaskBusyOrUnavailable" xml:space="preserve"><value>任务正在运行或服务尚未就绪。</value></data>
+  <data name="Other_FilterType" xml:space="preserve"><value>筛选类型</value></data>
+  <data name="Other_RepeatsSuffix" xml:space="preserve"><value> · 重复</value></data>
+  <data name="Other_SearchPlaceholder" xml:space="preserve"><value>搜索标题、地点或日期</value></data>
+  <data name="Recurrence_CountLabel" xml:space="preserve"><value>重复次数</value></data>
+  <data name="Recurrence_DayOfMonthLabel" xml:space="preserve"><value>每月几号 (1–31)</value></data>
+  <data name="Recurrence_EditThisOccurrence" xml:space="preserve"><value>仅修改这一次</value></data>
+  <data name="Recurrence_EndConditionLabel" xml:space="preserve"><value>结束条件</value></data>
+  <data name="Recurrence_EndCount" xml:space="preserve"><value>指定次数</value></data>
+  <data name="Recurrence_EndNever" xml:space="preserve"><value>永不结束</value></data>
+  <data name="Recurrence_EndUntil" xml:space="preserve"><value>指定日期</value></data>
+  <data name="Recurrence_IntervalLabel" xml:space="preserve"><value>重复间隔</value></data>
+  <data name="Recurrence_OrdinalLabel" xml:space="preserve"><value>当月第几次</value></data>
+  <data name="Recurrence_SaveSeries" xml:space="preserve"><value>保存整个系列</value></data>
+  <data name="Recurrence_UntilLabel" xml:space="preserve"><value>截止日期</value></data>
+  <data name="Settings_ActiveEndLabel" xml:space="preserve"><value>结束小时 (2–24)</value></data>
+  <data name="Settings_ActiveHoursHeader" xml:space="preserve"><value>时间轴默认显示时段</value></data>
+  <data name="Settings_ActiveStartLabel" xml:space="preserve"><value>开始小时 (0–22)</value></data>
+  <data name="Settings_AllDayReminderNote" xml:space="preserve"><value>全天日程以当地时间 09:00 为基准，按每项设置的分钟数提前提醒。</value></data>
+  <data name="Settings_ApiKeyHeader" xml:space="preserve"><value>API 密钥（存入 Windows 凭据管理器）</value></data>
+  <data name="Settings_AutoCleanupHeader" xml:space="preserve"><value>每天清理过期日志、AI 记录和缓存文件</value></data>
+  <data name="Settings_CanvasIntervalHeader" xml:space="preserve"><value>自动同步已保存的订阅</value></data>
+  <data name="Settings_CleanNow" xml:space="preserve"><value>立即清理过期缓存</value></data>
+  <data name="Settings_CleanupResult" xml:space="preserve"><value>已清理 {0} 条日志、{1} 条 AI 记录和 {2} 个文件。</value></data>
+  <data name="Settings_HoursSaved" xml:space="preserve"><value>时间轴设置已保存</value></data>
+  <data name="Settings_IntervalMinutes" xml:space="preserve"><value>每 {0} 分钟</value></data>
+  <data name="Settings_IntervalOff" xml:space="preserve"><value>关闭</value></data>
+  <data name="Settings_InvalidHours" xml:space="preserve"><value>请输入 0 至 24 的整点，结束至少晚于开始 2 小时。</value></data>
+  <data name="Settings_LlmSaved" xml:space="preserve"><value>模型配置已保存（密钥已加密存入 DPAPI）</value></data>
+  <data name="Settings_MailHint" xml:space="preserve"><value>应用运行或驻留托盘时自动收信。通过筛选的邮件保存在本机，可在收件箱逐封发送给 AI。</value></data>
+  <data name="Settings_MailSyncHeader" xml:space="preserve"><value>自动同步邮箱</value></data>
+  <data name="Settings_NativePdfLabel" xml:space="preserve"><value>支持原生 PDF</value></data>
+  <data name="Settings_RetentionDays" xml:space="preserve"><value>保留天数</value></data>
+  <data name="Sis_AllWeeks" xml:space="preserve"><value>每周</value></data>
+  <data name="Sis_ClipboardHint" xml:space="preserve"><value>未找到完整的 SIS 网页表格。请在浏览器中直接复制课程标题和表格，或按 Ctrl+A 复制整页。纯文本无法导入。</value></data>
+  <data name="Sis_DiagInvalidDates" xml:space="preserve"><value>上课日期无效或日期内没有对应星期，已跳过该行</value></data>
+  <data name="Sis_DiagOutOfTerm" xml:space="preserve"><value>上课日期超出所选学期</value></data>
+  <data name="Sis_DiagOverlap" xml:space="preserve"><value>上课时段重叠</value></data>
+  <data name="Sis_DiagTbdRoom" xml:space="preserve"><value>教室待定</value></data>
+  <data name="Sis_DiagTbdTime" xml:space="preserve"><value>上课时间缺失或无法识别，已跳过该行</value></data>
+  <data name="Sis_FixHighlighted" xml:space="preserve"><value>请修正标红行中的星期、时间、日期和周次。</value></data>
+  <data name="Sis_ImportedNotice" xml:space="preserve"><value>已导入 {0} 门课程</value></data>
+  <data name="Sis_Instructions" xml:space="preserve"><value>在 SIS → Student Center → Enroll → My Class Schedule 的列表视图中，复制整页或包含课程标题的完整表格，再在这里按 Ctrl+V。请直接从浏览器复制。</value></data>
+  <data name="Sis_MeetingCount" xml:space="preserve"><value>共 {0} 行</value></data>
+  <data name="Sis_NoSlotsFound" xml:space="preserve"><value>未识别时段，请重新复制完整的 SIS 网页表格。</value></data>
+  <data name="Sis_ReadingTables" xml:space="preserve"><value>正在读取 SIS 网页表格…</value></data>
+  <data name="Sis_ReplaceConfirmTitle" xml:space="preserve"><value>替换这个学期的全部课程？</value></data>
+  <data name="Sis_ReviewSlots" xml:space="preserve"><value>已解析 {0} 个时段，请核对后导入。</value></data>
+  <data name="Sis_SpecificWeeksHint" xml:space="preserve"><value>指定周次 1,3,5</value></data>
+  <data name="Sis_WeekOutsideTerm" xml:space="preserve"><value>周次超出当前学期</value></data>
+  <data name="Sis_WeekRangeHint" xml:space="preserve"><value>周次范围 1–8</value></data>
+  <data name="Sis_WizardTitle" xml:space="preserve"><value>从 HKUST SIS 导入课表</value></data>
+  <data name="Sync_CodeExpired" xml:space="preserve"><value>配对码已过期，请重新生成。</value></data>
+  <data name="Sync_DeviceActive" xml:space="preserve"><value>已启用</value></data>
+  <data name="Sync_DeviceRevoked" xml:space="preserve"><value>已撤销</value></data>
+  <data name="Sync_ExpiresIn" xml:space="preserve"><value>有效期剩余 {0}</value></data>
+  <data name="Sync_LastSeen" xml:space="preserve"><value>最近活跃：{0}</value></data>
+  <data name="Sync_NoConflicts" xml:space="preserve"><value>无待处理同步冲突</value></data>
+  <data name="Sync_NoDevices" xml:space="preserve"><value>暂无已配对设备</value></data>
+  <data name="Sync_QrCodeAlt" xml:space="preserve"><value>设备配对二维码</value></data>
+  <data name="Sync_ResolvedNotice" xml:space="preserve"><value>冲突已解决</value></data>
+  <data name="Sync_StatusSummary" xml:space="preserve"><value>已配对 {0} 台设备   ·   {1} 项待处理冲突</value></data>
+  <data name="Term_CourseCountLabel" xml:space="preserve"><value>{0} · {1} 周</value></data>
+  <data name="Term_CreateFirstHint" xml:space="preserve"><value>请先新建学期。</value></data>
+  <data name="Term_Edit" xml:space="preserve"><value>编辑学期</value></data>
+  <data name="Term_EmptyCoursesHint" xml:space="preserve"><value>这个学期还没有课程。可以手动导入或使用 SIS 导入课表。</value></data>
+  <data name="Term_InvalidInput" xml:space="preserve"><value>请填写学期名称，并检查起止日期。</value></data>
+  <data name="Term_NameLabel" xml:space="preserve"><value>学期名称</value></data>
+  <data name="Term_ParsePdfAfterSave" xml:space="preserve"><value>保存后选择校历 PDF 进行解析与审核</value></data>
+  <data name="Term_SavedNotice" xml:space="preserve"><value>学期已保存</value></data>
+  <data name="Term_WeekStartLabel" xml:space="preserve"><value>每周起始日</value></data>
+  <data name="Tray_LockedTooltip" xml:space="preserve"><value>Scheduler（小组件已锁定，中键/右键解锁）</value></data>
+  <data name="Ai_NotSent" xml:space="preserve"><value>未解析</value></data>
+  <data name="Ai_Parsed" xml:space="preserve"><value>已解析</value></data>
+  <data name="Ai_ProcessingMail" xml:space="preserve"><value>处理中…</value></data>
+  <data name="Ai_Send" xml:space="preserve"><value>发送给 AI</value></data>
+  <data name="Ai_Resend" xml:space="preserve"><value>重试</value></data>
+  <data name="Ai_Exclude" xml:space="preserve"><value>排除</value></data>
+  <data name="Ai_Excluded" xml:space="preserve"><value>已移至“已过滤邮件”</value></data>
+  <data name="Ai_ReasonManual" xml:space="preserve"><value>手动排除</value></data>
+  <data name="Ai_Imported" xml:space="preserve"><value>已导入本地收件箱</value></data>
+  <data name="Ai_NoSchedules" xml:space="preserve"><value>已解析，未发现可添加的日程</value></data>
+  <data name="Ai_SendHint" xml:space="preserve"><value>发送时，应用会加载邮件图片，将正文、图片和 PDF 附件合成一份 PDF，按模型接口发送文档或逐页图像。日程需审核后才会添加。</value></data>
+  <data name="Ai_ResendHint" xml:space="preserve"><value>重试会再次加载图片并解析整封邮件。已添加的日程会保留，请避免重复添加。</value></data>
+  <data name="Ai_Restore" xml:space="preserve"><value>移回收件箱</value></data>
+  <data name="Ai_Restored" xml:space="preserve"><value>已移回收件箱</value></data>
+  <data name="Ai_ConfirmResend" xml:space="preserve"><value>重新解析成功后，新结果会替换这封邮件的待审核提案。已添加的日程会保留。</value></data>
+  <data name="Settings_MailDaysHeader" xml:space="preserve"><value>邮件保留天数</value></data>
+  <data name="Settings_MailDaysHint" xml:space="preserve"><value>保留最近 1–3650 天的邮件，含今天。下次成功同步时补收缺少的邮件，清理范围外的本地副本。邮箱原件和手动导入的文件不受影响。</value></data>
+  <data name="Ai_SendAll" xml:space="preserve"><value>全部发送给 AI</value></data>
+  <data name="Ai_BatchTitle" xml:space="preserve"><value>将 {0} 封未发送的邮件交给 AI？</value></data>
+  <data name="Ai_BatchHint" xml:space="preserve"><value>应用会加载邮件图片，逐封生成 PDF 并发送给当前模型，可能产生费用。已尝试发送的邮件会跳过，包括上次失败的邮件。需要再次解析时，请手动点击“重试”。</value></data>
+  <data name="Ai_StopBatch" xml:space="preserve"><value>停止</value></data>
+  <data name="Ai_StoppingBatch" xml:space="preserve"><value>将在本封完成后停止</value></data>
+  <data name="Ai_BatchProgress" xml:space="preserve"><value>正在发送 {0}/{1}</value></data>
+  <data name="Ai_BatchDone" xml:space="preserve"><value>完成 {0} 封，失败 {1} 封，跳过 {2} 封，剩余 {3} 封。</value></data>
+  <data name="Ai_MailFailed" xml:space="preserve"><value>解析未完成 · 可重试</value></data>
+  <data name="Ai_ProposalsTab" xml:space="preserve"><value>AI 建议</value></data>
+  <data name="Ai_ProposalsTabCount" xml:space="preserve"><value>AI 建议 ({0})</value></data>
+  <data name="Ai_OriginalMailTab" xml:space="preserve"><value>邮件原文</value></data>
+  <data name="Ai_ToLabel" xml:space="preserve"><value>收件人：{0}</value></data>
+  <data name="Ai_CcLabel" xml:space="preserve"><value>抄送：{0}</value></data>
+  <data name="Ai_AttachmentsLabel" xml:space="preserve"><value>附件 ({0})</value></data>
+  <data name="Ai_EmptyEmailBody" xml:space="preserve"><value>这封邮件没有可显示的文本正文。</value></data>
+  <data name="Ai_EmailBodyTruncated" xml:space="preserve"><value>正文过长，已截断显示。</value></data>
+  <data name="Course_SessionsHeader" xml:space="preserve"><value>课程时段 ({0})</value></data>
+  <data name="Course_AddSession" xml:space="preserve"><value>添加 Session</value></data>
+  <data name="Course_DuplicateSession" xml:space="preserve"><value>复制此时段</value></data>
+  <data name="Course_SessionPlaceholder" xml:space="preserve"><value>L01 / T01</value></data>
+  <data name="Course_TitlePlaceholder" xml:space="preserve"><value>课程名称</value></data>
+  <data name="Course_InstructorOptionalHint" xml:space="preserve"><value>教师（可选）</value></data>
+  <data name="Course_ComponentAuto" xml:space="preserve"><value>自动识别</value></data>
+  <data name="Course_DuplicateCodeNotice" xml:space="preserve"><value>该学期已存在相同课程编码，可直接编辑原课程来添加 Session。</value></data>
+  <data name="Course_EditExistingCourse" xml:space="preserve"><value>编辑原课程</value></data>
+  <data name="Course_ThisClassTab" xml:space="preserve"><value>仅调整本次 ({0})</value></data>
+  <data name="Course_EditCourseTab" xml:space="preserve"><value>编辑课程</value></data>
+  <data name="Course_MoreOptions" xml:space="preserve"><value>提醒与备注</value></data>
+  <data name="Course_SelectWeekdayRequired" xml:space="preserve"><value>每个 Session 请至少选择一个上课星期。</value></data>
+  <data name="Form_MoreOptions" xml:space="preserve"><value>更多选项</value></data>
+  <data name="Form_Advanced" xml:space="preserve"><value>高级</value></data>
+  <data name="Form_PickTime" xml:space="preserve"><value>选择时间</value></data>
+  <data name="Form_ReminderOff" xml:space="preserve"><value>关闭</value></data>
+  <data name="Course_ComponentAutoWithType" xml:space="preserve"><value>自动识别 ({0})</value></data>
+  <data name="Course_ComponentTypeBadge" xml:space="preserve"><value>类型：{0}</value></data>
+  <data name="Sis_OpenBrowser" xml:space="preserve"><value>打开 SIS 网页</value></data>
+  <data name="Sis_OpenGzSis" xml:space="preserve"><value>HKUST(GZ) SIS 课表系统</value></data>
+  <data name="Sis_OpenGzPortal" xml:space="preserve"><value>HKUST(GZ) MyPortal</value></data>
+  <data name="Sis_OpenCwbSis" xml:space="preserve"><value>HKUST (清水湾) SIS</value></data>
+  <data name="Sis_OpenBrowserFailed" xml:space="preserve"><value>无法打开浏览器：{0}</value></data>
+  <data name="Settings_ApiKeyConfigured" xml:space="preserve"><value>已保存密钥（留空则保持不变）</value></data>
+  <data name="Settings_ApiKeyNotConfigured" xml:space="preserve"><value>尚未配置 API 密钥</value></data>
+  <data name="Canvas_TimezoneSystem" xml:space="preserve"><value>跟随系统 ({0} {1})</value></data>
+  <data name="Canvas_BucketDue" xml:space="preserve"><value>待完成</value></data>
+  <data name="Canvas_BucketMissed" xml:space="preserve"><value>已逾期</value></data>
+  <data name="Canvas_TimezoneInfo" xml:space="preserve"><value>截止时区 · {0}</value></data>
+  <data name="Canvas_InvalidLocalTime" xml:space="preserve"><value>所选时区因时钟调整跳过了这段时间，请选择其他时间。</value></data>
+  <data name="Canvas_StaleEdit" xml:space="preserve"><value>此待办已被修改或删除。本次更改未保存，请关闭后重新打开待办。</value></data>
+  <data name="Canvas_Search" xml:space="preserve"><value>搜索待办、课程、说明或日期</value></data>
+  <data name="Canvas_ClearSearch" xml:space="preserve"><value>清空搜索</value></data>
+  <data name="Canvas_ListHeading" xml:space="preserve"><value>{0} · {1} 项</value></data>
+  <data name="Canvas_NoMatch" xml:space="preserve"><value>「{0}」中没有匹配的待办</value></data>
+  <data name="Common_ResetFilters" xml:space="preserve"><value>清除筛选</value></data>
+  <data name="Other_Empty" xml:space="preserve"><value>还没有其他日程或校历调整</value></data>
+  <data name="Ai_PendingHint" xml:space="preserve"><value>有 {0} 项 AI 日程建议待审核</value></data>
+  <data name="Ai_NextPending" xml:space="preserve"><value>跳转到下一封有待审核 AI 建议的邮件</value></data>
+  <data name="Holiday_Example" xml:space="preserve"><value>例如国庆节或周三补课</value></data>
+  <data name="Other_Adjustments" xml:space="preserve"><value>校历与单次调整</value></data>
+  <data name="Adjustment_Makeup" xml:space="preserve"><value>补课 · 按周{0}课表</value></data>
+  <data name="Adjustment_CancelDay" xml:space="preserve"><value>全天停课</value></data>
+  <data name="Adjustment_Move" xml:space="preserve"><value>单次调课</value></data>
+  <data name="Adjustment_Skipped" xml:space="preserve"><value>已跳过本次</value></data>
+  <data name="Adjustment_Changed" xml:space="preserve"><value>已修改本次</value></data>
+  <data name="Adjustment_UndoMakeup" xml:space="preserve"><value>撤销补课</value></data>
+  <data name="Adjustment_UndoDay" xml:space="preserve"><value>撤销停课</value></data>
+  <data name="Adjustment_RemoveMarker" xml:space="preserve"><value>移除假期标记</value></data>
+  <data name="Adjustment_UndoInstance" xml:space="preserve"><value>撤销本次调整</value></data>
+  <data name="Adjustment_RestoreOccurrence" xml:space="preserve"><value>恢复原日程</value></data>
+  <data name="Adjustment_MarkerHint" xml:space="preserve"><value>修改或移除假期标记会影响设置了假期跳过的日程。每天的停课需单独调整。</value></data>
+  <data name="Adjustment_MakeupHint" xml:space="preserve"><value>仅调整这条补课规则。撤销后按原课表和当天其他规则排课。</value></data>
+  <data name="Adjustment_CancelHint" xml:space="preserve"><value>仅调整这一天的停课。撤销后保留假期标记和其他日期的停课。</value></data>
+  <data name="Calendar_LoadFailed" xml:space="preserve"><value>无法加载这段时间的日程</value></data>
+  <data name="Canvas_BucketDone" xml:space="preserve"><value>已完成</value></data>
+  <data name="Canvas_EmptyDue" xml:space="preserve"><value>暂无待完成事项</value></data>
+  <data name="Canvas_EmptyMissed" xml:space="preserve"><value>没有逾期的待办</value></data>
+  <data name="Canvas_EmptyDone" xml:space="preserve"><value>暂无已完成事项</value></data>
+  <data name="Canvas_Expand" xml:space="preserve"><value>展开</value></data>
+  <data name="Canvas_Collapse" xml:space="preserve"><value>收起</value></data>
+  <data name="Sync_PairDevices" xml:space="preserve"><value>配对设备</value></data>
+  <data name="Sync_PairDisplay" xml:space="preserve"><value>配对只读显示设备</value></data>
+  <data name="Sync_ReadOnly" xml:space="preserve"><value>只读显示</value></data>
+  <data name="Sync_TwoWay" xml:space="preserve"><value>双向同步</value></data>
+  <data name="Sync_DisplayGuide" xml:space="preserve"><value>只读票据 · 在摆件管理页导入二维码或粘贴下方票据。摆件可查看今天起 8 天的日程标题、时间和地点。</value></data>
+  <data name="Sync_PhoneGuide" xml:space="preserve"><value>双向同步 · 仅限自己的 Android 手机扫码，可读取和修改日程。</value></data>
+  <data name="Sync_InvalidRole" xml:space="preserve"><value>配对权限不匹配，请检查后台版本。</value></data>
+  <data name="Calendar_Jump" xml:space="preserve"><value>跳转到日期 (Ctrl+G)</value></data>
+  <data name="Calendar_Search" xml:space="preserve"><value>搜索 31 天内的日程、课程代码或地点 (Ctrl+F)</value></data>
+  <data name="Calendar_Matches" xml:space="preserve"><value>共 {0} 项</value></data>
+  <data name="Form_Overnight" xml:space="preserve"><value>结束时间在次日</value></data>
+  <data name="Calendar_SearchShort" xml:space="preserve"><value>搜索 31 天内的日程</value></data>
+  <data name="Calendar_Banners" xml:space="preserve"><value>校历</value></data>
+  <data name="Ai_Find" xml:space="preserve"><value>在收件箱中查找（Ctrl+F）</value></data>
+  <data name="Ai_FindHeaders" xml:space="preserve"><value>标题或发件人</value></data>
+  <data name="Ai_FindPrevious" xml:space="preserve"><value>上一封匹配邮件</value></data>
+  <data name="Ai_FindNext" xml:space="preserve"><value>下一封匹配邮件（Enter）</value></data>
+  <data name="Ai_FindCount" xml:space="preserve"><value>匹配 {0} 封</value></data>
+  <data name="Common_On" xml:space="preserve"><value>开</value></data>
+  <data name="Common_Off" xml:space="preserve"><value>关</value></data>
+  <data name="Recurrence_Ordinal_First" xml:space="preserve"><value>第一个{0}</value></data>
+  <data name="Recurrence_Ordinal_Second" xml:space="preserve"><value>第二个{0}</value></data>
+  <data name="Recurrence_Ordinal_Third" xml:space="preserve"><value>第三个{0}</value></data>
+  <data name="Recurrence_Ordinal_Fourth" xml:space="preserve"><value>第四个{0}</value></data>
+  <data name="Recurrence_Ordinal_Fifth" xml:space="preserve"><value>第五个{0}</value></data>
+  <data name="Recurrence_Ordinal_Last" xml:space="preserve"><value>最后一个{0}</value></data>
+  <data name="Recurrence_Ordinal_SecondLast" xml:space="preserve"><value>倒数第二个{0}</value></data>
+  <data name="Recurrence_Ordinal_ThirdLast" xml:space="preserve"><value>倒数第三个{0}</value></data>
+  <data name="Recurrence_Ordinal_FourthLast" xml:space="preserve"><value>倒数第四个{0}</value></data>
+  <data name="Recurrence_Ordinal_FifthLast" xml:space="preserve"><value>倒数第五个{0}</value></data>
+  <data name="Calendar_AllTypes" xml:space="preserve"><value>全部类型</value></data>
+  <data name="Calendar_FilterCount" xml:space="preserve"><value>类型 {0}/6</value></data>
+  <data name="Calendar_Upcoming" xml:space="preserve"><value>近期考试和待办</value></data>
+  <data name="Calendar_ViewMode" xml:space="preserve"><value>日历视图</value></data>
+  <data name="Common_Selected" xml:space="preserve"><value>已选中</value></data>
+  <data name="Badge_Due" xml:space="preserve"><value>截止</value></data>
+  <data name="Term_Search" xml:space="preserve"><value>搜索课程、教师或教室</value></data>
+  <data name="Term_NoMatches" xml:space="preserve"><value>本学期没有符合条件的课程</value></data>
+  <data name="Modules_Title" xml:space="preserve"><value>模块与插件</value></data>
+  <data name="Modules_Count" xml:space="preserve"><value>已启用 {0} 个 · 已安装 {1} 个</value></data>
+  <data name="Modules_Install" xml:space="preserve"><value>安装插件</value></data>
+  <data name="Modules_Update" xml:space="preserve"><value>更新插件</value></data>
+  <data name="Modules_Replace" xml:space="preserve"><value>即将把 {0} 从 {1} 更新到 {2}。请核对作者和权限。</value></data>
+  <data name="Modules_File" xml:space="preserve"><value>选择本地 .schedplugin 或 JSON 文件</value></data>
+  <data name="Modules_Search" xml:space="preserve"><value>查找模块、插件或作者</value></data>
+  <data name="Modules_Empty" xml:space="preserve"><value>没有匹配的模块，请换个名称。</value></data>
+  <data name="Modules_Bundled" xml:space="preserve"><value>随应用提供</value></data>
+  <data name="Modules_Extensions" xml:space="preserve"><value>第三方插件</value></data>
+  <data name="Modules_NoExtensions" xml:space="preserve"><value>从本地文件安装插件，添加学校、页面或工具。</value></data>
+  <data name="Modules_Enable" xml:space="preserve"><value>启用 {0}</value></data>
+  <data name="Modules_More" xml:space="preserve"><value>{0} 的更多选项</value></data>
+  <data name="Modules_Details" xml:space="preserve"><value>详情与权限</value></data>
+  <data name="Modules_Configure" xml:space="preserve"><value>打开设置</value></data>
+  <data name="Modules_PluginSettings" xml:space="preserve"><value>插件设置</value></data>
+  <data name="Modules_Remove" xml:space="preserve"><value>卸载</value></data>
+  <data name="Modules_RemoveTitle" xml:space="preserve"><value>卸载“{0}”？</value></data>
+  <data name="Modules_RemoveBody" xml:space="preserve"><value>卸载后模块将停止接收新任务。已保存的日程、账号、设备授权和设置都会保留，之后可重新安装。</value></data>
+  <data name="Modules_Restore" xml:space="preserve"><value>重新安装</value></data>
+  <data name="Modules_Author" xml:space="preserve"><value>{0} · 版本 {1}</value></data>
+  <data name="Modules_Permissions" xml:space="preserve"><value>权限与功能</value></data>
+  <data name="Modules_Origin" xml:space="preserve"><value>本地文件 · 未验证发布者身份</value></data>
+  <data name="Modules_ScriptNotice" xml:space="preserve"><value>此插件会在独立进程运行 JavaScript。它能读取你提交的表单、该插件的设置和你选择导入的课表。请仅安装来源可信的插件。</value></data>
+  <data name="Modules_DataNotice" xml:space="preserve"><value>设置保存在这台电脑上，卸载后仍会保留。请勿填写密码或密钥。</value></data>
+  <data name="Modules_Installed" xml:space="preserve"><value>已安装 {0}</value></data>
+  <data name="Modules_Removed" xml:space="preserve"><value>已卸载 {0}</value></data>
+  <data name="Modules_Corrupt" xml:space="preserve"><value>无法使用的安装包</value></data>
+  <data name="Modules_CorruptHint" xml:space="preserve"><value>文件缺失或已变化。请移除安装记录，再从可信来源重新安装。</value></data>
+  <data name="Modules_Reset" xml:space="preserve"><value>恢复默认值</value></data>
+  <data name="Modules_NoRun" xml:space="preserve"><value>插件已停用或卸载。</value></data>
+  <data name="Modules_PluginOf" xml:space="preserve"><value>{0} · 插件作者 {1}</value></data>
+  <data name="Modules_Manage" xml:space="preserve"><value>管理插件</value></data>
+  <data name="Modules_PerDisplay" xml:space="preserve"><value>向已授权摆件只读分享 8 天日程</value></data>
+  <data name="Modules_PerCanvas" xml:space="preserve"><value>读取订阅并刷新截止项</value></data>
+  <data name="Modules_PerMail" xml:space="preserve"><value>管理邮件、附件、模型和本地待审建议</value></data>
+  <data name="Modules_PerWidget" xml:space="preserve"><value>在桌面显示本机日程</value></data>
+  <data name="Modules_PerImport" xml:space="preserve"><value>把你选择的课表解析为预览，经确认后导入</value></data>
+  <data name="Modules_PerSettings" xml:space="preserve"><value>在本机保存本插件的设置</value></data>
+  <data name="Modules_PerPages" xml:space="preserve"><value>在导航栏中添加独立页面</value></data>
+  <data name="Modules_PerJavascript" xml:space="preserve"><value>提交操作时运行 JavaScript</value></data>
+  <data name="Modules_PerPortal" xml:space="preserve"><value>点击后在浏览器中打开学校教务系统</value></data>
+  <data name="Modules_Error_Archive" xml:space="preserve"><value>请使用根目录只含 plugin.json 和可选 main.js 的 ZIP 包。</value></data>
+  <data name="Modules_Error_Manifest" xml:space="preserve"><value>插件清单格式错误或信息不完整。</value></data>
+  <data name="Modules_Error_Reserved" xml:space="preserve"><value>此标识由 Scheduler 保留，请使用其他插件标识。</value></data>
+  <data name="Modules_Error_Version" xml:space="preserve"><value>当前版本支持插件接口第 1 版。</value></data>
+  <data name="Modules_Error_Permissions" xml:space="preserve"><value>声明的权限与插件提供的功能不一致。</value></data>
+  <data name="Modules_Error_Fields" xml:space="preserve"><value>请检查字段名称、取值和必填内容。</value></data>
+  <data name="Modules_Error_Size" xml:space="preserve"><value>输入为空或超出大小限制。</value></data>
+  <data name="Modules_Error_Storage" xml:space="preserve"><value>无法读写模块记录。请检查目录权限及 catalog.json 文件。原有记录已保留。</value></data>
+  <data name="Modules_Error_Missing" xml:space="preserve"><value>安装包缺失、已停用或无法使用。</value></data>
+  <data name="Modules_Error_Changed" xml:space="preserve"><value>模块状态已变化，请刷新列表后重试。</value></data>
+  <data name="Modules_Error_Older" xml:space="preserve"><value>已安装相同或更新的版本。</value></data>
+  <data name="Modules_Error_Limit" xml:space="preserve"><value>最多同时安装 48 个模块和插件。</value></data>
+  <data name="Modules_Error_Script" xml:space="preserve"><value>脚本运行失败或超出资源限制。请检查 main.js 和输入内容。</value></data>
+  <data name="Modules_Error_Timeout" xml:space="preserve"><value>插件运行超时，已停止。</value></data>
+  <data name="Modules_Error_Host" xml:space="preserve"><value>无法启动脚本进程，请检查 Windows 版应用是否完整。</value></data>
+  <data name="Modules_Error_Input" xml:space="preserve"><value>请检查输入内容。小数请使用英文小数点。</value></data>
+  <data name="Modules_Error_Output" xml:space="preserve"><value>插件返回的数据不完整或格式不受支持。</value></data>
+  <data name="Modules_Error_Format" xml:space="preserve"><value>请检查文件格式和编码。文本文件请使用 UTF-8。</value></data>
+  <data name="Modules_Error_Columns" xml:space="preserve"><value>缺少列名或有重复列名，请检查表格首行。</value></data>
+  <data name="Modules_Error_Empty" xml:space="preserve"><value>未找到可导入的课程。</value></data>
+  <data name="Modules_Error_LimitRows" xml:space="preserve"><value>每次最多导入 120 个上课时段。</value></data>
+  <data name="Modules_Error_Duplicate" xml:space="preserve"><value>同一课程代码对应多个名称。</value></data>
+  <data name="Modules_Error_Time" xml:space="preserve"><value>请检查上课时间，开始和结束不能相同。</value></data>
+  <data name="Modules_Error_Date" xml:space="preserve"><value>请使用 YYYY-MM-DD 格式，日期须在学期内。</value></data>
+  <data name="Modules_Error_Day" xml:space="preserve"><value>星期请填写周一、周三或 1,3 等。</value></data>
+  <data name="Modules_Error_Week" xml:space="preserve"><value>请检查周次和单双周是否符合当前学期。</value></data>
+  <data name="Modules_Error_Row" xml:space="preserve"><value>第 {0} 个时段 · {1}</value></data>
+  <data name="Modules_Error_Sis" xml:space="preserve"><value>请复制港科大 SIS 列表视图中的完整课程表。</value></data>
+  <data name="Modules_Error_Default" xml:space="preserve"><value>操作未完成，请检查文件后重试。</value></data>
+  <data name="Modules_Adapter" xml:space="preserve"><value>导入来源</value></data>
+  <data name="Modules_Import" xml:space="preserve"><value>导入课表</value></data>
+  <data name="Modules_Wizard" xml:space="preserve"><value>导入课程表</value></data>
+  <data name="Modules_Pick" xml:space="preserve"><value>选择文件</value></data>
+  <data name="Modules_Paste" xml:space="preserve"><value>粘贴</value></data>
+  <data name="Modules_OpenSchool" xml:space="preserve"><value>打开教务系统</value></data>
+  <data name="Modules_Header" xml:space="preserve"><value>首行填课程代码、课程名称、星期、开始时间、结束时间。可另加地点、教师、班别、周次。粘贴表格或选择 CSV、TSV、XLSX 文件。</value></data>
+  <data name="Modules_Read" xml:space="preserve"><value>粘贴课表或选择文件</value></data>
+  <data name="Modules_Loading" xml:space="preserve"><value>正在读取课表…</value></data>
+  <data name="Modules_NoClipboard" xml:space="preserve"><value>剪贴板中没有此来源需要的数据。</value></data>
+  <data name="Modules_Preparing" xml:space="preserve"><value>正在生成预览…</value></data>
+  <data name="Modules_StalePreview" xml:space="preserve"><value>该学期或课程刚刚有变化。请核对最新数据并重新预览课表。</value></data>
+  <data name="Modules_SaveFailed" xml:space="preserve"><value>课程导入失败，请检查课表后重试。</value></data>
+  <data name="Modules_Error_Settings" xml:space="preserve"><value>无法读取此插件的设置。请打开插件设置进行修复。</value></data>
+  <data name="Modules_RepairSettings" xml:space="preserve"><value>无法读取已保存的设置，当前显示默认值。保存会覆盖此插件的设置，取消会保留原文件。</value></data>
+  <data name="Modules_PreviousAuthor" xml:space="preserve"><value>原作者为 {0}。新安装包可以读取此插件保存的设置。</value></data>
+</root>

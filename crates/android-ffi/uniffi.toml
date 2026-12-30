@@ -1,0 +1,5 @@
+[bindings.kotlin]
+package_name = "com.scheduler.app.ffi"
+cdylib_name = "android_ffi"
+android = true
+java_8_compatible = true

@@ -1,0 +1,684 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Badge_HolidayShort" xml:space="preserve"><value>Off</value></data>
+  <data name="Badge_HolidayBanner" xml:space="preserve"><value>Off · {0}</value></data>
+  <data name="Badge_SubShort" xml:space="preserve"><value>Sub·{0}</value></data>
+  <data name="Badge_SubBanner" xml:space="preserve"><value>Sub · Follows {0}</value></data>
+  <data name="Badge_Moved" xml:space="preserve"><value>Moved</value></data>
+  <data name="Badge_MovedTo" xml:space="preserve"><value>Moved to {0}</value></data>
+  <data name="Badge_Cancelled" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="Badge_Exam" xml:space="preserve"><value>EXAM</value></data>
+  <data name="Badge_OddWeek" xml:space="preserve"><value>Odd Wk</value></data>
+  <data name="Badge_EvenWeek" xml:space="preserve"><value>Even Wk</value></data>
+  <data name="Badge_TeachingWeek" xml:space="preserve"><value>Wk {0}</value></data>
+  <data name="Badge_RoomTbd" xml:space="preserve"><value>Room TBD</value></data>
+  <data name="Badge_TimeTbd" xml:space="preserve"><value>Time TBD</value></data>
+  <data name="Badge_EarlyOverflow" xml:space="preserve"><value>Early overflow</value></data>
+  <data name="Badge_LateOverflow" xml:space="preserve"><value>Late overflow</value></data>
+  <data name="Entity_Semester" xml:space="preserve"><value>Semester</value></data>
+  <data name="Entity_Course" xml:space="preserve"><value>Course</value></data>
+  <data name="Entity_CourseSlot" xml:space="preserve"><value>Class Slot</value></data>
+  <data name="Entity_Exam" xml:space="preserve"><value>Exam</value></data>
+  <data name="Entity_Activity" xml:space="preserve"><value>Activity</value></data>
+  <data name="Entity_PersonalEvent" xml:space="preserve"><value>Personal Event</value></data>
+  <data name="Entity_Holiday" xml:space="preserve"><value>Holiday</value></data>
+  <data name="Entity_DayOverride" xml:space="preserve"><value>Holiday / Substitution</value></data>
+  <data name="Entity_CanvasDeadline" xml:space="preserve"><value>Canvas DDL</value></data>
+  <data name="Weekday_Mon" xml:space="preserve"><value>Mo</value></data>
+  <data name="Weekday_Tue" xml:space="preserve"><value>Tu</value></data>
+  <data name="Weekday_Wed" xml:space="preserve"><value>We</value></data>
+  <data name="Weekday_Thu" xml:space="preserve"><value>Th</value></data>
+  <data name="Weekday_Fri" xml:space="preserve"><value>Fr</value></data>
+  <data name="Weekday_Sat" xml:space="preserve"><value>Sa</value></data>
+  <data name="Weekday_Sun" xml:space="preserve"><value>Su</value></data>
+  <data name="Nav_Calendar" xml:space="preserve"><value>Calendar</value></data>
+  <data name="Nav_AiInbox" xml:space="preserve"><value>Mail schedules</value></data>
+  <data name="Nav_Courses" xml:space="preserve"><value>Terms &amp; Courses</value></data>
+  <data name="Nav_CanvasDdl" xml:space="preserve"><value>To-do</value></data>
+  <data name="Nav_Sync" xml:space="preserve"><value>Sync &amp; Conflicts</value></data>
+  <data name="Nav_Logs" xml:space="preserve"><value>Logs &amp; Audit</value></data>
+  <data name="Nav_Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="View_Day" xml:space="preserve"><value>Day</value></data>
+  <data name="View_Week" xml:space="preserve"><value>Week</value></data>
+  <data name="View_Month" xml:space="preserve"><value>Month</value></data>
+  <data name="View_Agenda" xml:space="preserve"><value>Agenda</value></data>
+  <data name="Common_New" xml:space="preserve"><value>New</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Common_Today" xml:space="preserve"><value>Today</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="Common_Search" xml:space="preserve"><value>Search</value></data>
+  <data name="Common_ShowGhosts" xml:space="preserve"><value>Show Cancelled</value></data>
+  <data name="Common_Connected" xml:space="preserve"><value>Connected</value></data>
+  <data name="Common_Connecting" xml:space="preserve"><value>Connecting…</value></data>
+  <data name="Common_Zoom" xml:space="preserve"><value>Zoom</value></data>
+  <data name="Common_AllDay" xml:space="preserve"><value>All Day</value></data>
+  <data name="Common_NoItems" xml:space="preserve"><value>No scheduled items</value></data>
+  <data name="Common_None" xml:space="preserve"><value>None</value></data>
+  <data name="Common_Standalone" xml:space="preserve"><value>Standalone (No Course)</value></data>
+  <data name="Common_Unbound" xml:space="preserve"><value>Unbound (Optional)</value></data>
+  <data name="Common_CountdownDays" xml:space="preserve"><value>D-{0}</value></data>
+  <data name="Common_CountdownToday" xml:space="preserve"><value>TODAY</value></data>
+  <data name="Common_CountdownPast" xml:space="preserve"><value>{0}d ago</value></data>
+  <data name="Form_CourseDateFallbackHint" xml:space="preserve"><value>Follows term bounds ({0} ~ {1})</value></data>
+  <data name="Form_CourseDateFallbackNoTerm" xml:space="preserve"><value>Select a semester first to preview bounds</value></data>
+  <data name="Form_OutOfSemesterWarning" xml:space="preserve"><value>Custom dates extend beyond semester bounds (non-blocking warning).</value></data>
+  <data name="Form_ParityRequiresSemester" xml:space="preserve"><value>A semester is required for odd/even week recurrence</value></data>
+  <data name="Form_CreateSemesterFirst" xml:space="preserve"><value>New Semester</value></data>
+  <data name="Form_SemesterRequired" xml:space="preserve"><value>Semester (Required)</value></data>
+  <data name="Form_SemesterOptional" xml:space="preserve"><value>Semester (Optional)</value></data>
+  <data name="Form_SkipOnHoliday" xml:space="preserve"><value>Skip on holiday</value></data>
+  <data name="Form_AllowCrossSemester" xml:space="preserve"><value>Allow cross-semester</value></data>
+  <data name="Form_RemindersHint" xml:space="preserve"><value>Reminders (minutes before, comma-separated, blank to disable)</value></data>
+  <data name="Form_CourseCodeRequired" xml:space="preserve"><value>Enter a course code.</value></data>
+  <data name="Form_TitleRequired" xml:space="preserve"><value>Enter a title.</value></data>
+  <data name="Form_InvalidRange" xml:space="preserve"><value>The end date cannot precede the start date.</value></data>
+  <data name="Form_TimesRequired" xml:space="preserve"><value>Enter both the start and end times.</value></data>
+  <data name="Form_WeekdayRequired" xml:space="preserve"><value>Select at least one weekday.</value></data>
+  <data name="Form_UnboundStartRequired" xml:space="preserve"><value>Enter a start date when no semester is selected.</value></data>
+  <data name="Form_DateRequired" xml:space="preserve"><value>Enter a date.</value></data>
+  <data name="Form_Title" xml:space="preserve"><value>Title</value></data>
+  <data name="Form_Location" xml:space="preserve"><value>Location</value></data>
+  <data name="Form_Notes" xml:space="preserve"><value>Notes</value></data>
+  <data name="Form_ColorHex" xml:space="preserve"><value>Color</value></data>
+  <data name="Form_StartDate" xml:space="preserve"><value>Start Date (YYYY-MM-DD)</value></data>
+  <data name="Form_EndDate" xml:space="preserve"><value>End Date (YYYY-MM-DD)</value></data>
+  <data name="Form_StartTime" xml:space="preserve"><value>Start Time (HH:MM)</value></data>
+  <data name="Form_EndTime" xml:space="preserve"><value>End (earlier = next day)</value></data>
+  <data name="Form_Recurrence" xml:space="preserve"><value>Recurrence</value></data>
+  <data name="Form_Recurrence_None" xml:space="preserve"><value>Does not repeat</value></data>
+  <data name="Form_Recurrence_Daily" xml:space="preserve"><value>Daily (every N days)</value></data>
+  <data name="Form_Recurrence_Weekly" xml:space="preserve"><value>Weekly (selected weekdays)</value></data>
+  <data name="Form_Recurrence_OddWeek" xml:space="preserve"><value>Odd Teaching Weeks (term required)</value></data>
+  <data name="Form_Recurrence_EvenWeek" xml:space="preserve"><value>Even Teaching Weeks (term required)</value></data>
+  <data name="Form_Recurrence_MonthlyDay" xml:space="preserve"><value>Monthly by day of month</value></data>
+  <data name="Form_Recurrence_MonthlyWeekday" xml:space="preserve"><value>Monthly by weekday</value></data>
+  <data name="Form_SingleClassOverride" xml:space="preserve"><value>Single class change</value></data>
+  <data name="Adjustment_EditMakeup" xml:space="preserve"><value>Edit or undo makeup</value></data>
+  <data name="Adjustment_EditDay" xml:space="preserve"><value>Edit or undo class cancellation</value></data>
+  <data name="Adjustment_DeleteCourse" xml:space="preserve"><value>Delete entire course</value></data>
+  <data name="Form_CancelThisClass" xml:space="preserve"><value>Cancel this class</value></data>
+  <data name="Form_RescheduleThisClass" xml:space="preserve"><value>Move / Reschedule</value></data>
+  <data name="Form_ChangeRoomThisClass" xml:space="preserve"><value>Change room only</value></data>
+  <data name="Form_RecurrenceException" xml:space="preserve"><value>This Occurrence Only</value></data>
+  <data name="Form_SkipOccurrence" xml:space="preserve"><value>Skip occurrence</value></data>
+  <data name="Form_ModifyOccurrence" xml:space="preserve"><value>Modify occurrence</value></data>
+  <data name="Ai_EmailTab" xml:space="preserve"><value>Inbox</value></data>
+  <data name="Ai_PdfTab" xml:space="preserve"><value>Academic Calendar PDF</value></data>
+  <data name="Ai_Approve" xml:space="preserve"><value>Approve</value></data>
+  <data name="Ai_EditAndApprove" xml:space="preserve"><value>Edit &amp; Approve</value></data>
+  <data name="Ai_Reject" xml:space="preserve"><value>Reject</value></data>
+  <data name="Ai_ConflictWarning" xml:space="preserve"><value>Time conflict detected</value></data>
+  <data name="Ai_OpenTrace" xml:space="preserve"><value>Open Raw AI Trace</value></data>
+  <data name="Ai_ImportEml" xml:space="preserve"><value>Import .eml</value></data>
+  <data name="Ai_ParsePdf" xml:space="preserve"><value>Parse Calendar PDF</value></data>
+  <data name="Ai_SyncMail" xml:space="preserve"><value>Sync Mail</value></data>
+  <data name="Ai_PreviewCalendar" xml:space="preserve"><value>Pre-Application Preview Calendar</value></data>
+  <data name="Ai_MultimodalRequired" xml:space="preserve"><value>Only multimodal vision models are supported. Please select a vision-capable model.</value></data>
+  <data name="Ai_PendingCount" xml:space="preserve"><value>Pending Proposals</value></data>
+  <data name="Sync_Synced" xml:space="preserve"><value>Synced · {0}</value></data>
+  <data name="Sync_OfflinePending" xml:space="preserve"><value>Offline · {0} pending</value></data>
+  <data name="Sync_SyncNow" xml:space="preserve"><value>Sync Now</value></data>
+  <data name="Sync_GeneratePairing" xml:space="preserve"><value>Pair an Android phone</value></data>
+  <data name="Sync_KeepWindows" xml:space="preserve"><value>Keep Windows</value></data>
+  <data name="Sync_KeepAndroid" xml:space="preserve"><value>Keep Android</value></data>
+  <data name="Sync_MergeFields" xml:space="preserve"><value>Merge Fields</value></data>
+  <data name="Sync_ApplyMerge" xml:space="preserve"><value>Apply Field Merge</value></data>
+  <data name="Sync_Revoke" xml:space="preserve"><value>Revoke</value></data>
+  <data name="Sync_LanEndpoints" xml:space="preserve"><value>LAN Endpoints (manual fallback)</value></data>
+  <data name="Sync_Fingerprint" xml:space="preserve"><value>TLS Cert Fingerprint (SHA-256)</value></data>
+  <data name="Sync_PairedDevices" xml:space="preserve"><value>Paired Devices</value></data>
+  <data name="Sync_Conflicts" xml:space="preserve"><value>Conflict Review Queue</value></data>
+  <data name="Log_SystemTab" xml:space="preserve"><value>System Logs</value></data>
+  <data name="Log_AiTraceTab" xml:space="preserve"><value>AI Audit Traces</value></data>
+  <data name="Log_PromptSent" xml:space="preserve"><value>Sent Prompt</value></data>
+  <data name="Log_AttachedFiles" xml:space="preserve"><value>Sent Files</value></data>
+  <data name="Log_RawResponse" xml:space="preserve"><value>Raw Response</value></data>
+  <data name="Log_Reasoning" xml:space="preserve"><value>Reasoning Content</value></data>
+  <data name="Log_Schema" xml:space="preserve"><value>JSON Schema</value></data>
+  <data name="Log_PreviewUnavailable" xml:space="preserve"><value>Preview unavailable (file cleaned or unsupported format)</value></data>
+  <data name="Sis_Step1" xml:space="preserve"><value>1. Select or Create Semester</value></data>
+  <data name="Sis_Step2" xml:space="preserve"><value>2. Paste SIS tables from your browser</value></data>
+  <data name="Sis_Step3" xml:space="preserve"><value>3. Choose import mode and confirm</value></data>
+  <data name="Sis_Paste" xml:space="preserve"><value>Paste and extract courses</value></data>
+  <data name="Sis_Append" xml:space="preserve"><value>Append to existing courses</value></data>
+  <data name="Sis_Replace" xml:space="preserve"><value>Replace all courses in this semester</value></data>
+  <data name="Sis_ImportCommit" xml:space="preserve"><value>Commit Import</value></data>
+  <data name="Canvas_SyncUrl" xml:space="preserve"><value>Sync Feed URL</value></data>
+  <data name="Canvas_ImportFile" xml:space="preserve"><value>Import .ics File</value></data>
+  <data name="Canvas_CompletedProtected" xml:space="preserve"><value>Local completion states are preserved across refreshes.</value></data>
+  <data name="Settings_Language" xml:space="preserve"><value>Language</value></data>
+  <data name="Settings_LangSystem" xml:space="preserve"><value>Follow System</value></data>
+  <data name="Settings_LangZh" xml:space="preserve"><value>简体中文</value></data>
+  <data name="Settings_LangEn" xml:space="preserve"><value>English</value></data>
+  <data name="Settings_ConfirmCleanup" xml:space="preserve"><value>Permanently delete system logs, AI records and cached files older than {0} days?</value></data>
+  <data name="Settings_Region" xml:space="preserve"><value>Service region</value></data>
+  <data name="Settings_BaseUrl" xml:space="preserve"><value>Base URL</value></data>
+  <data name="Settings_ModelId" xml:space="preserve"><value>Model ID</value></data>
+  <data name="Settings_Category" xml:space="preserve"><value>Settings category</value></data>
+  <data name="Ai_PdfSource" xml:space="preserve"><value>Calendar document</value></data>
+  <data name="Sync_ConflictSummary" xml:space="preserve"><value>{0} ({1}) · Windows revision {2}, Android base revision {3} · Device {4}</value></data>
+  <data name="Settings_LlmSection" xml:space="preserve"><value>Multimodal LLM Provider</value></data>
+  <data name="Settings_AdvancedOverride" xml:space="preserve"><value>Advanced Region / URL / Model Override</value></data>
+  <data name="Settings_MailSection" xml:space="preserve"><value>Mail Accounts &amp; Pre-Filter</value></data>
+  <data name="Settings_M365Login" xml:space="preserve"><value>Sign in (M365)</value></data>
+  <data name="Settings_AddImap" xml:space="preserve"><value>Add Generic IMAP Account</value></data>
+  <data name="Settings_Retention" xml:space="preserve"><value>Cache &amp; Audit Retention Cleanup</value></data>
+  <data name="Widget_Title" xml:space="preserve"><value>Today Companion</value></data>
+  <data name="Widget_Toggle" xml:space="preserve"><value>Widget</value></data>
+  <data name="Widget_ShowHide" xml:space="preserve"><value>Show Desktop Widget</value></data>
+  <data name="Widget_RemainingClasses" xml:space="preserve"><value>Remaining Classes Today</value></data>
+  <data name="Widget_NoRemainingClasses" xml:space="preserve"><value>No remaining classes today</value></data>
+  <data name="Widget_Ongoing" xml:space="preserve"><value>NOW · ends {0}</value></data>
+  <data name="Widget_StartsIn" xml:space="preserve"><value>in {0}m</value></data>
+  <data name="Widget_StartsInHours" xml:space="preserve"><value>in {0}h {1}m</value></data>
+  <data name="Widget_UpcomingExamsAndDdls" xml:space="preserve"><value>Upcoming Exams &amp; DDLs</value></data>
+  <data name="Widget_NoUpcomingExamsOrDdls" xml:space="preserve"><value>No upcoming exams or DDLs</value></data>
+  <data name="Widget_AlwaysOnTop" xml:space="preserve"><value>Always on Top</value></data>
+  <data name="Widget_LockClickThrough" xml:space="preserve"><value>Lock &amp; Click-Through</value></data>
+  <data name="Widget_Unlock" xml:space="preserve"><value>Unlock Widget</value></data>
+  <data name="Widget_LockedBadge" xml:space="preserve"><value>LOCKED</value></data>
+  <data name="Widget_LockedHint" xml:space="preserve"><value>Widget locked (click-through). Right-click or middle-click the system tray icon to unlock.</value></data>
+  <data name="Widget_UnlockedHint" xml:space="preserve"><value>Widget unlocked. You can drag or interact with it.</value></data>
+  <data name="Widget_CompactMode" xml:space="preserve"><value>Compact Mode</value></data>
+  <data name="Widget_ExpandedMode" xml:space="preserve"><value>Expanded Mode</value></data>
+  <data name="Widget_Opacity" xml:space="preserve"><value>Opacity</value></data>
+  <data name="Widget_ResetPosition" xml:space="preserve"><value>Reset Position</value></data>
+  <data name="Widget_SectionTitle" xml:space="preserve"><value>Desktop Companion Widget &amp; System Tray</value></data>
+  <data name="Tray_OpenMain" xml:space="preserve"><value>Open Main Window</value></data>
+  <data name="Tray_ShowWidget" xml:space="preserve"><value>Show Desktop Widget</value></data>
+  <data name="Tray_UnlockWidget" xml:space="preserve"><value>Unlock Widget (Disable Click-Through)</value></data>
+  <data name="Tray_LockWidget" xml:space="preserve"><value>Lock &amp; Enable Click-Through</value></data>
+  <data name="Tray_AlwaysOnTop" xml:space="preserve"><value>Widget Always on Top</value></data>
+  <data name="Tray_CompactMode" xml:space="preserve"><value>Widget Compact Mode</value></data>
+  <data name="Tray_CloseToTray" xml:space="preserve"><value>Keep in Tray When Closing Main Window</value></data>
+  <data name="Tray_RefreshNow" xml:space="preserve"><value>Refresh Now</value></data>
+  <data name="Tray_Exit" xml:space="preserve"><value>Exit Scheduler</value></data>
+  <data name="Calendar_Previous" xml:space="preserve"><value>Previous period</value></data>
+  <data name="Calendar_Next" xml:space="preserve"><value>Next period</value></data>
+  <data name="Calendar_Options" xml:space="preserve"><value>Display options</value></data>
+  <data name="Calendar_Hover" xml:space="preserve"><value>Click an event for details; right-click to edit or delete</value></data>
+  <data name="Calendar_EditEvent" xml:space="preserve"><value>Edit event</value></data>
+  <data name="Calendar_DeleteEvent" xml:space="preserve"><value>Delete event</value></data>
+  <data name="Calendar_Empty" xml:space="preserve"><value>Nothing scheduled for this period</value></data>
+  <data name="Calendar_More" xml:space="preserve"><value>Show {0} more</value></data>
+  <data name="Calendar_DeadlineGroup" xml:space="preserve"><value>{0} · {1} tasks</value></data>
+  <data name="Calendar_DeadlineGroupTitle" xml:space="preserve"><value>Due at {0} ({1} tasks)</value></data>
+  <data name="Calendar_Zoom" xml:space="preserve"><value>Timeline zoom  ·  Ctrl + scroll</value></data>
+  <data name="Calendar_Items" xml:space="preserve"><value>{0} events</value></data>
+  <data name="Calendar_Deadlines" xml:space="preserve"><value>{0} due</value></data>
+  <data name="Calendar_Today" xml:space="preserve"><value>Today</value></data>
+  <data name="Calendar_Close" xml:space="preserve"><value>Close details</value></data>
+  <data name="Calendar_Add" xml:space="preserve"><value>Add an event</value></data>
+  <data name="Calendar_NoMatch" xml:space="preserve"><value>No matching events</value></data>
+  <data name="Form_InvalidDate" xml:space="preserve"><value>Enter a valid date in YYYY-MM-DD format.</value></data>
+  <data name="Form_InvalidTime" xml:space="preserve"><value>Enter distinct times as HH:mm. Earlier end times fall on the next day.</value></data>
+  <data name="Form_InvalidRepeat" xml:space="preserve"><value>Check the repeat interval, weekdays and end condition.</value></data>
+  <data name="Form_ShortMonth" xml:space="preserve"><value>When the day is missing</value></data>
+  <data name="Form_Clamp" xml:space="preserve"><value>Use the last day</value></data>
+  <data name="Form_Skip" xml:space="preserve"><value>Skip this month</value></data>
+  <data name="Common_DeleteTitle" xml:space="preserve"><value>Delete this item?</value></data>
+  <data name="Common_DeleteHint" xml:space="preserve"><value>This will also remove future occurrences.</value></data>
+  <data name="Canvas_Empty" xml:space="preserve"><value>Connect your Canvas calendar or import an .ics file.</value></data>
+  <data name="Canvas_AllDone" xml:space="preserve"><value>All caught up</value></data>
+  <data name="Canvas_Result" xml:space="preserve"><value>{0} added · {1} updated · {2} unchanged · {3} kept complete</value></data>
+  <data name="Calendar_Reconnect" xml:space="preserve"><value>Reconnecting…</value></data>
+  <data name="Common_Error" xml:space="preserve"><value>Service unavailable</value></data>
+  <data name="Common_ErrorTitle" xml:space="preserve"><value>Error</value></data>
+  <data name="Settings_General" xml:space="preserve"><value>General</value></data>
+  <data name="Nav_Other" xml:space="preserve"><value>Other events</value></data>
+  <data name="Settings_ModelTab" xml:space="preserve"><value>AI</value></data>
+  <data name="Settings_MailTab" xml:space="preserve"><value>Mail</value></data>
+  <data name="Settings_WidgetTab" xml:space="preserve"><value>Desktop</value></data>
+  <data name="Settings_CacheTab" xml:space="preserve"><value>Cache</value></data>
+  <data name="Settings_SyncTab" xml:space="preserve"><value>Sync</value></data>
+  <data name="Settings_LogTab" xml:space="preserve"><value>Logs</value></data>
+  <data name="Canvas_Tab" xml:space="preserve"><value>Canvas</value></data>
+  <data name="Color_Default" xml:space="preserve"><value>Default color</value></data>
+  <data name="Color_Inherit" xml:space="preserve"><value>Use course color</value></data>
+  <data name="Color_System" xml:space="preserve"><value>Use system color</value></data>
+  <data name="Settings_Accent" xml:space="preserve"><value>App accent color</value></data>
+  <data name="Settings_Duration" xml:space="preserve"><value>Notification duration (1–60 s)</value></data>
+  <data name="Term_Overview" xml:space="preserve"><value>Terms and courses</value></data>
+  <data name="Term_Import" xml:space="preserve"><value>SIS import</value></data>
+  <data name="Term_ManualImport" xml:space="preserve"><value>Manual import</value></data>
+  <data name="Canvas_RealDueDate" xml:space="preserve"><value>Actual due date (YYYY-MM-DD)</value></data>
+  <data name="Canvas_RealDueTime" xml:space="preserve"><value>Actual due time (HH:MM)</value></data>
+  <data name="Canvas_DisplayDate" xml:space="preserve"><value>Calendar display date (blank = due date)</value></data>
+  <data name="Ai_Filtered" xml:space="preserve"><value>Filtered mail</value></data>
+  <data name="Ai_ApplyMailboxFilter" xml:space="preserve"><value>Apply mailbox filter rules</value></data>
+  <data name="Ai_CreatedProposals" xml:space="preserve"><value>Created {0} proposal(s)</value></data>
+  <data name="Ai_DefaultRules" xml:space="preserve"><value>Default rules</value></data>
+  <data name="Ai_EnterTitle" xml:space="preserve"><value>Enter a title.</value></data>
+  <data name="Ai_FilteredBeforeAi" xml:space="preserve"><value>Filtered before sending to AI</value></data>
+  <data name="Ai_FilteredNote" xml:space="preserve"><value>Messages blocked by a rule or excluded manually appear here. Exclusion leaves the original in your mailbox.</value></data>
+  <data name="Ai_IngestConfirmBody" xml:space="preserve"><value>Messages that pass the filter stay in your local inbox until you choose Send to AI.</value></data>
+  <data name="Ai_JumpToPdfPage" xml:space="preserve"><value>Jump to page {0}</value></data>
+  <data name="Ai_ManualImport" xml:space="preserve"><value>Manual import</value></data>
+  <data name="Ai_NextPage" xml:space="preserve"><value>Next page</value></data>
+  <data name="Ai_NoFilteredMail" xml:space="preserve"><value>No filtered messages</value></data>
+  <data name="Ai_NoPendingEmails" xml:space="preserve"><value>Sync a mailbox or import an .eml file to choose messages for AI.</value></data>
+  <data name="Ai_NoPendingPdfRules" xml:space="preserve"><value>No pending calendar PDF rules</value></data>
+  <data name="Ai_NoSubject" xml:space="preserve"><value>No subject</value></data>
+  <data name="Ai_OriginalClassDate" xml:space="preserve"><value>Original class date</value></data>
+  <data name="Ai_ParsedRulesCount" xml:space="preserve"><value>Parsed {0} rule(s)</value></data>
+  <data name="Ai_PdfPreviewAlt" xml:space="preserve"><value>Academic calendar PDF page preview</value></data>
+  <data name="Ai_PreviewLocalPdf" xml:space="preserve"><value>Preview Local PDF</value></data>
+  <data name="Ai_PrevPage" xml:space="preserve"><value>Previous page</value></data>
+  <data name="Ai_ProposalMeta" xml:space="preserve"><value>{0} · {1} conflict(s)</value></data>
+  <data name="Ai_ReasonLegacy" xml:space="preserve"><value>Previous filter</value></data>
+  <data name="Ai_ReasonLegacyUnmatched" xml:space="preserve"><value>Previous rule required a match</value></data>
+  <data name="Ai_ReasonSender" xml:space="preserve"><value>Sender block list</value></data>
+  <data name="Ai_ReasonSubject" xml:space="preserve"><value>Subject block list</value></data>
+  <data name="Ai_RemovedMailbox" xml:space="preserve"><value>Removed mailbox</value></data>
+  <data name="Ai_SourceUnavailable" xml:space="preserve"><value>The original message is unavailable locally. Import its .eml file to analyze it again.</value></data>
+  <data name="Ai_SyncedMailCount" xml:space="preserve"><value>Synced {0} account(s) · {1} synced · {2} excluded</value></data>
+  <data name="Ai_TraceShort" xml:space="preserve"><value>Trace</value></data>
+  <data name="Ai_UnknownSender" xml:space="preserve"><value>Unknown sender</value></data>
+  <data name="Ai_EmailListHeader" xml:space="preserve"><value>Emails ({0})</value></data>
+  <data name="Ai_ExtractedSchedulesHeader" xml:space="preserve"><value>AI-Extracted Schedules ({0})</value></data>
+  <data name="Ai_EmailGroupMeta" xml:space="preserve"><value>{0} pending</value></data>
+  <data name="Ai_EmailGroupMetaConflicts" xml:space="preserve"><value>{0} pending · {1} conflicts</value></data>
+  <data name="Ai_SelectEmailHint" xml:space="preserve"><value>Select an email on the left to review extracted schedules</value></data>
+  <data name="Ai_SenderLabel" xml:space="preserve"><value>From: {0}</value></data>
+  <data name="Canvas_CalendarDisplayShort" xml:space="preserve"><value>Calendar</value></data>
+  <data name="Canvas_DeletedNotice" xml:space="preserve"><value>To-do deleted</value></data>
+  <data name="Canvas_FeedUrlLabel" xml:space="preserve"><value>Canvas feed URL</value></data>
+  <data name="Canvas_FollowDueDate" xml:space="preserve"><value>Follow due date</value></data>
+  <data name="Canvas_HideCompleted" xml:space="preserve"><value>Hide completed</value></data>
+  <data name="Canvas_InvalidUrl" xml:space="preserve"><value>Enter a valid http:// or https:// feed URL.</value></data>
+  <data name="Canvas_OverrideDueHint" xml:space="preserve"><value>After changing the actual due date, future Canvas syncs will preserve it.</value></data>
+  <data name="Canvas_RemindersInvalid" xml:space="preserve"><value>Use non-negative whole minutes.</value></data>
+  <data name="Canvas_RemindersNote" xml:space="preserve"><value>On this PC only. Blank disables reminders. Use 0 for the due time.</value></data>
+  <data name="Canvas_SavedNotice" xml:space="preserve"><value>To-do saved</value></data>
+  <data name="Canvas_SetReminders" xml:space="preserve"><value>Set reminders for this task</value></data>
+  <data name="Canvas_TimezoneLabel" xml:space="preserve"><value>Time zone</value></data>
+  <data name="Canvas_ToggleDeadlineAria" xml:space="preserve"><value>Toggle completion: {0}</value></data>
+  <data name="Common_All" xml:space="preserve"><value>All</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>Loading…</value></data>
+  <data name="Common_LoadMore" xml:space="preserve"><value>Load more</value></data>
+  <data name="Common_Retry" xml:space="preserve"><value>Retry</value></data>
+  <data name="Common_SavedNotice" xml:space="preserve"><value>Saved</value></data>
+  <data name="Course_ClearSlotDates" xml:space="preserve"><value>Clear custom dates (follow term)</value></data>
+  <data name="Course_CodeLabel" xml:space="preserve"><value>Code</value></data>
+  <data name="Course_ComponentLabel" xml:space="preserve"><value>Component</value></data>
+  <data name="Course_InstructorLabel" xml:space="preserve"><value>Instructor</value></data>
+  <data name="Course_InvalidWeeks" xml:space="preserve"><value>Use positive week numbers and a range such as 1–8.</value></data>
+  <data name="Course_MeetingInstructorHint" xml:space="preserve"><value>Use course instructor</value></data>
+  <data name="Course_MeetingInstructorLabel" xml:space="preserve"><value>Meeting instructor</value></data>
+  <data name="Course_OverrideNewDate" xml:space="preserve"><value>New date</value></data>
+  <data name="Course_OverrideNewEnd" xml:space="preserve"><value>New end time</value></data>
+  <data name="Course_OverrideNewRoom" xml:space="preserve"><value>New room</value></data>
+  <data name="Course_OverrideNewStart" xml:space="preserve"><value>New start time</value></data>
+  <data name="Course_OverrideReason" xml:space="preserve"><value>Reason / Notes</value></data>
+  <data name="Course_OverrideSaved" xml:space="preserve"><value>Override saved</value></data>
+  <data name="Course_ParityLabel" xml:space="preserve"><value>Parity</value></data>
+  <data name="Course_SavedNotice" xml:space="preserve"><value>Course saved</value></data>
+  <data name="Course_SectionLabel" xml:space="preserve"><value>Section</value></data>
+  <data name="Course_SpecificWeeksLabel" xml:space="preserve"><value>Specific weeks (optional)</value></data>
+  <data name="Course_WeekdayLabel" xml:space="preserve"><value>Weekday</value></data>
+  <data name="Course_WeekRangeLabel" xml:space="preserve"><value>Week range (optional)</value></data>
+  <data name="Details_CancelledClass" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="Details_CancelledWithReason" xml:space="preserve"><value>Cancelled: {0}</value></data>
+  <data name="Details_Completed" xml:space="preserve"><value>Completed</value></data>
+  <data name="Details_ContinuesFromPreviousDay" xml:space="preserve"><value>Continues from the previous day</value></data>
+  <data name="Details_Due" xml:space="preserve"><value>Due: {0}</value></data>
+  <data name="Details_HolidayCancellation" xml:space="preserve"><value>Holiday cancellation</value></data>
+  <data name="Details_Modified" xml:space="preserve"><value>Modified</value></data>
+  <data name="Details_MovedFrom" xml:space="preserve"><value>Moved from {0}</value></data>
+  <data name="Details_MovedTo" xml:space="preserve"><value>Moved to {0}</value></data>
+  <data name="Details_Pending" xml:space="preserve"><value>Pending</value></data>
+  <data name="Details_Rescheduled" xml:space="preserve"><value>Rescheduled</value></data>
+  <data name="Details_Seat" xml:space="preserve"><value>Seat: {0}</value></data>
+  <data name="Details_ShownOn" xml:space="preserve"><value>Shown on: {0}</value></data>
+  <data name="Exam_KindLabel" xml:space="preserve"><value>Exam type</value></data>
+  <data name="Exam_SavedNotice" xml:space="preserve"><value>Exam saved</value></data>
+  <data name="Exam_SeatLabel" xml:space="preserve"><value>Seat</value></data>
+  <data name="Holiday_FollowsWeekday" xml:space="preserve"><value>Follows weekday</value></data>
+  <data name="Holiday_LabelField" xml:space="preserve"><value>Label</value></data>
+  <data name="Holiday_ModeCancel" xml:space="preserve"><value>Holiday and cancel classes</value></data>
+  <data name="Holiday_ModeMarker" xml:space="preserve"><value>Holiday marker</value></data>
+  <data name="Holiday_ModeSubstitution" xml:space="preserve"><value>Day substitution</value></data>
+  <data name="Holiday_ReplaceOriginal" xml:space="preserve"><value>Replace original day's courses</value></data>
+  <data name="Holiday_RuleTypeLabel" xml:space="preserve"><value>Rule type</value></data>
+  <data name="Holiday_SavedNotice" xml:space="preserve"><value>Calendar rule saved</value></data>
+  <data name="Log_ImagePreviewAlt" xml:space="preserve"><value>Image attachment preview: {0}</value></data>
+  <data name="Log_NoFilesAttached" xml:space="preserve"><value>No files attached to this trace</value></data>
+  <data name="Log_PdfPageCount" xml:space="preserve"><value>PDF ({0} pages — showing page 1)</value></data>
+  <data name="Log_PdfPreviewAlt" xml:space="preserve"><value>PDF attachment preview: {0} ({1} pages)</value></data>
+  <data name="Log_RawResponseJson" xml:space="preserve"><value>Raw response JSON</value></data>
+  <data name="Log_SearchAiPlaceholder" xml:space="preserve"><value>Search prompts and responses</value></data>
+  <data name="Log_SearchSystemPlaceholder" xml:space="preserve"><value>Search logs</value></data>
+  <data name="Log_SystemPrompt" xml:space="preserve"><value>System prompt</value></data>
+  <data name="Log_TraceMeta" xml:space="preserve"><value>{0} · {1} ms · {2} tok · {3} files</value></data>
+  <data name="Log_UserPrompt" xml:space="preserve"><value>User prompt (cleaned MIME text + image markers)</value></data>
+  <data name="Mail_AddMailboxButton" xml:space="preserve"><value>+ Add mailbox</value></data>
+  <data name="Mail_AddMailboxTitle" xml:space="preserve"><value>Add mailbox</value></data>
+  <data name="Mail_AdvancedSignIn" xml:space="preserve"><value>Advanced sign-in options</value></data>
+  <data name="Mail_AppPasswordLabel" xml:space="preserve"><value>App password</value></data>
+  <data name="Mail_DuplicateError" xml:space="preserve"><value>This address is already connected, regardless of protocol.</value></data>
+  <data name="Mail_EmailLabel" xml:space="preserve"><value>Email address</value></data>
+  <data name="Mail_EmptyHint" xml:space="preserve"><value>Add a Microsoft 365 or IMAP mailbox.</value></data>
+  <data name="Mail_FilterRulesButton" xml:space="preserve"><value>Filter rules</value></data>
+  <data name="Mail_FilterRulesForMailbox" xml:space="preserve"><value>Filter rules for this mailbox</value></data>
+  <data name="Mail_FilterSyntaxHint" xml:space="preserve"><value>Separate keywords with commas or new lines. Matching ignores case. Either allow list overrides both block lists. Unmatched messages pass.</value></data>
+  <data name="Mail_ImapServerLabel" xml:space="preserve"><value>IMAP server</value></data>
+  <data name="Mail_InvalidEmail" xml:space="preserve"><value>Enter a valid email address.</value></data>
+  <data name="Mail_InvalidImapFields" xml:space="preserve"><value>Check server, port and password.</value></data>
+  <data name="Mail_InvalidRedirectUri" xml:space="preserve"><value>Use http://localhost:0 or a local port.</value></data>
+  <data name="Mail_PortLabel" xml:space="preserve"><value>Port</value></data>
+  <data name="Mail_ProtocolLabel" xml:space="preserve"><value>Protocol</value></data>
+  <data name="Mail_RedirectUriLabel" xml:space="preserve"><value>Local redirect URI</value></data>
+  <data name="Mail_SavedNotice" xml:space="preserve"><value>Mailbox settings saved</value></data>
+  <data name="Mail_SenderAllow" xml:space="preserve"><value>Allowed sender keywords</value></data>
+  <data name="Mail_SenderBlock" xml:space="preserve"><value>Blocked sender keywords</value></data>
+  <data name="Mail_SubjectAllow" xml:space="preserve"><value>Allowed subject keywords</value></data>
+  <data name="Mail_SubjectBlock" xml:space="preserve"><value>Blocked subject keywords</value></data>
+  <data name="Reminder_CanvasTitle" xml:space="preserve"><value>Canvas deadline · {0}</value></data>
+  <data name="Reminder_Now" xml:space="preserve"><value>Now</value></data>
+  <data name="Reminder_Days" xml:space="preserve"><value>{0}d before</value></data>
+  <data name="Reminder_Hours" xml:space="preserve"><value>{0}h before</value></data>
+  <data name="Reminder_Minutes" xml:space="preserve"><value>{0} min before</value></data>
+  <data name="Notice_DaemonStopped" xml:space="preserve"><value>The local scheduler service stopped. Retry to restart it.</value></data>
+  <data name="Notice_AutoTaskFailed" xml:space="preserve"><value>{0} automatic task failed. Check settings and logs.</value></data>
+  <data name="Notice_CanvasFeedSynced" xml:space="preserve"><value>Canvas DDL synced: +{0} / updated {1} / kept done {2}</value></data>
+  <data name="Notice_NewAiProposal" xml:space="preserve"><value>New AI Proposal ({0})</value></data>
+  <data name="Notice_SyncConflict" xml:space="preserve"><value>Sync conflict detected ({0})</value></data>
+  <data name="Notice_TaskBusyOrUnavailable" xml:space="preserve"><value>Task running or service unavailable.</value></data>
+  <data name="Other_FilterType" xml:space="preserve"><value>Filter type</value></data>
+  <data name="Other_RepeatsSuffix" xml:space="preserve"><value> · Repeats</value></data>
+  <data name="Other_SearchPlaceholder" xml:space="preserve"><value>Title, location or date</value></data>
+  <data name="Recurrence_CountLabel" xml:space="preserve"><value>Count</value></data>
+  <data name="Recurrence_DayOfMonthLabel" xml:space="preserve"><value>Day of Month (1–31)</value></data>
+  <data name="Recurrence_EditThisOccurrence" xml:space="preserve"><value>Edit this occurrence</value></data>
+  <data name="Recurrence_EndConditionLabel" xml:space="preserve"><value>End condition</value></data>
+  <data name="Recurrence_EndCount" xml:space="preserve"><value>Count</value></data>
+  <data name="Recurrence_EndNever" xml:space="preserve"><value>Never</value></data>
+  <data name="Recurrence_EndUntil" xml:space="preserve"><value>Until date</value></data>
+  <data name="Recurrence_IntervalLabel" xml:space="preserve"><value>Interval</value></data>
+  <data name="Recurrence_OrdinalLabel" xml:space="preserve"><value>Occurrence in month</value></data>
+  <data name="Recurrence_SaveSeries" xml:space="preserve"><value>Save series</value></data>
+  <data name="Recurrence_UntilLabel" xml:space="preserve"><value>Until date</value></data>
+  <data name="Settings_ActiveEndLabel" xml:space="preserve"><value>End hour (2–24)</value></data>
+  <data name="Settings_ActiveHoursHeader" xml:space="preserve"><value>Default timeline hours</value></data>
+  <data name="Settings_ActiveStartLabel" xml:space="preserve"><value>Start hour (0–22)</value></data>
+  <data name="Settings_AllDayReminderNote" xml:space="preserve"><value>All-day reminders use 09:00 local time minus each event's reminder offset.</value></data>
+  <data name="Settings_ApiKeyHeader" xml:space="preserve"><value>API key (Windows Credential Manager)</value></data>
+  <data name="Settings_AutoCleanupHeader" xml:space="preserve"><value>Clean expired logs, AI records and cache files daily</value></data>
+  <data name="Settings_CanvasIntervalHeader" xml:space="preserve"><value>Sync saved Canvas feed</value></data>
+  <data name="Settings_CleanNow" xml:space="preserve"><value>Clean expired cache now</value></data>
+  <data name="Settings_CleanupResult" xml:space="preserve"><value>Cleared {0} logs, {1} AI traces and {2} files.</value></data>
+  <data name="Settings_HoursSaved" xml:space="preserve"><value>Timeline preferences saved</value></data>
+  <data name="Settings_IntervalMinutes" xml:space="preserve"><value>Every {0} minutes</value></data>
+  <data name="Settings_IntervalOff" xml:space="preserve"><value>Off</value></data>
+  <data name="Settings_InvalidHours" xml:space="preserve"><value>Enter hours from 0 to 24, at least two hours apart.</value></data>
+  <data name="Settings_LlmSaved" xml:space="preserve"><value>LLM config saved (key stored in DPAPI).</value></data>
+  <data name="Settings_MailHint" xml:space="preserve"><value>While running or in the tray, check all accounts and save eligible mail locally. Choose which messages to send to AI in the inbox.</value></data>
+  <data name="Settings_MailSyncHeader" xml:space="preserve"><value>Automatic mail sync</value></data>
+  <data name="Settings_NativePdfLabel" xml:space="preserve"><value>Native PDF support</value></data>
+  <data name="Settings_RetentionDays" xml:space="preserve"><value>Days to keep</value></data>
+  <data name="Sis_AllWeeks" xml:space="preserve"><value>All weeks</value></data>
+  <data name="Sis_ClipboardHint" xml:space="preserve"><value>Copy the original SIS table with its course heading, or use Ctrl+A in your browser. Plain text cannot be imported.</value></data>
+  <data name="Sis_DiagInvalidDates" xml:space="preserve"><value>Invalid or empty class dates; row skipped</value></data>
+  <data name="Sis_DiagOutOfTerm" xml:space="preserve"><value>Class dates extend beyond the selected term</value></data>
+  <data name="Sis_DiagOverlap" xml:space="preserve"><value>Overlapping class time slot</value></data>
+  <data name="Sis_DiagTbdRoom" xml:space="preserve"><value>Room TBD</value></data>
+  <data name="Sis_DiagTbdTime" xml:space="preserve"><value>Missing or unparseable class time; row skipped</value></data>
+  <data name="Sis_FixHighlighted" xml:space="preserve"><value>Check weekday, times, date range and teaching weeks in the highlighted rows.</value></data>
+  <data name="Sis_ImportedNotice" xml:space="preserve"><value>Imported {0} course(s)</value></data>
+  <data name="Sis_Instructions" xml:space="preserve"><value>In SIS → Student Center → Enroll → My Class Schedule, open List View. Copy the full page or complete tables with course headings directly from your browser, then press Ctrl+V here.</value></data>
+  <data name="Sis_MeetingCount" xml:space="preserve"><value>{0} meeting(s)</value></data>
+  <data name="Sis_NoSlotsFound" xml:space="preserve"><value>No slots found. Check the course code, section and time.</value></data>
+  <data name="Sis_ReadingTables" xml:space="preserve"><value>Reading SIS tables…</value></data>
+  <data name="Sis_ReplaceConfirmTitle" xml:space="preserve"><value>Replace all courses in this term?</value></data>
+  <data name="Sis_ReviewSlots" xml:space="preserve"><value>Review the {0} time slots before importing.</value></data>
+  <data name="Sis_SpecificWeeksHint" xml:space="preserve"><value>Specific weeks 1,3,5</value></data>
+  <data name="Sis_WeekOutsideTerm" xml:space="preserve"><value>Week outside the current term</value></data>
+  <data name="Sis_WeekRangeHint" xml:space="preserve"><value>Weeks 1–8</value></data>
+  <data name="Sis_WizardTitle" xml:space="preserve"><value>Import from HKUST SIS</value></data>
+  <data name="Sync_CodeExpired" xml:space="preserve"><value>Code expired. Generate a new code.</value></data>
+  <data name="Sync_DeviceActive" xml:space="preserve"><value>Active</value></data>
+  <data name="Sync_DeviceRevoked" xml:space="preserve"><value>Revoked</value></data>
+  <data name="Sync_ExpiresIn" xml:space="preserve"><value>Expires in {0}</value></data>
+  <data name="Sync_LastSeen" xml:space="preserve"><value>Last seen: {0}</value></data>
+  <data name="Sync_NoConflicts" xml:space="preserve"><value>No pending sync conflicts</value></data>
+  <data name="Sync_NoDevices" xml:space="preserve"><value>No paired devices yet</value></data>
+  <data name="Sync_QrCodeAlt" xml:space="preserve"><value>Device pairing QR code</value></data>
+  <data name="Sync_ResolvedNotice" xml:space="preserve"><value>Conflict resolved</value></data>
+  <data name="Sync_StatusSummary" xml:space="preserve"><value>{0} paired devices   ·   {1} pending conflicts</value></data>
+  <data name="Term_CourseCountLabel" xml:space="preserve"><value>{0} · {1} weeks</value></data>
+  <data name="Term_CreateFirstHint" xml:space="preserve"><value>Create a term to get started.</value></data>
+  <data name="Term_Edit" xml:space="preserve"><value>Edit term</value></data>
+  <data name="Term_EmptyCoursesHint" xml:space="preserve"><value>Add a course manually or import a SIS timetable for this term.</value></data>
+  <data name="Term_InvalidInput" xml:space="preserve"><value>Enter a term name and a valid date range.</value></data>
+  <data name="Term_NameLabel" xml:space="preserve"><value>Term name</value></data>
+  <data name="Term_ParsePdfAfterSave" xml:space="preserve"><value>Choose a calendar PDF for review after saving</value></data>
+  <data name="Term_SavedNotice" xml:space="preserve"><value>Term saved</value></data>
+  <data name="Term_WeekStartLabel" xml:space="preserve"><value>First day of the teaching week</value></data>
+  <data name="Tray_LockedTooltip" xml:space="preserve"><value>Scheduler (Widget locked · click to unlock)</value></data>
+  <data name="Ai_NotSent" xml:space="preserve"><value>Not analyzed</value></data>
+  <data name="Ai_Parsed" xml:space="preserve"><value>Analyzed</value></data>
+  <data name="Ai_ProcessingMail" xml:space="preserve"><value>Processing…</value></data>
+  <data name="Ai_Send" xml:space="preserve"><value>Send to AI</value></data>
+  <data name="Ai_Resend" xml:space="preserve"><value>Retry</value></data>
+  <data name="Ai_Exclude" xml:space="preserve"><value>Exclude</value></data>
+  <data name="Ai_Excluded" xml:space="preserve"><value>Moved to filtered mail</value></data>
+  <data name="Ai_ReasonManual" xml:space="preserve"><value>Excluded manually</value></data>
+  <data name="Ai_Imported" xml:space="preserve"><value>Imported into the local inbox</value></data>
+  <data name="Ai_NoSchedules" xml:space="preserve"><value>Analysis complete. No schedules found.</value></data>
+  <data name="Ai_SendHint" xml:space="preserve"><value>Sending loads email images and combines the body, images and PDF attachments into one PDF. The model receives the document or its page images. Review suggestions before adding them.</value></data>
+  <data name="Ai_ResendHint" xml:space="preserve"><value>Retry loads images again and analyzes the entire message. Added events remain. Check for duplicates.</value></data>
+  <data name="Ai_Restore" xml:space="preserve"><value>Move to inbox</value></data>
+  <data name="Ai_Restored" xml:space="preserve"><value>Moved back to the inbox</value></data>
+  <data name="Ai_ConfirmResend" xml:space="preserve"><value>A successful analysis replaces pending proposals for this message. Added events remain.</value></data>
+  <data name="Settings_MailDaysHeader" xml:space="preserve"><value>Days of mail to keep</value></data>
+  <data name="Settings_MailDaysHint" xml:space="preserve"><value>Keep 1–3,650 days, including today. The next successful sync fills gaps and removes older local copies. Your mailbox and manually imported messages are unchanged.</value></data>
+  <data name="Ai_SendAll" xml:space="preserve"><value>Send all to AI</value></data>
+  <data name="Ai_BatchTitle" xml:space="preserve"><value>Send {0} unsent messages to AI?</value></data>
+  <data name="Ai_BatchHint" xml:space="preserve"><value>Each message will load its images and be sent separately to the configured model as a PDF or page images. Charges may apply. Previous attempts, including failures, are skipped. Use Retry to analyze a message again.</value></data>
+  <data name="Ai_StopBatch" xml:space="preserve"><value>Stop</value></data>
+  <data name="Ai_StoppingBatch" xml:space="preserve"><value>Stopping after this message</value></data>
+  <data name="Ai_BatchProgress" xml:space="preserve"><value>Sending {0} of {1}</value></data>
+  <data name="Ai_BatchDone" xml:space="preserve"><value>{0} completed, {1} failed, {2} skipped, {3} remaining.</value></data>
+  <data name="Ai_MailFailed" xml:space="preserve"><value>Incomplete · Retry available</value></data>
+  <data name="Ai_ProposalsTab" xml:space="preserve"><value>AI Suggestions</value></data>
+  <data name="Ai_ProposalsTabCount" xml:space="preserve"><value>AI Suggestions ({0})</value></data>
+  <data name="Ai_OriginalMailTab" xml:space="preserve"><value>Original Email</value></data>
+  <data name="Ai_ToLabel" xml:space="preserve"><value>To: {0}</value></data>
+  <data name="Ai_CcLabel" xml:space="preserve"><value>Cc: {0}</value></data>
+  <data name="Ai_AttachmentsLabel" xml:space="preserve"><value>Attachments ({0})</value></data>
+  <data name="Ai_EmptyEmailBody" xml:space="preserve"><value>This email has no readable text body.</value></data>
+  <data name="Ai_EmailBodyTruncated" xml:space="preserve"><value>Body truncated for display.</value></data>
+  <data name="Course_SessionsHeader" xml:space="preserve"><value>Sessions ({0})</value></data>
+  <data name="Course_AddSession" xml:space="preserve"><value>Add session</value></data>
+  <data name="Course_DuplicateSession" xml:space="preserve"><value>Duplicate session</value></data>
+  <data name="Course_SessionPlaceholder" xml:space="preserve"><value>L01 / T01</value></data>
+  <data name="Course_TitlePlaceholder" xml:space="preserve"><value>Course title</value></data>
+  <data name="Course_InstructorOptionalHint" xml:space="preserve"><value>Instructor (optional)</value></data>
+  <data name="Course_ComponentAuto" xml:space="preserve"><value>Auto</value></data>
+  <data name="Course_DuplicateCodeNotice" xml:space="preserve"><value>A course with this code already exists in this term. Edit it to add sessions.</value></data>
+  <data name="Course_EditExistingCourse" xml:space="preserve"><value>Edit existing</value></data>
+  <data name="Course_ThisClassTab" xml:space="preserve"><value>This class ({0})</value></data>
+  <data name="Course_EditCourseTab" xml:space="preserve"><value>Edit course</value></data>
+  <data name="Course_MoreOptions" xml:space="preserve"><value>Reminders &amp; Notes</value></data>
+  <data name="Course_SelectWeekdayRequired" xml:space="preserve"><value>Select at least one weekday for each session.</value></data>
+  <data name="Form_MoreOptions" xml:space="preserve"><value>More options</value></data>
+  <data name="Form_Advanced" xml:space="preserve"><value>Advanced</value></data>
+  <data name="Form_PickTime" xml:space="preserve"><value>Pick time</value></data>
+  <data name="Form_ReminderOff" xml:space="preserve"><value>Off</value></data>
+  <data name="Course_ComponentAutoWithType" xml:space="preserve"><value>Auto ({0})</value></data>
+  <data name="Course_ComponentTypeBadge" xml:space="preserve"><value>Type: {0}</value></data>
+  <data name="Sis_OpenBrowser" xml:space="preserve"><value>Open SIS</value></data>
+  <data name="Sis_OpenGzSis" xml:space="preserve"><value>HKUST(GZ) SIS</value></data>
+  <data name="Sis_OpenGzPortal" xml:space="preserve"><value>HKUST(GZ) MyPortal</value></data>
+  <data name="Sis_OpenCwbSis" xml:space="preserve"><value>HKUST (CWB) SIS</value></data>
+  <data name="Sis_OpenBrowserFailed" xml:space="preserve"><value>Could not open browser: {0}</value></data>
+  <data name="Settings_ApiKeyConfigured" xml:space="preserve"><value>API key saved (leave blank to keep)</value></data>
+  <data name="Settings_ApiKeyNotConfigured" xml:space="preserve"><value>No API key configured</value></data>
+  <data name="Canvas_TimezoneSystem" xml:space="preserve"><value>System default ({0} {1})</value></data>
+  <data name="Canvas_BucketDue" xml:space="preserve"><value>Due</value></data>
+  <data name="Canvas_BucketMissed" xml:space="preserve"><value>Overdue</value></data>
+  <data name="Canvas_TimezoneInfo" xml:space="preserve"><value>Due times in {0}</value></data>
+  <data name="Canvas_InvalidLocalTime" xml:space="preserve"><value>The clock skips this time in the selected time zone. Choose another time.</value></data>
+  <data name="Canvas_StaleEdit" xml:space="preserve"><value>This task was changed or deleted. Your edits were not saved. Close and reopen the task.</value></data>
+  <data name="Canvas_Search" xml:space="preserve"><value>Task, course, notes or date</value></data>
+  <data name="Canvas_ClearSearch" xml:space="preserve"><value>Clear search</value></data>
+  <data name="Canvas_ListHeading" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="Canvas_NoMatch" xml:space="preserve"><value>No matching tasks in “{0}”</value></data>
+  <data name="Common_ResetFilters" xml:space="preserve"><value>Clear filters</value></data>
+  <data name="Other_Empty" xml:space="preserve"><value>No other events or calendar adjustments yet</value></data>
+  <data name="Ai_PendingHint" xml:space="preserve"><value>AI schedule suggestions to review: {0}</value></data>
+  <data name="Ai_NextPending" xml:space="preserve"><value>Go to the next email with AI suggestions to review</value></data>
+  <data name="Holiday_Example" xml:space="preserve"><value>For example, National Day or Wednesday makeup</value></data>
+  <data name="Other_Adjustments" xml:space="preserve"><value>Calendar adjustments</value></data>
+  <data name="Adjustment_Makeup" xml:space="preserve"><value>Makeup · {0} schedule</value></data>
+  <data name="Adjustment_CancelDay" xml:space="preserve"><value>Classes cancelled</value></data>
+  <data name="Adjustment_Move" xml:space="preserve"><value>Class rescheduled</value></data>
+  <data name="Adjustment_Skipped" xml:space="preserve"><value>Occurrence skipped</value></data>
+  <data name="Adjustment_Changed" xml:space="preserve"><value>Occurrence edited</value></data>
+  <data name="Adjustment_UndoMakeup" xml:space="preserve"><value>Undo makeup</value></data>
+  <data name="Adjustment_UndoDay" xml:space="preserve"><value>Undo cancellation</value></data>
+  <data name="Adjustment_RemoveMarker" xml:space="preserve"><value>Remove marker</value></data>
+  <data name="Adjustment_UndoInstance" xml:space="preserve"><value>Undo class change</value></data>
+  <data name="Adjustment_RestoreOccurrence" xml:space="preserve"><value>Restore occurrence</value></data>
+  <data name="Adjustment_MarkerHint" xml:space="preserve"><value>Changing the marker affects events set to skip holidays. Manage class cancellations separately for each day.</value></data>
+  <data name="Adjustment_MakeupHint" xml:space="preserve"><value>Undoing this makeup restores the usual timetable subject to any other rules for that day.</value></data>
+  <data name="Adjustment_CancelHint" xml:space="preserve"><value>Undoing this cancellation leaves holiday markers and other days’ cancellations in place.</value></data>
+  <data name="Calendar_LoadFailed" xml:space="preserve"><value>Couldn’t load the schedule for this period</value></data>
+  <data name="Canvas_BucketDone" xml:space="preserve"><value>Done</value></data>
+  <data name="Canvas_EmptyDue" xml:space="preserve"><value>No upcoming due items</value></data>
+  <data name="Canvas_EmptyMissed" xml:space="preserve"><value>No overdue tasks</value></data>
+  <data name="Canvas_EmptyDone" xml:space="preserve"><value>No completed items</value></data>
+  <data name="Canvas_Expand" xml:space="preserve"><value>Expand</value></data>
+  <data name="Canvas_Collapse" xml:space="preserve"><value>Collapse</value></data>
+  <data name="Sync_PairDevices" xml:space="preserve"><value>Pair a device</value></data>
+  <data name="Sync_PairDisplay" xml:space="preserve"><value>Pair a read-only display</value></data>
+  <data name="Sync_ReadOnly" xml:space="preserve"><value>Read-only display</value></data>
+  <data name="Sync_TwoWay" xml:space="preserve"><value>Two-way sync</value></data>
+  <data name="Sync_DisplayGuide" xml:space="preserve"><value>Read only · Import the QR code or paste the ticket on the display setup page. The display can see titles, times and places for eight days starting today.</value></data>
+  <data name="Sync_PhoneGuide" xml:space="preserve"><value>Two-way sync · Scan only with your own Android phone. It can read and edit schedules.</value></data>
+  <data name="Sync_InvalidRole" xml:space="preserve"><value>Pairing permission mismatch. Check the daemon version.</value></data>
+  <data name="Calendar_Jump" xml:space="preserve"><value>Go to date (Ctrl+G)</value></data>
+  <data name="Calendar_Search" xml:space="preserve"><value>Search 31 days by title, course code or location (Ctrl+F)</value></data>
+  <data name="Calendar_Matches" xml:space="preserve"><value>Results · {0}</value></data>
+  <data name="Form_Overnight" xml:space="preserve"><value>Ends the next day</value></data>
+  <data name="Calendar_SearchShort" xml:space="preserve"><value>Search 31 days</value></data>
+  <data name="Calendar_Banners" xml:space="preserve"><value>School calendar</value></data>
+  <data name="Ai_Find" xml:space="preserve"><value>Find in inbox (Ctrl+F)</value></data>
+  <data name="Ai_FindHeaders" xml:space="preserve"><value>Subject or sender</value></data>
+  <data name="Ai_FindPrevious" xml:space="preserve"><value>Previous match</value></data>
+  <data name="Ai_FindNext" xml:space="preserve"><value>Next match (Enter)</value></data>
+  <data name="Ai_FindCount" xml:space="preserve"><value>Matches · {0}</value></data>
+  <data name="Common_On" xml:space="preserve"><value>On</value></data>
+  <data name="Common_Off" xml:space="preserve"><value>Off</value></data>
+  <data name="Recurrence_Ordinal_First" xml:space="preserve"><value>First {0}</value></data>
+  <data name="Recurrence_Ordinal_Second" xml:space="preserve"><value>Second {0}</value></data>
+  <data name="Recurrence_Ordinal_Third" xml:space="preserve"><value>Third {0}</value></data>
+  <data name="Recurrence_Ordinal_Fourth" xml:space="preserve"><value>Fourth {0}</value></data>
+  <data name="Recurrence_Ordinal_Fifth" xml:space="preserve"><value>Fifth {0}</value></data>
+  <data name="Recurrence_Ordinal_Last" xml:space="preserve"><value>Last {0}</value></data>
+  <data name="Recurrence_Ordinal_SecondLast" xml:space="preserve"><value>Second-to-last {0}</value></data>
+  <data name="Recurrence_Ordinal_ThirdLast" xml:space="preserve"><value>Third-to-last {0}</value></data>
+  <data name="Recurrence_Ordinal_FourthLast" xml:space="preserve"><value>Fourth-to-last {0}</value></data>
+  <data name="Recurrence_Ordinal_FifthLast" xml:space="preserve"><value>Fifth-to-last {0}</value></data>
+  <data name="Calendar_AllTypes" xml:space="preserve"><value>All types</value></data>
+  <data name="Calendar_FilterCount" xml:space="preserve"><value>Types {0}/6</value></data>
+  <data name="Calendar_Upcoming" xml:space="preserve"><value>Upcoming exams and tasks</value></data>
+  <data name="Calendar_ViewMode" xml:space="preserve"><value>Calendar view</value></data>
+  <data name="Common_Selected" xml:space="preserve"><value>Selected</value></data>
+  <data name="Badge_Due" xml:space="preserve"><value>Due</value></data>
+  <data name="Term_Search" xml:space="preserve"><value>Search courses, instructors or rooms</value></data>
+  <data name="Term_NoMatches" xml:space="preserve"><value>No matching courses in this semester</value></data>
+  <data name="Modules_Title" xml:space="preserve"><value>Modules and plugins</value></data>
+  <data name="Modules_Count" xml:space="preserve"><value>{0} enabled · {1} installed</value></data>
+  <data name="Modules_Install" xml:space="preserve"><value>Install plugin</value></data>
+  <data name="Modules_Update" xml:space="preserve"><value>Update plugin</value></data>
+  <data name="Modules_Replace" xml:space="preserve"><value>Updating {0} from {1} to {2}. Check the publisher and permissions before continuing.</value></data>
+  <data name="Modules_File" xml:space="preserve"><value>Choose a local .schedplugin or JSON file</value></data>
+  <data name="Modules_Search" xml:space="preserve"><value>Find a module, plugin or author</value></data>
+  <data name="Modules_Empty" xml:space="preserve"><value>No matching modules. Try another name.</value></data>
+  <data name="Modules_Bundled" xml:space="preserve"><value>Included with Scheduler</value></data>
+  <data name="Modules_Extensions" xml:space="preserve"><value>Third-party plugins</value></data>
+  <data name="Modules_NoExtensions" xml:space="preserve"><value>Install a local plugin to add a school, a page or a tool.</value></data>
+  <data name="Modules_Enable" xml:space="preserve"><value>Enable {0}</value></data>
+  <data name="Modules_More" xml:space="preserve"><value>Options for {0}</value></data>
+  <data name="Modules_Details" xml:space="preserve"><value>Details and permissions</value></data>
+  <data name="Modules_Configure" xml:space="preserve"><value>Open settings</value></data>
+  <data name="Modules_PluginSettings" xml:space="preserve"><value>Plugin settings</value></data>
+  <data name="Modules_Remove" xml:space="preserve"><value>Uninstall</value></data>
+  <data name="Modules_RemoveTitle" xml:space="preserve"><value>Uninstall {0}?</value></data>
+  <data name="Modules_RemoveBody" xml:space="preserve"><value>The module will stop accepting new work. Existing schedules, accounts, device grants and settings will be kept. You can reinstall later.</value></data>
+  <data name="Modules_Restore" xml:space="preserve"><value>Reinstall</value></data>
+  <data name="Modules_Author" xml:space="preserve"><value>By {0} · Version {1}</value></data>
+  <data name="Modules_Permissions" xml:space="preserve"><value>Access and features</value></data>
+  <data name="Modules_Origin" xml:space="preserve"><value>Local file · Publisher not verified</value></data>
+  <data name="Modules_ScriptNotice" xml:space="preserve"><value>This plugin runs JavaScript in a separate worker. It receives submitted form data, its own settings and any schedule you choose to import. Install only from a source you trust.</value></data>
+  <data name="Modules_DataNotice" xml:space="preserve"><value>Settings are stored on this PC and retained after uninstall. Do not enter passwords or keys.</value></data>
+  <data name="Modules_Installed" xml:space="preserve"><value>Installed {0}</value></data>
+  <data name="Modules_Removed" xml:space="preserve"><value>Uninstalled {0}</value></data>
+  <data name="Modules_Corrupt" xml:space="preserve"><value>Unavailable packages</value></data>
+  <data name="Modules_CorruptHint" xml:space="preserve"><value>This file is missing or has changed. Remove the registration and reinstall a trusted copy.</value></data>
+  <data name="Modules_Reset" xml:space="preserve"><value>Use defaults</value></data>
+  <data name="Modules_NoRun" xml:space="preserve"><value>Plugin is disabled or no longer installed.</value></data>
+  <data name="Modules_PluginOf" xml:space="preserve"><value>{0} · Plugin by {1}</value></data>
+  <data name="Modules_Manage" xml:space="preserve"><value>Manage plugins</value></data>
+  <data name="Modules_PerDisplay" xml:space="preserve"><value>Read-only access to the next eight days for paired displays</value></data>
+  <data name="Modules_PerCanvas" xml:space="preserve"><value>Read subscriptions and refresh deadlines</value></data>
+  <data name="Modules_PerMail" xml:space="preserve"><value>Manage mail, attachments, models and locally reviewed proposals</value></data>
+  <data name="Modules_PerWidget" xml:space="preserve"><value>Show a local schedule on the desktop</value></data>
+  <data name="Modules_PerImport" xml:space="preserve"><value>Parse the selected schedule into a preview for your approval</value></data>
+  <data name="Modules_PerSettings" xml:space="preserve"><value>Store this plugin’s settings on your PC</value></data>
+  <data name="Modules_PerPages" xml:space="preserve"><value>Add pages to the navigation pane</value></data>
+  <data name="Modules_PerJavascript" xml:space="preserve"><value>Run JavaScript when you submit an action</value></data>
+  <data name="Modules_PerPortal" xml:space="preserve"><value>Open the school portal in a browser when requested</value></data>
+  <data name="Modules_Error_Archive" xml:space="preserve"><value>Use a ZIP containing only plugin.json and an optional main.js at the root.</value></data>
+  <data name="Modules_Error_Manifest" xml:space="preserve"><value>The plugin manifest is invalid or incomplete.</value></data>
+  <data name="Modules_Error_Reserved" xml:space="preserve"><value>This identifier belongs to Scheduler. Use another plugin identifier.</value></data>
+  <data name="Modules_Error_Version" xml:space="preserve"><value>This version of Scheduler supports plugin API 1.</value></data>
+  <data name="Modules_Error_Permissions" xml:space="preserve"><value>The permissions do not match the features in the package.</value></data>
+  <data name="Modules_Error_Fields" xml:space="preserve"><value>Check the field names, values and required text.</value></data>
+  <data name="Modules_Error_Size" xml:space="preserve"><value>The input is empty or exceeds the size limit.</value></data>
+  <data name="Modules_Error_Storage" xml:space="preserve"><value>Could not read or save the module catalog. Check permissions and the catalog file. Existing records are preserved.</value></data>
+  <data name="Modules_Error_Missing" xml:space="preserve"><value>The package is missing, disabled or unavailable.</value></data>
+  <data name="Modules_Error_Changed" xml:space="preserve"><value>Modules changed. Refresh the list and try again.</value></data>
+  <data name="Modules_Error_Older" xml:space="preserve"><value>This version or a newer one is already installed.</value></data>
+  <data name="Modules_Error_Limit" xml:space="preserve"><value>Up to 48 modules and plugins can be installed at once.</value></data>
+  <data name="Modules_Error_Script" xml:space="preserve"><value>The script could not run or reached a resource limit. Check main.js and the selected input.</value></data>
+  <data name="Modules_Error_Timeout" xml:space="preserve"><value>The plugin took too long and was stopped.</value></data>
+  <data name="Modules_Error_Host" xml:space="preserve"><value>The script worker could not start. Check the Windows installation.</value></data>
+  <data name="Modules_Error_Input" xml:space="preserve"><value>Check your entries. Numbers must use a decimal point.</value></data>
+  <data name="Modules_Error_Output" xml:space="preserve"><value>The plugin returned unsupported or incomplete data.</value></data>
+  <data name="Modules_Error_Format" xml:space="preserve"><value>Check the file format and encoding. Use UTF-8 for text files.</value></data>
+  <data name="Modules_Error_Columns" xml:space="preserve"><value>Column names are missing or repeated. Check the first row.</value></data>
+  <data name="Modules_Error_Empty" xml:space="preserve"><value>No classes were found.</value></data>
+  <data name="Modules_Error_LimitRows" xml:space="preserve"><value>Import up to 120 class meetings at a time.</value></data>
+  <data name="Modules_Error_Duplicate" xml:space="preserve"><value>The same course code is used for different titles.</value></data>
+  <data name="Modules_Error_Time" xml:space="preserve"><value>Check class times. Start and end must differ.</value></data>
+  <data name="Modules_Error_Date" xml:space="preserve"><value>Use YYYY-MM-DD and keep dates within the selected term.</value></data>
+  <data name="Modules_Error_Day" xml:space="preserve"><value>Use weekdays such as Mon,Wed or 1,3.</value></data>
+  <data name="Modules_Error_Week" xml:space="preserve"><value>Check the week range and parity against the selected term.</value></data>
+  <data name="Modules_Error_Row" xml:space="preserve"><value>Meeting {0} · {1}</value></data>
+  <data name="Modules_Error_Sis" xml:space="preserve"><value>Copy the full class schedule from the HKUST SIS list view.</value></data>
+  <data name="Modules_Error_Default" xml:space="preserve"><value>Could not complete the operation. Check the file and try again.</value></data>
+  <data name="Modules_Adapter" xml:space="preserve"><value>Import source</value></data>
+  <data name="Modules_Import" xml:space="preserve"><value>Import classes</value></data>
+  <data name="Modules_Wizard" xml:space="preserve"><value>Import a class schedule</value></data>
+  <data name="Modules_Pick" xml:space="preserve"><value>Choose file</value></data>
+  <data name="Modules_Paste" xml:space="preserve"><value>Paste</value></data>
+  <data name="Modules_OpenSchool" xml:space="preserve"><value>Open school portal</value></data>
+  <data name="Modules_Header" xml:space="preserve"><value>Use code, title, days, start and end as column headers. Optional columns include room, teacher, section and weeks. Paste a table or choose a CSV, TSV or XLSX file.</value></data>
+  <data name="Modules_Read" xml:space="preserve"><value>Paste the schedule or choose a file</value></data>
+  <data name="Modules_Loading" xml:space="preserve"><value>Reading schedule…</value></data>
+  <data name="Modules_NoClipboard" xml:space="preserve"><value>The clipboard does not contain the data this importer needs.</value></data>
+  <data name="Modules_Preparing" xml:space="preserve"><value>Preparing preview…</value></data>
+  <data name="Modules_StalePreview" xml:space="preserve"><value>The semester or its courses changed. Review the latest data and preview the file again.</value></data>
+  <data name="Modules_SaveFailed" xml:space="preserve"><value>Couldn’t import the courses. Check the schedule and try again.</value></data>
+  <data name="Modules_Error_Settings" xml:space="preserve"><value>Couldn’t read plugin settings. Open the plugin settings to restore them.</value></data>
+  <data name="Modules_RepairSettings" xml:space="preserve"><value>Saved settings couldn’t be read. Saving replaces only this plugin’s settings. Cancel to keep the original file.</value></data>
+  <data name="Modules_PreviousAuthor" xml:space="preserve"><value>Previous author: {0}. The new package can read this plugin’s saved settings.</value></data>
+</root>

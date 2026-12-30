@@ -1,0 +1,34 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Canvas LMS//NONSGML Calendar Feed//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Fall 2026 Canvas Deadlines
+BEGIN:VEVENT
+DTSTAMP:20261001T080000Z
+UID:event-assignment-1001
+DTSTART:20261015T155900Z
+DTEND:20261015T155900Z
+SUMMARY:PA1: Dynamic Maze Solver [COMP 2011]
+DESCRIPTION:Submit your C++ source archive via Canvas.\nEnsure it compiles w
+ ith g++ -std=c++17.\, No late submissions after 23:59 HKT.\nLink: https://ca
+ nvas.ust.hk/courses/101/assignments/1001
+URL:https://canvas.ust.hk/calendar?include_contexts=course_101#assignment_1001
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20261001T080000Z
+UID:event-assignment-1002
+DTSTART;VALUE=DATE:20261018
+DTEND;VALUE=DATE:20261019
+SUMMARY:WebWork Set 3 [MATH 1013]
+DESCRIPTION:Online calculus problem set covering derivatives\; 100 points.
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20261001T080000Z
+UID:event-sub-assignment-1003
+DTSTART;TZID=Asia/Hong_Kong:20261022T235900
+DTEND;TZID=Asia/Hong_Kong:20261022T235900
+SUMMARY:Midterm Essay Draft [LANG 1403]
+DESCRIPTION:Upload PDF draft (1200 words) to Turnitin slot.
+END:VEVENT
+END:VCALENDAR

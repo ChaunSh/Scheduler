@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="Scheduler.App.Views.CanvasDdlPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:helpers="using:Scheduler.App.Helpers"
+    xmlns:vm="using:Scheduler.App.ViewModels">
+    <Grid Padding="20,12,20,16" RowSpacing="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid ColumnSpacing="4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Button x:Name="DueCardButton" Grid.Column="0"
+                    AutomationProperties.AutomationId="CanvasDueBucketButton"
+                    AutomationProperties.Name="{x:Bind Vm.DueAutomationName, Mode=OneWay}"
+                    Style="{StaticResource SubtleButtonStyle}" HorizontalAlignment="Stretch"
+                    Padding="4,9" CornerRadius="4,4,0,0" BorderThickness="0,0,0,2" Click="OnDueBucketClick">
+                <Grid ColumnSpacing="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="{x:Bind Vm.DueLabel, Mode=OneWay}"
+                               Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap"
+                               TextAlignment="Center" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="1" Text="{x:Bind Vm.DueCountText, Mode=OneWay}"
+                               Foreground="{ThemeResource ScheduleSecondaryBrush}"
+                               Style="{StaticResource BodyTextBlockStyle}" VerticalAlignment="Center" />
+                </Grid>
+            </Button>
+            <Button x:Name="MissedCardButton" Grid.Column="1"
+                    AutomationProperties.AutomationId="CanvasMissedBucketButton"
+                    AutomationProperties.Name="{x:Bind Vm.MissedAutomationName, Mode=OneWay}"
+                    Style="{StaticResource SubtleButtonStyle}" HorizontalAlignment="Stretch"
+                    Padding="4,9" CornerRadius="4,4,0,0" BorderThickness="0,0,0,2" Click="OnMissedBucketClick">
+                <Grid ColumnSpacing="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="{x:Bind Vm.MissedLabel, Mode=OneWay}"
+                               Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap"
+                               TextAlignment="Center" VerticalAlignment="Center" />
+                    <TextBlock x:Name="OverdueCount" Grid.Column="1" Text="{x:Bind Vm.MissedCountText, Mode=OneWay}"
+                               Foreground="{ThemeResource ScheduleSecondaryBrush}"
+                               Style="{StaticResource BodyTextBlockStyle}" VerticalAlignment="Center" />
+                </Grid>
+            </Button>
+            <Button x:Name="DoneCardButton" Grid.Column="2"
+                    AutomationProperties.AutomationId="CanvasDoneBucketButton"
+                    AutomationProperties.Name="{x:Bind Vm.DoneAutomationName, Mode=OneWay}"
+                    Style="{StaticResource SubtleButtonStyle}" HorizontalAlignment="Stretch"
+                    Padding="4,9" CornerRadius="4,4,0,0" BorderThickness="0,0,0,2" Click="OnDoneBucketClick">
+                <Grid ColumnSpacing="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="{x:Bind Vm.DoneLabel, Mode=OneWay}"
+                               Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap"
+                               TextAlignment="Center" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="1" Text="{x:Bind Vm.DoneCountText, Mode=OneWay}"
+                               Foreground="{ThemeResource ScheduleSecondaryBrush}"
+                               Style="{StaticResource BodyTextBlockStyle}" VerticalAlignment="Center" />
+                </Grid>
+            </Button>
+        </Grid>
+
+        <Grid Grid.Row="1" ColumnSpacing="12" SizeChanged="OnSearchBarSizeChanged">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" MaxWidth="400" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <StackPanel x:Name="ListHeader" VerticalAlignment="Center">
+                <TextBlock Text="{x:Bind Vm.ListHeading, Mode=OneWay}"
+                           Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
+                <TextBlock Text="{x:Bind Vm.TimeZoneLabel, Mode=OneWay}"
+                           Style="{StaticResource CaptionTextBlockStyle}"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+            </StackPanel>
+            <AutoSuggestBox x:Name="SearchBox" Grid.Column="1" VerticalAlignment="Center"
+                            QueryIcon="Find" PlaceholderText="{x:Bind Vm.SearchPlaceholder, Mode=OneWay}"
+                            AutomationProperties.AutomationId="CanvasSearchBox"
+                            AutomationProperties.Name="{x:Bind Vm.SearchPlaceholder, Mode=OneWay}"
+                            TextChanged="OnSearchTextChanged" QuerySubmitted="OnSearchSubmitted" />
+        </Grid>
+
+        <Grid Grid.Row="2">
+            <ListView
+                x:Name="DeadlinesList"
+                AutomationProperties.AutomationId="CanvasDeadlinesListView"
+                ItemsSource="{x:Bind Vm.Items, Mode=OneTime}"
+                Background="{ThemeResource CalendarPanelBrush}"
+                BorderBrush="{ThemeResource ScheduleDividerBrush}" BorderThickness="1"
+                CornerRadius="{StaticResource OverlayCornerRadius}"
+                SelectionMode="None"
+                ContainerContentChanging="OnDeadlinesContainerContentChanging"
+                Visibility="{x:Bind helpers:XamlHelpers.InvertBoolToVis(Vm.IsEmpty), Mode=OneWay}">
+                <ListView.ItemContainerStyle>
+                    <Style TargetType="ListViewItem">
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                        <Setter Property="Padding" Value="0" />
+                        <Setter Property="Margin" Value="0" />
+                    </Style>
+                </ListView.ItemContainerStyle>
+                <ListView.ItemTemplate>
+                    <DataTemplate x:DataType="vm:CanvasDeadlineItemVm">
+                        <Border
+                            BorderBrush="{ThemeResource ScheduleDividerBrush}"
+                            BorderThickness="0,0,0,1"
+                            Padding="12,12"
+                            RenderTransformOrigin="0.5,0.5"
+                            AutomationProperties.AutomationId="{x:Bind RowAutomationId, Mode=OneTime}">
+                            <Border.RenderTransform>
+                                <TranslateTransform />
+                            </Border.RenderTransform>
+                            <Grid ColumnSpacing="4" SizeChanged="OnDeadlineRowSizeChanged">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <CheckBox
+                                    Grid.Column="0"
+                                    MinWidth="0"
+                                    Padding="0"
+                                    VerticalAlignment="Top"
+                                    Margin="0,2,8,0"
+                                    RenderTransformOrigin="0.5,0.5"
+                                    IsChecked="{x:Bind IsCompleted, Mode=OneWay}"
+                                    IsEnabled="{x:Bind helpers:XamlHelpers.Not(IsSaving), Mode=OneWay}"
+                                    Tag="{x:Bind Mode=OneTime}"
+                                    AutomationProperties.Name="{x:Bind ToggleAutomationName, Mode=OneTime}"
+                                    AutomationProperties.AutomationId="{x:Bind ToggleAutomationId, Mode=OneTime}"
+                                    Click="OnDeadlineToggleClick">
+                                    <CheckBox.RenderTransform>
+                                        <ScaleTransform />
+                                    </CheckBox.RenderTransform>
+                                </CheckBox>
+                                <StackPanel x:Name="TaskText" Grid.Column="1" Spacing="4">
+                                    <TextBlock
+                                        Text="{x:Bind Title, Mode=OneTime}"
+                                        FontSize="15" Foreground="{ThemeResource ScheduleInkBrush}"
+                                        Style="{StaticResource BodyStrongTextBlockStyle}"
+                                        TextDecorations="{x:Bind helpers:XamlHelpers.CompletionDecoration(IsCompleted), Mode=OneWay}"
+                                        TextWrapping="Wrap" />
+                                    <TextBlock
+                                        Text="{x:Bind DueText, Mode=OneTime}"
+                                        Foreground="{ThemeResource ScheduleInkBrush}" FontSize="13"
+                                        TextWrapping="Wrap" />
+                                    <TextBlock
+                                        Text="{x:Bind Subtitle, Mode=OneTime}"
+                                        Visibility="{x:Bind helpers:XamlHelpers.StringToVis(Subtitle), Mode=OneTime}"
+                                        FontSize="13"
+                                        Foreground="{ThemeResource ScheduleSecondaryBrush}"
+                                        TextWrapping="Wrap"
+                                        TextTrimming="CharacterEllipsis"
+                                        MaxLines="{x:Bind MaxSubtitleLines, Mode=OneWay}"
+                                        Tag="{x:Bind Mode=OneTime}"
+                                        IsTextTrimmedChanged="OnSubtitleTrimmedChanged"
+                                        Loaded="OnSubtitleLoaded"
+                                        x:Phase="1" />
+                                    <Button
+                                        Style="{StaticResource SubtleButtonStyle}"
+                                        Padding="4,2"
+                                        MinHeight="0"
+                                        HorizontalAlignment="Left"
+                                        Content="{x:Bind ExpandButtonText, Mode=OneWay}"
+                                        Visibility="{x:Bind helpers:XamlHelpers.BoolToVis(ShowExpandButton), Mode=OneWay}"
+                                        Tag="{x:Bind Mode=OneTime}"
+                                        AutomationProperties.AutomationId="{x:Bind ExpandAutomationId, Mode=OneTime}"
+                                        Click="OnToggleExpandClick" />
+                                </StackPanel>
+                                <StackPanel x:Name="TaskActions" Grid.Column="2" Spacing="4"
+                                            HorizontalAlignment="Right" VerticalAlignment="Top" Orientation="Horizontal">
+                                    <Button
+                                        IsEnabled="{x:Bind helpers:XamlHelpers.Not(IsSaving), Mode=OneWay}"
+                                        Style="{StaticResource SubtleButtonStyle}"
+                                        Padding="8"
+                                        VerticalAlignment="Top"
+                                        Tag="{x:Bind Model, Mode=OneTime}"
+                                        ToolTipService.ToolTip="{x:Bind EditAutomationName, Mode=OneTime}"
+                                        AutomationProperties.Name="{x:Bind EditAutomationName, Mode=OneTime}"
+                                        AutomationProperties.AutomationId="{x:Bind EditAutomationId, Mode=OneTime}"
+                                        Click="OnEditDeadlineClick">
+                                        <FontIcon Glyph="&#xE70F;" FontSize="14" />
+                                    </Button>
+                                    <Button
+                                        IsEnabled="{x:Bind helpers:XamlHelpers.Not(IsSaving), Mode=OneWay}"
+                                        Style="{StaticResource SubtleButtonStyle}"
+                                        Padding="8"
+                                        VerticalAlignment="Top"
+                                        Tag="{x:Bind Model, Mode=OneTime}"
+                                        ToolTipService.ToolTip="{x:Bind ReminderAutomationName, Mode=OneTime}"
+                                        AutomationProperties.Name="{x:Bind ReminderAutomationName, Mode=OneTime}"
+                                        AutomationProperties.AutomationId="{x:Bind ReminderAutomationId, Mode=OneTime}"
+                                        Click="OnRemindersClick">
+                                        <FontIcon Glyph="&#xEA8F;" FontSize="14" />
+                                    </Button>
+                                    <Button
+                                        IsEnabled="{x:Bind helpers:XamlHelpers.Not(IsSaving), Mode=OneWay}"
+                                        Style="{StaticResource SubtleButtonStyle}"
+                                        Padding="8"
+                                        VerticalAlignment="Top"
+                                        Tag="{x:Bind Model, Mode=OneTime}"
+                                        ToolTipService.ToolTip="{x:Bind DeleteAutomationName, Mode=OneTime}"
+                                        AutomationProperties.Name="{x:Bind DeleteAutomationName, Mode=OneTime}"
+                                        AutomationProperties.AutomationId="{x:Bind DeleteAutomationId, Mode=OneTime}"
+                                        Click="OnDeleteDeadlineClick">
+                                        <FontIcon Glyph="&#xE74D;" FontSize="14" />
+                                    </Button>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+
+            <ProgressBar
+                x:Name="ImportingProgressBar"
+                AutomationProperties.Name="{x:Bind Vm.LoadingText, Mode=OneWay}"
+                x:Load="{x:Bind Vm.IsLoading, Mode=OneWay}"
+                IsIndeterminate="True"
+                VerticalAlignment="Top"
+                Canvas.ZIndex="4" />
+
+            <StackPanel
+                x:Name="EmptyStatePanel"
+                x:Load="{x:Bind Vm.IsEmpty, Mode=OneWay}"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Spacing="12">
+                <FontIcon Glyph="&#xE73A;" FontSize="32" Foreground="{ThemeResource TextFillColorSecondaryBrush}" HorizontalAlignment="Center" />
+                <TextBlock
+                    Text="{x:Bind Vm.EmptyMessage, Mode=OneWay}"
+                    Style="{StaticResource BodyTextBlockStyle}"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    TextWrapping="Wrap"
+                    TextAlignment="Center"
+                    HorizontalAlignment="Center" />
+                <Button
+                    AutomationProperties.AutomationId="CanvasClearSearchButton"
+                    Content="{x:Bind Vm.ClearSearchText, Mode=OneWay}"
+                    Visibility="{x:Bind helpers:XamlHelpers.BoolToVis(Vm.CanClearSearch), Mode=OneWay}"
+                    HorizontalAlignment="Center"
+                    Click="OnClearSearchClick" />
+                <Button
+                    AutomationProperties.AutomationId="CanvasEmptyImportButton"
+                    Style="{StaticResource AccentButtonStyle}"
+                    Content="{x:Bind Vm.EmptyActionText, Mode=OneWay}"
+                    Visibility="{x:Bind helpers:XamlHelpers.BoolToVis(Vm.ShowImportAction), Mode=OneWay}"
+                    HorizontalAlignment="Center"
+                    Click="OnImportIcsClick" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</UserControl>

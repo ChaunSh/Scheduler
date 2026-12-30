@@ -1,0 +1,17 @@
+{
+  "apiVersion": 1,
+  "id": "scheduler.hkust",
+  "name": "HKUST SIS",
+  "nameZh": "港科大 SIS",
+  "version": "1.0.0",
+  "author": "Scheduler",
+  "description": "Paste a copied class schedule from the HKUST student system. Check each session before importing.",
+  "descriptionZh": "粘贴港科大教务系统的课表，核对班别和时段后再导入。",
+  "permissions": [
+    "import",
+    "portal"
+  ],
+  "importer": {
+    "format": "hkust"
+  }
+}

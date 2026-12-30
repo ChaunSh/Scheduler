@@ -1,0 +1,16 @@
+[
+  {
+    "id": "CS101",
+    "name": "程序设计",
+    "day": "Tue",
+    "period": 1,
+    "place": "E1-204"
+  },
+  {
+    "id": "CS101",
+    "name": "程序设计",
+    "day": "Thu",
+    "period": 2,
+    "place": "E1-204"
+  }
+]

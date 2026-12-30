@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Application
+    x:Class="Scheduler.App.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="CalendarPanelBrush" Color="#FFFFFFFF" />
+                    <SolidColorBrush x:Key="ScheduleDividerBrush" Color="#FFE5EAF1" />
+                    <SolidColorBrush x:Key="ScheduleInkBrush" Color="#FF182333" />
+                    <SolidColorBrush x:Key="ScheduleSecondaryBrush" Color="#FF536479" />
+                    <SolidColorBrush x:Key="ScheduleEventBrush" Color="#FFF0F4F9" />
+                    <SolidColorBrush x:Key="ScheduleMarkerBrush" Color="#FF8496B0" />
+                    <SolidColorBrush x:Key="ScheduleWeekdayBrush" Color="#FF64768C" />
+                    <SolidColorBrush x:Key="DeadlineBadgeBrush" Color="#FF426086" />
+                    <SolidColorBrush x:Key="DeadlineBackgroundBrush" Color="#FFF0F4F9" />
+                    <SolidColorBrush x:Key="CompletedDeadlineBrush" Color="#FFF8F9FB" />
+                    <SolidColorBrush x:Key="HolidayBackgroundBrush" Color="#FFF1F4F8" />
+                    <SolidColorBrush x:Key="HolidayForegroundBrush" Color="#FF465A76" />
+                    <SolidColorBrush x:Key="HolidayBadgeBackgroundBrush" Color="#FF495C78" />
+                    <SolidColorBrush x:Key="SubstitutionBackgroundBrush" Color="#FFEAF0FA" />
+                    <SolidColorBrush x:Key="SubstitutionForegroundBrush" Color="#FF385989" />
+                    <SolidColorBrush x:Key="SubstitutionBadgeBackgroundBrush" Color="#FF36578D" />
+                    <SolidColorBrush x:Key="ExamBorderBrush" Color="#FF295FB4" />
+                    <SolidColorBrush x:Key="ExamBadgeBackgroundBrush" Color="#FF285BA9" />
+                    <SolidColorBrush x:Key="ExamTintBackgroundBrush" Color="#FFE9F0FE" />
+                    <SolidColorBrush x:Key="MovedBadgeBackgroundBrush" Color="#FF3B5B87" />
+                    <SolidColorBrush x:Key="CancelledBadgeBackgroundBrush" Color="#FF60718B" />
+                    <SolidColorBrush x:Key="BadgeForegroundBrush" Color="#FFFFFFFF" />
+                    <SolidColorBrush x:Key="WarningBannerBackgroundBrush" Color="#30F59E0B" />
+                    <SolidColorBrush x:Key="ErrorBannerBackgroundBrush" Color="#22DC2626" />
+                    <SolidColorBrush x:Key="NeutralLogBackgroundBrush" Color="#0A233C65" />
+                    <SolidColorBrush x:Key="WidgetSurfaceBackgroundBrush" Color="#F2F8FAFC" />
+                    <SolidColorBrush x:Key="WidgetSurfaceBorderBrush" Color="#5564748B" />
+                    <SolidColorBrush x:Key="SelectionAccentBorderBrush" Color="#FF235BB7" />
+                    <SolidColorBrush x:Key="CalendarTodayTintBrush" Color="#082665C6" />
+                    <SolidColorBrush x:Key="CalendarWeekendTintBrush" Color="#0423334A" />
+                    <SolidColorBrush x:Key="CalendarActiveHourBrush" Color="#06FFFFFF" />
+                    <SolidColorBrush x:Key="CalendarInactiveHourBrush" Color="#0723334A" />
+                    <SolidColorBrush x:Key="CalendarNowLineBrush" Color="#FFD3434B" />
+                    <SolidColorBrush x:Key="ConflictCardBorderBrush" Color="#FFB45309" />
+                    <SolidColorBrush x:Key="DangerTextBrush" Color="#FFB91C1C" />
+                    <SolidColorBrush x:Key="SuccessTextBrush" Color="#FF15803D" />
+                </ResourceDictionary>
+
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="CalendarPanelBrush" Color="#FF171C24" />
+                    <SolidColorBrush x:Key="ScheduleDividerBrush" Color="#FF303A49" />
+                    <SolidColorBrush x:Key="ScheduleInkBrush" Color="#FFE8EDF5" />
+                    <SolidColorBrush x:Key="ScheduleSecondaryBrush" Color="#FFB2BFD1" />
+                    <SolidColorBrush x:Key="ScheduleEventBrush" Color="#FF242D3B" />
+                    <SolidColorBrush x:Key="ScheduleMarkerBrush" Color="#FF93A8C3" />
+                    <SolidColorBrush x:Key="ScheduleWeekdayBrush" Color="#FFADBCD2" />
+                    <SolidColorBrush x:Key="DeadlineBadgeBrush" Color="#FFB0C9EC" />
+                    <SolidColorBrush x:Key="DeadlineBackgroundBrush" Color="#FF283343" />
+                    <SolidColorBrush x:Key="CompletedDeadlineBrush" Color="#FF202731" />
+                    <SolidColorBrush x:Key="HolidayBackgroundBrush" Color="#FF26313E" />
+                    <SolidColorBrush x:Key="HolidayForegroundBrush" Color="#FFC3D1E3" />
+                    <SolidColorBrush x:Key="HolidayBadgeBackgroundBrush" Color="#FF485E7E" />
+                    <SolidColorBrush x:Key="SubstitutionBackgroundBrush" Color="#FF28374B" />
+                    <SolidColorBrush x:Key="SubstitutionForegroundBrush" Color="#FFB9D3FF" />
+                    <SolidColorBrush x:Key="SubstitutionBadgeBackgroundBrush" Color="#FF3B5B88" />
+                    <SolidColorBrush x:Key="ExamBorderBrush" Color="#FF9FC5FB" />
+                    <SolidColorBrush x:Key="ExamBadgeBackgroundBrush" Color="#FF285BA9" />
+                    <SolidColorBrush x:Key="ExamTintBackgroundBrush" Color="#FF253855" />
+                    <SolidColorBrush x:Key="MovedBadgeBackgroundBrush" Color="#FF405E8B" />
+                    <SolidColorBrush x:Key="CancelledBadgeBackgroundBrush" Color="#FF617187" />
+                    <SolidColorBrush x:Key="BadgeForegroundBrush" Color="#FFFFFFFF" />
+                    <SolidColorBrush x:Key="WarningBannerBackgroundBrush" Color="#38F59E0B" />
+                    <SolidColorBrush x:Key="ErrorBannerBackgroundBrush" Color="#33EF4444" />
+                    <SolidColorBrush x:Key="NeutralLogBackgroundBrush" Color="#0CFFFFFF" />
+                    <SolidColorBrush x:Key="WidgetSurfaceBackgroundBrush" Color="#EE1E222B" />
+                    <SolidColorBrush x:Key="WidgetSurfaceBorderBrush" Color="#6694A3B8" />
+                    <SolidColorBrush x:Key="SelectionAccentBorderBrush" Color="#FFA2C4FF" />
+                    <SolidColorBrush x:Key="CalendarTodayTintBrush" Color="#0E83B1FF" />
+                    <SolidColorBrush x:Key="CalendarWeekendTintBrush" Color="#04FFFFFF" />
+                    <SolidColorBrush x:Key="CalendarActiveHourBrush" Color="#04FFFFFF" />
+                    <SolidColorBrush x:Key="CalendarInactiveHourBrush" Color="#18000000" />
+                    <SolidColorBrush x:Key="CalendarNowLineBrush" Color="#FFFF9E98" />
+                    <SolidColorBrush x:Key="ConflictCardBorderBrush" Color="#FFFCD34D" />
+                    <SolidColorBrush x:Key="DangerTextBrush" Color="#FFFCA5A5" />
+                    <SolidColorBrush x:Key="SuccessTextBrush" Color="#FF86EFAC" />
+                </ResourceDictionary>
+
+                <ResourceDictionary x:Key="HighContrast">
+                    <SolidColorBrush x:Key="CalendarPanelBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="ScheduleDividerBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="ScheduleInkBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="ScheduleSecondaryBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="ScheduleEventBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="ScheduleMarkerBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="ScheduleWeekdayBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="DeadlineBadgeBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="DeadlineBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="CompletedDeadlineBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="HolidayBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="HolidayForegroundBrush" Color="{ThemeResource SystemColorHotlightColor}" />
+                    <SolidColorBrush x:Key="HolidayBadgeBackgroundBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="SubstitutionBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="SubstitutionForegroundBrush" Color="{ThemeResource SystemColorHotlightColor}" />
+                    <SolidColorBrush x:Key="SubstitutionBadgeBackgroundBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="ExamBorderBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="ExamBadgeBackgroundBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="ExamTintBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="MovedBadgeBackgroundBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="CancelledBadgeBackgroundBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="BadgeForegroundBrush" Color="{ThemeResource SystemColorHighlightTextColor}" />
+                    <SolidColorBrush x:Key="WarningBannerBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="ErrorBannerBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="NeutralLogBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="WidgetSurfaceBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="WidgetSurfaceBorderBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="SelectionAccentBorderBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="CalendarTodayTintBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="CalendarWeekendTintBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="CalendarActiveHourBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="CalendarInactiveHourBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="CalendarNowLineBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="ConflictCardBorderBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="DangerTextBrush" Color="{ThemeResource SystemColorHotlightColor}" />
+                    <SolidColorBrush x:Key="SuccessTextBrush" Color="{ThemeResource SystemColorHotlightColor}" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

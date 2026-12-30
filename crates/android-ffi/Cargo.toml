@@ -1,0 +1,36 @@
+[package]
+name = "android-ffi"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+axum.workspace = true
+axum-server.workspace = true
+rcgen.workspace = true
+rustls.workspace = true
+chrono.workspace = true
+rusqlite.workspace = true
+schedule-core = { path = "../schedule-core" }
+serde.workspace = true
+serde_json.workspace = true
+sync-engine = { path = "../sync-engine" }
+thiserror.workspace = true
+tokio.workspace = true
+uniffi = { workspace = true, features = ["bindgen"] }
+uuid.workspace = true
+
+[dev-dependencies]
+chrono-tz.workspace = true
+reqwest.workspace = true
+tempfile.workspace = true
+win-ai-mail = { path = "../win-ai-mail" }
+win-daemon = { path = "../win-daemon" }
+
+[[bin]]
+name = "gen_kotlin"
+path = "src/bin/gen_kotlin.rs"
+required-features = []

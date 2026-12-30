@@ -1,0 +1,274 @@
+{
+  "max_bytes": 2048,
+  "pages": [
+    {
+      "body": {
+        "days": [
+          {
+            "date": "2026-09-07",
+            "items": [
+              {
+                "end": "18:00",
+                "id": "05757d9df1726efbd80dfda240caf676",
+                "kind": "personal",
+                "location": "教学楼 \"A\"",
+                "start": "17:00",
+                "title": "阅读讨论组 第 16 场"
+              },
+              {
+                "end": "18:00",
+                "id": "058cf63b522ffc6dc7b2417699d0de74",
+                "kind": "personal",
+                "location": "教学楼 \"A\"",
+                "start": "17:00",
+                "title": "阅读讨论组 第 9 场"
+              },
+              {
+                "end": "18:00",
+                "id": "23b60e0edc8d0cfab08097c0f34768bf",
+                "kind": "personal",
+                "location": "教学楼 \"A\"",
+                "start": "17:00",
+                "title": "阅读讨论组 第 12 场"
+              },
+              {
+                "end": "18:00",
+                "id": "2e983c0a893c25f07d70172404146b94",
+                "kind": "personal",
+                "location": "教学楼 \"A\"",
+                "start": "17:00",
+                "title": "阅读讨论组 第 7 场"
+              },
+              {
+                "end": "18:00",
+                "id": "3669355ff4408dc7f5ce2a3dbbf235e1",
+                "kind": "personal",
+                "location": "教学楼 \"A\"",
+                "start": "17:00",
+                "title": "阅读讨论组 第 14 场"
+              },
+              {
+                "end": "18:00",
+                "id": "3e017bbb91222c40fe0c0b718f89b4e3",
+                "kind": "personal",
+                "location": "教学楼 \"A\"",
+                "start": "17:00",
+                "title": "阅读讨论组 第 11 场"
+              },
+              {
+                "end": "18:00",
+                "id": "47351144547190fc1d29ab35b93dc2c3",
+                "kind": "personal",
+                "location": "教学楼 \"A\"",
+                "start": "17:00",
+                "title": "阅读讨论组 第 1 场"
+              },
+              {
+                "end": "18:00",
+                "id": "66faa309be9377a6dd81c3530f3072e2",
+                "kind": "personal",
+                "location": "教学楼 \"A\"",
+                "start": "17:00",
+                "title": "阅读讨论组 第 13 场"
+              },
+              {
+                "end": "18:00",
+                "id": "7e4c23a9c4bf1af90a3c6572ffbcec17",
+                "kind": "personal",
+                "location": "教学楼 \"A\"",
+                "start": "17:00",
+                "title": "阅读讨论组 第 6 场"
+              }
+            ],
+            "offset": 0,
+            "total": 16,
+            "version": "e20e7669124247bb08ae5052ba328abb9dd89d3808be0b66dd2281ebd922bed5"
+          }
+        ],
+        "end": "2026-09-14",
+        "full": true,
+        "next": "a977400065cfc8d114725e72e3b6d1c3af2d0802c0a411a596ab89cd62cf6497:0:9",
+        "protocol": 1,
+        "snapshot": "a977400065cfc8d114725e72e3b6d1c3af2d0802c0a411a596ab89cd62cf6497",
+        "source": {
+          "authority_id": "win-example",
+          "conflicts": false,
+          "cursor": 1,
+          "history_id": "00000000-0000-4000-8000-000000000001",
+          "id": "win-example",
+          "kind": "windows",
+          "pending": false,
+          "synced_at": null
+        },
+        "start": "2026-09-07",
+        "tzid": "Asia/Hong_Kong"
+      },
+      "bytes": 1976,
+      "page": null
+    },
+    {
+      "body": {
+        "days": [
+          {
+            "date": "2026-09-07",
+            "items": [
+              {
+                "end": "18:00",
+                "id": "9068ec30a0d89d513ab43c86e9dc93a1",
+                "kind": "personal",
+                "location": "教学楼 \"A\"",
+                "start": "17:00",
+                "title": "阅读讨论组 第 3 场"
+              },
+              {
+                "end": "18:00",
+                "id": "93ec4a59291794391e460608d0e8d414",
+                "kind": "personal",
+                "location": "教学楼 \"A\"",
+                "start": "17:00",
+                "title": "阅读讨论组 第 8 场"
+              },
+              {
+                "end": "18:00",
+                "id": "9817f03787dfd14426cf185fb5030e45",
+                "kind": "personal",
+                "location": "教学楼 \"A\"",
+                "start": "17:00",
+                "title": "阅读讨论组 第 15 场"
+              },
+              {
+                "end": "18:00",
+                "id": "a0bd40fcc6143b2170b64e053398501a",
+                "kind": "personal",
+                "location": "教学楼 \"A\"",
+                "start": "17:00",
+                "title": "阅读讨论组 第 5 场"
+              },
+              {
+                "end": "18:00",
+                "id": "a6a371ed6be140601ce17169376f60c0",
+                "kind": "personal",
+                "location": "教学楼 \"A\"",
+                "start": "17:00",
+                "title": "阅读讨论组 第 4 场"
+              },
+              {
+                "end": "18:00",
+                "id": "ae1b39af8936d5798fe99028f4df358d",
+                "kind": "personal",
+                "location": "教学楼 \"A\"",
+                "start": "17:00",
+                "title": "阅读讨论组 第 2 场"
+              },
+              {
+                "end": "18:00",
+                "id": "e443ea84c9b92b730add0661bad5d25a",
+                "kind": "personal",
+                "location": "教学楼 \"A\"",
+                "start": "17:00",
+                "title": "阅读讨论组 第 10 场"
+              }
+            ],
+            "offset": 9,
+            "total": 16,
+            "version": "e20e7669124247bb08ae5052ba328abb9dd89d3808be0b66dd2281ebd922bed5"
+          },
+          {
+            "date": "2026-09-08",
+            "items": [],
+            "offset": 0,
+            "total": 0,
+            "version": "10092428306cf369ccae46d26aa29e4cd8aba95fd32d9018e09a1abc6ee0fd97"
+          },
+          {
+            "date": "2026-09-09",
+            "items": [],
+            "offset": 0,
+            "total": 0,
+            "version": "09968c6f6c27cc1665e7d8b37e87275edbd66038459858b0557dc2f667695ee6"
+          }
+        ],
+        "end": "2026-09-14",
+        "full": true,
+        "next": "a977400065cfc8d114725e72e3b6d1c3af2d0802c0a411a596ab89cd62cf6497:3:0",
+        "protocol": 1,
+        "snapshot": "a977400065cfc8d114725e72e3b6d1c3af2d0802c0a411a596ab89cd62cf6497",
+        "source": {
+          "authority_id": "win-example",
+          "conflicts": false,
+          "cursor": 1,
+          "history_id": "00000000-0000-4000-8000-000000000001",
+          "id": "win-example",
+          "kind": "windows",
+          "pending": false,
+          "synced_at": null
+        },
+        "start": "2026-09-07",
+        "tzid": "Asia/Hong_Kong"
+      },
+      "bytes": 1925,
+      "page": "a977400065cfc8d114725e72e3b6d1c3af2d0802c0a411a596ab89cd62cf6497:0:9"
+    },
+    {
+      "body": {
+        "days": [
+          {
+            "date": "2026-09-10",
+            "items": [],
+            "offset": 0,
+            "total": 0,
+            "version": "8ab2f0029cd68d65a1d6608868e564ed6d8e2ede6037541a4c3574dd2f8a7e5e"
+          },
+          {
+            "date": "2026-09-11",
+            "items": [],
+            "offset": 0,
+            "total": 0,
+            "version": "af840b502aeeea8db22cd1d63933d5ca20c73d38b0d1b5f5cfae44c5d9881d25"
+          },
+          {
+            "date": "2026-09-12",
+            "items": [],
+            "offset": 0,
+            "total": 0,
+            "version": "de561f57ea2fcfa100462f276b83365df83d5218423495a93c27f62b97e3245c"
+          },
+          {
+            "date": "2026-09-13",
+            "items": [],
+            "offset": 0,
+            "total": 0,
+            "version": "c28f0d627c3a0809c02ec05e14efa01693477894a26cc47e1c655764ebd25e6f"
+          },
+          {
+            "date": "2026-09-14",
+            "items": [],
+            "offset": 0,
+            "total": 0,
+            "version": "c787175c246c85f6f2d4f814004c619c75b7d2b7ba67bdae3085e50df1576c73"
+          }
+        ],
+        "end": "2026-09-14",
+        "full": true,
+        "next": null,
+        "protocol": 1,
+        "snapshot": "a977400065cfc8d114725e72e3b6d1c3af2d0802c0a411a596ab89cd62cf6497",
+        "source": {
+          "authority_id": "win-example",
+          "conflicts": false,
+          "cursor": 1,
+          "history_id": "00000000-0000-4000-8000-000000000001",
+          "id": "win-example",
+          "kind": "windows",
+          "pending": false,
+          "synced_at": null
+        },
+        "start": "2026-09-07",
+        "tzid": "Asia/Hong_Kong"
+      },
+      "bytes": 1034,
+      "page": "a977400065cfc8d114725e72e3b6d1c3af2d0802c0a411a596ab89cd62cf6497:3:0"
+    }
+  ],
+  "tzid": "Asia/Hong_Kong"
+}

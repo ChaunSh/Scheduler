@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Platforms>x64</Platforms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="../PluginSamples/**/*" Link="PluginSamples/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Compile the same UI-independent view models for headless binding regression tests. -->
+    <Compile Include="../Scheduler.App/ViewModels/*.cs" Link="ViewModels/%(Filename)%(Extension)" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <None Include="..\..\..\fixtures\sis\*.html" Link="sis\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <ProjectReference Include="..\Scheduler.Client\Scheduler.Client.csproj" />
+  </ItemGroup>
+  <Import Project="../PluginHost.targets" />
+</Project>

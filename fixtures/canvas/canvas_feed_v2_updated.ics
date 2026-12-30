@@ -1,0 +1,42 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Canvas LMS//NONSGML Calendar Feed//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Fall 2026 Canvas Deadlines
+BEGIN:VEVENT
+DTSTAMP:20261010T090000Z
+UID:event-assignment-1001
+DTSTART:20261017T155900Z
+DTEND:20261017T155900Z
+SUMMARY:PA1: Dynamic Maze Solver (Extended) [COMP 2011]
+DESCRIPTION:Deadline extended by 48 hours.\nSubmit your C++ source archive v
+ ia Canvas.
+URL:https://canvas.ust.hk/calendar?include_contexts=course_101#assignment_1001
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20261001T080000Z
+UID:event-assignment-1002
+DTSTART;VALUE=DATE:20261018
+DTEND;VALUE=DATE:20261019
+SUMMARY:WebWork Set 3 [MATH 1013]
+DESCRIPTION:Online calculus problem set covering derivatives\; 100 points.
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20261001T080000Z
+UID:event-sub-assignment-1003
+DTSTART;TZID=Asia/Hong_Kong:20261022T235900
+DTEND;TZID=Asia/Hong_Kong:20261022T235900
+SUMMARY:Midterm Essay Draft [LANG 1403]
+DESCRIPTION:Upload PDF draft (1200 words) to Turnitin slot.
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20261010T090000Z
+UID:event-assignment-1004
+DTSTART:20261105T155900Z
+DTEND:20261105T155900Z
+SUMMARY:PA2: AVL Trees [COMP 2011]
+DESCRIPTION:Implement self-balancing AVL tree operations.\nDetails: https://
+ canvas.ust.hk/courses/101/assignments/1004
+END:VEVENT
+END:VCALENDAR
